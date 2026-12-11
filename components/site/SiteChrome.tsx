@@ -1,3 +1,4 @@
+"use client";
 // The site's chrome: one header row (brand left, links grouped close, menu at
 // the right) and a footer of link columns. Both are the site's own look on the
 // platform's layout kit; every page renders them.
