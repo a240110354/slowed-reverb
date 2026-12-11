@@ -2,6 +2,7 @@
 // the right) and a footer of link columns. Both are the site's own look on the
 // platform's layout kit; every page renders them.
 import { Brand, Footer, Header } from "@/components/Layout";
+import { usePathname } from "next/navigation";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
 
@@ -22,7 +23,9 @@ function navLinks(config: SiteConfig, path: string, t: ReturnType<typeof uiStrin
   );
 }
 
-export function SiteHeader({ config, path }: { config: SiteConfig; path: string }) {
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const pathname = usePathname();
+  const path = currentPath ?? pathname ?? "/";
   const t = uiStringsFor(config.language);
   return (
     <Header

@@ -11,7 +11,7 @@ export default function ContactPage({ content, config, route }: NativeRouteProps
   const t = uiStringsFor(config.language);
   return (
     <>
-      <SiteHeader config={config} path={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="ss-doc-opening" data-copy="opening">
           <Container>
