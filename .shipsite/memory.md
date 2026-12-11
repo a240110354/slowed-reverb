@@ -21,4 +21,4 @@ _(none yet)_
 - 2026-12-11 · Slowed Reverb design: home first screen draft exists and passes self_check, but render_draft could not run (owner browser allowance spent); the engineer should render/verify it first thing in the build stage. — why: render_draft returned owner_browser_unavailable:daily_allowance_spent on 2026-12 run; no screenshot proves the drawing, only the static check does. (from run_53f15de9-9c4)
 
 ## Lessons
-_(none yet)_
+- 2026-12-11 · Contact form posts to /api/_site/contact (not /api/contact); shipsite_contact_messages stores the contract shape (id "msg_"+16hex, path, payload JSON {name,email,message}, created_at) — migration 0002 reshaped the table  — why: First verification POST to /api/contact answered 405 and wasted a round; QA's contact-row check reads the contract shape directly from D1. (from run_c4716291-590)

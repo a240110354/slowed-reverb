@@ -154,12 +154,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "article",
+      "title": "About Slowed Reverb — What This Site Is",
+      "description": "What Slowed Reverb is, how the in-browser tool works, who it is for, and how to reach us — free, no account, no upload, ever.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-11",
+      "canonical": "/about/"
     }
   ],
   "nav": [
     {
       "label": "Slowed Reverb",
       "href": "/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "navGroups": [],
@@ -751,6 +766,10 @@
     {
       "title": "Site",
       "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
         {
           "label": "Contact",
           "href": "/contact/"
