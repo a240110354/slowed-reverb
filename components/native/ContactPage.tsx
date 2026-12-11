@@ -32,7 +32,7 @@ export default function ContactPage({ content, config, route }: NativeRouteProps
                       <ul>
                         {section.items.map((item, itemIndex) => (
                           <li key={`contact-item-${itemIndex}`}>
-                            {item.title ? <strong>{item.title}</strong> : null}
+                            {item.title ? <strong>{item.title}{item.body ? ": " : null}</strong> : null}
                             {item.body ? <span>{inline(item.body)}</span> : null}
                           </li>
                         ))}

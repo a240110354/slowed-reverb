@@ -202,8 +202,20 @@ async function handleContact(request, env) {
   if (hits.length >= CONTACT_LIMIT) return json({ error: "rate_limited" }, 429);
   hits.push(now);
   contactHits.set(ipHash, hits);
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, name, email, message, ip_hash) VALUES (?, ?, ?, ?, ?)")
-    .bind(crypto.randomUUID(), name, email, message, ipHash)
+  // Row shape per the backend contract (001_contact_messages), which the
+  // owner's Studio inbox reads: id "msg_" + 16 hex, the page the message was
+  // sent from, the payload as JSON, and an ISO created_at.
+  const id = "msg_" + [...crypto.getRandomValues(new Uint8Array(8))]
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+  let path = new URL(request.url).pathname;
+  const referer = request.headers.get("Referer");
+  if (referer) {
+    try { path = new URL(referer).pathname; } catch { /* keep request path */ }
+  }
+  const createdAt = new Date().toISOString();
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+    .bind(id, path, JSON.stringify({ name, email, message }), createdAt)
     .run();
   return json({ ok: true });
 }

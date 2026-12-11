@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-11 · Home first screen rendered and verified (1440x900 + 390 screenshots, Apply button above the fold); open issue closed 2026-12-11. — why: render_draft could not run in the earlier run (owner browser allowance spent); this run rendered and measured the deck, capping the drop area (.sr-drop-loaded / first-screen clamp in app/globals.css). (from run_1e8acbd6-21c)
 - 2026-12-11 · Slowed Reverb design: home first screen draft exists and passes self_check, but render_draft could not run (owner browser allowance spent); the engineer should render/verify it first thing in the build stage. — why: render_draft returned owner_browser_unavailable:daily_allowance_spent on 2026-12 run; no screenshot proves the drawing, only the static check does. (from run_53f15de9-9c4)
 
 ## Lessons

@@ -6,469 +6,250 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Slowed Reverb — Free Slowed + Reverb Maker Online",
-    "description": "Make a slowed and reverb edit of any song free in your browser. Set the slowdown speed, add room reverb, keep the original pitch if you want, and download MP3 or WAV. No upload.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Slowed Reverb",
-    "role": "tool",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "fe256f6eca4d8036c8cd900fbba055e289a7024afe717dfe62aa0fd4430f856b",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:675515f56d26f6c1366c38e3be1f0cb3373ab8ff690540503bff1fe2499b17ef",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Slowed Reverb",
-    "description": "Write to Slowed Reverb about a wrong result, a missing feature or a privacy request. The message form on this page reaches the site's owner directly.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "e364fa3874eb542992d5a48504bc7f521e5495aa5398c794120fe65cdde78a51",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:ab947e095ded3a0aee508b4a60f50786e69265dbbc902ede7ce0640b9bb3d58e",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — Slowed Reverb",
-    "description": "Slowed Reverb works with no upload: your audio file stays in your browser and is never sent to a server. Read how the privacy policy covers it.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "deeb496faecced8a60b36a789fd412552fa1416c2d0c0c17030c2473f1b0e479",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:2ec88a51a4e3d46550edaf9795ef1608df4146d42e3c64be8e5dbdf7ec2e2bbd",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use — Slowed Reverb",
-    "description": "Terms for using Slowed Reverb: use it for slowed, sped up and reverb edits you have the rights to, and know what the free tool does and does not promise.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "14599cf5cb54d090bb48ebcaee15c1a767fd11ef1e533c1b37a1d362a6371ec7",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:0529c91dd865ae2708dbe21b6bcca47007f3b7c69f8d697d37e7e7c89158eac6",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookies — Slowed Reverb",
-    "description": "How Slowed Reverb uses cookies: the tool itself runs with no upload and needs no cookies to make a slowed and reverb edit.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies — Slowed Reverb",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "73062adec477d923ef899a65a2014c47ea4fc1a408d138d367331dfec7ea4501",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e9d8c0f724f5e1ef198af077cda393da58f764f41c645b3381cf82de2ff619f5",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Slowed Reverb — Free Slowed + Reverb Maker Online",
+      "description": "Make a slowed and reverb edit of any song free in your browser. Set the slowdown speed, add room reverb, keep the original pitch if you want, and download MP3 or WAV. No upload.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Slowed Reverb",
+      "role": "tool",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "fe256f6eca4d8036c8cd900fbba055e289a7024afe717dfe62aa0fd4430f856b",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:675515f56d26f6c1366c38e3be1f0cb3373ab8ff690540503bff1fe2499b17ef",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Slowed Reverb",
+      "description": "Write to Slowed Reverb about a wrong result, a missing feature or a privacy request. The message form on this page reaches the site's owner directly.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e364fa3874eb542992d5a48504bc7f521e5495aa5398c794120fe65cdde78a51",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:ab947e095ded3a0aee508b4a60f50786e69265dbbc902ede7ce0640b9bb3d58e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Slowed Reverb",
+      "description": "Slowed Reverb works with no upload: your audio file stays in your browser and is never sent to a server. Read how the privacy policy covers it.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "deeb496faecced8a60b36a789fd412552fa1416c2d0c0c17030c2473f1b0e479",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:2ec88a51a4e3d46550edaf9795ef1608df4146d42e3c64be8e5dbdf7ec2e2bbd",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use — Slowed Reverb",
+      "description": "Terms for using Slowed Reverb: use it for slowed, sped up and reverb edits you have the rights to, and know what the free tool does and does not promise.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "14599cf5cb54d090bb48ebcaee15c1a767fd11ef1e533c1b37a1d362a6371ec7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:0529c91dd865ae2708dbe21b6bcca47007f3b7c69f8d697d37e7e7c89158eac6",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies — Slowed Reverb",
+      "description": "How Slowed Reverb uses cookies: the tool itself runs with no upload and needs no cookies to make a slowed and reverb edit.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies — Slowed Reverb",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "73062adec477d923ef899a65a2014c47ea4fc1a408d138d367331dfec7ea4501",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e9d8c0f724f5e1ef198af077cda393da58f764f41c645b3381cf82de2ff619f5",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    }
+  ],
   "nav": [
-  {
-    "label": "Slowed Reverb",
-    "href": "/"
-  }
-],
+    {
+      "label": "Slowed Reverb",
+      "href": "/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#1d1512",
-  "surface": "#29201b",
-  "text": "#f7efe4",
-  "accent": "#eda75c",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "One deck card first, questions in a single reading column be",
-  "navigationModel": "One-row header: wordmark left, Tool and Contact grouped clos",
-  "heroComposition": "Amber-free compact title line, then the deck card at full fe",
-  "radiusFamily": "12px outer corners on cards and the deck, 8px inner corners",
-  "buttonGeometry": "Filled flat rectangles, 48px minimum height, amber fill only",
-  "surfaceTreatment": "Cards sit one tone step up from the roast ground as fills, n",
-  "backgroundTexture": "None: the roast ground is flat; the only texture is the ambe",
-  "dataDisplay": "Settings and presets as real tables with tabular numbers; th",
-  "iconLanguage": "Thin drawn marks from the deck's world: reels, play and paus",
-  "sectionSequence": [
-    "tool-deck",
-    "no-upload-note-beside",
-    "how-it-works",
-    "what-the-edit-is-the-visitor-s-moment",
-    "presets-table",
-    "back-to-the-tool",
-    "footer"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "the two reels turn only while the job processes",
-    "the waveform bars settle into their stretched heights when t",
-    "controls answer in 200ms ease-out"
-  ],
-  "typeScale": 1.45,
-  "headingWeight": 400,
-  "headingCase": "none",
-  "contentMeasure": 78,
-  "maxWidth": 1180,
-  "colors": {
     "background": "#1d1512",
     "surface": "#29201b",
     "text": "#f7efe4",
     "accent": "#eda75c",
-    "secondary": "#c4a58d",
-    "gradient": {
-      "angle": 150,
-      "from": "#36271b",
-      "to": "#5b4128"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "One deck card first, questions in a single reading column be",
+    "navigationModel": "One-row header: wordmark left, Tool and Contact grouped clos",
+    "heroComposition": "Amber-free compact title line, then the deck card at full fe",
+    "radiusFamily": "12px outer corners on cards and the deck, 8px inner corners",
+    "buttonGeometry": "Filled flat rectangles, 48px minimum height, amber fill only",
+    "surfaceTreatment": "Cards sit one tone step up from the roast ground as fills, n",
+    "backgroundTexture": "None: the roast ground is flat; the only texture is the ambe",
+    "dataDisplay": "Settings and presets as real tables with tabular numbers; th",
+    "iconLanguage": "Thin drawn marks from the deck's world: reels, play and paus",
+    "sectionSequence": [
+      "tool-deck",
+      "no-upload-note-beside",
+      "how-it-works",
+      "what-the-edit-is-the-visitor-s-moment",
+      "presets-table",
+      "back-to-the-tool",
+      "footer"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "the two reels turn only while the job processes",
+      "the waveform bars settle into their stretched heights when t",
+      "controls answer in 200ms ease-out"
+    ],
+    "typeScale": 1.45,
+    "headingWeight": 400,
+    "headingCase": "none",
+    "contentMeasure": 78,
+    "maxWidth": 1180,
+    "colors": {
+      "background": "#1d1512",
+      "surface": "#29201b",
+      "text": "#f7efe4",
+      "accent": "#eda75c",
+      "secondary": "#c4a58d",
+      "gradient": {
+        "angle": 150,
+        "from": "#36271b",
+        "to": "#5b4128"
+      },
+      "font": "'Hanken Grotesk', 'Segoe UI', sans-serif",
+      "headingFont": "'Anton', 'Arial Narrow', sans-serif"
     },
-    "font": "'Hanken Grotesk', 'Segoe UI', sans-serif",
-    "headingFont": "'Anton', 'Arial Narrow', sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "One compact title line only — no badge row, no second paragr",
-    "primaryButton": "See components: amber fill, dark ink label; not-ready keeps",
-    "uploadArea": "See components: dashed tan edge on surface-alt fill with a C",
-    "slider": "See components: 6px tan track, 22px amber thumb, visible tab",
-    "secondaryButton": "See components: quiet-tan underlined text link; only one fil",
-    "input": "Text and email fields: surface-alt fill, 1px tan border, 8px",
-    "select": "See components: input-family select with drawn amber chevron"
-  },
-  "aestheticDirection": "late-night tape room",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.2
+    "variantDefaults": {
+      "hero": "One compact title line only — no badge row, no second paragr",
+      "primaryButton": "See components: amber fill, dark ink label; not-ready keeps",
+      "uploadArea": "See components: dashed tan edge on surface-alt fill with a C",
+      "slider": "See components: 6px tan track, 22px amber thumb, visible tab",
+      "secondaryButton": "See components: quiet-tan underlined text link; only one fil",
+      "input": "Text and email fields: surface-alt fill, 1px tan border, 8px",
+      "select": "See components: input-family select with drawn amber chevron"
     },
-    "headingTracking": "0.01em",
-    "displayFloorBoost": 1.1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "0.85x and a big empty room.",
-    "lede": "Turn any song into a slowed and reverb edit in your browser and download it free — nothing is uploaded."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "late-night tape room",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.2
       },
-      {
-        "type": "hero",
-        "variant": "one compact amber-free line that reads as the tool's title;",
-        "emphasis": "lead"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 9,
-            "children": [
-              {
-                "type": "tool",
-                "variant": "one tape-deck card filling the span: drop zone and speed/pit",
-                "capability": "slowed-reverb-maker"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "steps",
-        "variant": "three plain-numbered walk steps at text size, no zero-paddin",
-        "source": "how-it-works"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "what-is-slowed-reverb"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "column-width figure of the visitor's real moment, small capt",
-                "source": "what-is-slowed-reverb"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "dataGrid",
-        "variant": "preset settings table: the three named edits as columns, spe",
-        "source": "presets"
-      },
-      {
-        "type": "actions",
-        "variant": "the page's one closing action in the tool's own verb, linkin",
-        "source": "start-your-edit"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "0.01em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "stack",
-                  "children": [
-                    {
-                      "type": "prose",
-                      "source": "what-to-write-about"
-                    },
-                    {
-                      "type": "prose",
-                      "source": "what-to-include"
-                    },
-                    {
-                      "type": "prose",
-                      "source": "what-the-site-cannot-help-with"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "0.85x and a big empty room.",
+      "lede": "Turn any song into a slowed and reverb edit in your browser and download it free — nothing is uploaded."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "no-upload"
-            },
-            {
-              "type": "prose",
-              "source": "what-we-collect"
-            },
-            {
-              "type": "prose",
-              "source": "cookies-ads"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "what-the-tool-does"
-            },
-            {
-              "type": "prose",
-              "source": "your-rights"
-            },
-            {
-              "type": "prose",
-              "source": "no-warranty"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "what-cookies-do-here"
-            },
-            {
-              "type": "prose",
-              "source": "your-choices"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -542,225 +323,457 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "stack",
+                    "children": [
+                      {
+                        "type": "prose",
+                        "source": "what-to-write-about"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "what-to-include"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "what-the-site-cannot-help-with"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "no-upload"
+              },
+              {
+                "type": "prose",
+                "source": "what-we-collect"
+              },
+              {
+                "type": "prose",
+                "source": "cookies-ads"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-the-tool-does"
+              },
+              {
+                "type": "prose",
+                "source": "your-rights"
+              },
+              {
+                "type": "prose",
+                "source": "no-warranty"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-cookies-do-here"
+              },
+              {
+                "type": "prose",
+                "source": "your-choices"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact amber-free line that reads as the tool's title;",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 9,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "one tape-deck card filling the span: drop zone and speed/pit",
+                    "capability": "slowed-reverb-maker"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "variant": "three plain-numbered walk steps at text size, no zero-paddin",
+            "source": "how-it-works"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-is-slowed-reverb"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "column-width figure of the visitor's real moment, small capt",
+                    "source": "what-is-slowed-reverb"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "dataGrid",
+            "variant": "preset settings table: the three named edits as columns, spe",
+            "source": "presets"
+          },
+          {
+            "type": "actions",
+            "variant": "the page's one closing action in the tool's own verb, linkin",
+            "source": "start-your-edit"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "slowed-reverb-maker",
-    "title": "Slowed and reverb maker",
-    "jtbd": "Load an MP3/WAV/FLAC/OGG/AAC file in the browser, apply adjustable slowdown speed with optional pitch preservation (WSOLA or vinyl-linked resampling) and room reverb, and export the result as MP3 or WAV without uploading anything.",
-    "inputs": [
-      {
-        "id": "audio",
-        "kind": "file",
-        "label": "Audio file (MP3, WAV, FLAC, OGG, AAC)",
-        "required": true,
-        "typical": {
-          "kind": "song",
-          "profile": "a complete 3-5 min MP3 or WAV with vocals, 4-10 MB"
-        }
-      },
-      {
-        "id": "speed",
-        "kind": "number",
-        "label": "Speed",
-        "required": true
-      },
-      {
-        "id": "pitch",
-        "kind": "select",
-        "label": "Pitch",
-        "required": true,
-        "options": [
-          {
-            "value": "linked",
-            "label": "Pitch follows the tape down"
-          },
-          {
-            "value": "preserved",
-            "label": "Keep the original pitch"
+    {
+      "id": "slowed-reverb-maker",
+      "title": "Slowed and reverb maker",
+      "jtbd": "Load an MP3/WAV/FLAC/OGG/AAC file in the browser, apply adjustable slowdown speed with optional pitch preservation (WSOLA or vinyl-linked resampling) and room reverb, and export the result as MP3 or WAV without uploading anything.",
+      "inputs": [
+        {
+          "id": "audio",
+          "kind": "file",
+          "label": "Audio file (MP3, WAV, FLAC, OGG, AAC)",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "a complete 3-5 min MP3 or WAV with vocals, 4-10 MB"
           }
-        ]
-      },
-      {
-        "id": "reverb",
-        "kind": "number",
-        "label": "Reverb amount",
-        "required": true
-      },
-      {
-        "id": "format",
-        "kind": "select",
-        "label": "Export format",
-        "options": [
-          {
-            "value": "wav",
-            "label": "WAV"
-          },
-          {
-            "value": "mp3",
-            "label": "MP3"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "The slowed and reverb edit, playable in the page and downloadable",
-      "description": "A player with the stretched amber waveform drawn from the real output, its stretch label (for example 'stretched to 0.85x'), play/pause, and a download button writing the file from the browser; the wa"
-    },
-    "acceptance": [
-      {
-        "id": "late-night-lofi",
-        "given": {
-          "speed": "0.85",
-          "pitch": "linked",
-          "reverb": "30"
         },
-        "expect": [],
-        "actions": [
-          {
-            "do": "upload",
-            "target": "audio",
-            "fixture": "music-wav"
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-tool]",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-stretch-label]",
-            "contains": "0.85"
-          },
-          {
-            "do": "expect-audio"
-          },
-          {
-            "do": "download",
-            "target": "Download WAV",
-            "type": "wav",
-            "minSeconds": 1
-          }
-        ],
-        "files": {
-          "audio": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
-        }
-      },
-      {
-        "id": "clean-slowed-preserved",
-        "given": {
-          "speed": "0.9",
-          "pitch": "preserved",
-          "reverb": "10"
+        {
+          "id": "speed",
+          "kind": "number",
+          "label": "Speed",
+          "required": true
         },
-        "expect": [],
-        "actions": [
-          {
-            "do": "upload",
-            "target": "audio",
-            "fixture": "music-wav"
+        {
+          "id": "pitch",
+          "kind": "select",
+          "label": "Pitch",
+          "required": true,
+          "options": [
+            {
+              "value": "linked",
+              "label": "Pitch follows the tape down"
+            },
+            {
+              "value": "preserved",
+              "label": "Keep the original pitch"
+            }
+          ]
+        },
+        {
+          "id": "reverb",
+          "kind": "number",
+          "label": "Reverb amount",
+          "required": true
+        },
+        {
+          "id": "format",
+          "kind": "select",
+          "label": "Export format",
+          "options": [
+            {
+              "value": "wav",
+              "label": "WAV"
+            },
+            {
+              "value": "mp3",
+              "label": "MP3"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "The slowed and reverb edit, playable in the page and downloadable",
+        "description": "A player with the stretched amber waveform drawn from the real output, its stretch label (for example 'stretched to 0.85x'), play/pause, and a download button writing the file from the browser; the wa"
+      },
+      "acceptance": [
+        {
+          "id": "late-night-lofi",
+          "given": {
+            "speed": "0.85",
+            "pitch": "linked",
+            "reverb": "30"
           },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-tool]",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-stretch-label]",
-            "contains": "0.9"
-          },
-          {
-            "do": "expect-audio"
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "audio",
+              "fixture": "music-wav"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-stretch-label]",
+              "contains": "0.85"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "download",
+              "target": "Download WAV",
+              "type": "wav",
+              "minSeconds": 1
+            }
+          ],
+          "files": {
+            "audio": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
           }
-        ],
-        "files": {
-          "audio": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+        },
+        {
+          "id": "clean-slowed-preserved",
+          "given": {
+            "speed": "0.9",
+            "pitch": "preserved",
+            "reverb": "10"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "audio",
+              "fixture": "music-wav"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-stretch-label]",
+              "contains": "0.9"
+            },
+            {
+              "do": "expect-audio"
+            }
+          ],
+          "files": {
+            "audio": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
           }
         }
-      }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Web Audio runs on the visitor's device; the file and the export never leave the browser."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Load an MP3/WAV/FLAC/OGG/AAC file in the browser, apply adjustable slowdown speed with optional pitch preservation (WSOLA or vinyl-linked resampling) and room reverb, and export the result as MP3 or WAV without uploading anything."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Web Audio runs on the visitor's device; the file and the export never leave the browser."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Load an MP3/WAV/FLAC/OGG/AAC file in the browser, apply adjustable slowdown speed with optional pitch preservation (WSOLA or vinyl-linked resampling) and room reverb, and export the result as MP3 or WAV without uploading anything."],"requiresAuth":false,"requiresBilling":false},
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "340a8a19e95ea72adfa6f4ac3936a3e965d34f8fe725f9877a59e87599161410",
   "assetPlan": [],
   "recipeCss": ":root{--background:#1d1512;--surface:#29201b;--surface-alt:#332721;--text:#f7efe4;--accent:#eda75c;--on-accent:#241407;--line:#4a3a30;--quiet:#c4a58d;--radius:12px;--radius-inner:8px}body{background:var(--background);color:var(--text);font-family:'Hanken Grotesk','Segoe UI',sans-serif;font-size:17px;line-height:1.6}h1,h2,h3{font-family:'Anton','Arial Narrow',sans-serif;font-weight:400;letter-spacing:.01em;color:var(--text)}a{color:var(--accent)}.ss-tool{background:var(--surface);border-radius:var(--radius)}.ss-primary{background:var(--accent);color:var(--on-accent);min-height:48px;border-radius:var(--radius-inner);font-weight:700}.ss-primary:hover{background:#f2b470}.ss-primary:active{background:#df9440}.ss-primary[aria-disabled=true]{opacity:.45;cursor:not-allowed}.ss-primary:focus-visible,.ss-drop:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ss-drop{border:2px dashed var(--line);border-radius:var(--radius-inner);background:var(--surface-alt)}.ss-drop:hover,.ss-drop.dragover{border-color:var(--accent);background:var(--surface)}.ss-field input[type=range]{appearance:none;height:6px;border-radius:3px;background:var(--line)}.ss-field input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);border:2px solid var(--background)}.ss-reel{animation:reelturn 1.2s linear infinite;animation-play-state:paused}[data-state=loading] .ss-reel{animation-play-state:running}.wavebar{transition:height .2s ease-out}@media (prefers-reduced-motion:reduce){.ss-reel{animation:none}.wavebar{transition:none}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "slowed-reverb-maker"
+    "executableCapabilityIds": [
+      "slowed-reverb-maker"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Anton&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Anton&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tool",
-    "links": [
-      {
-        "label": "Slowed and reverb maker",
-        "href": "/"
-      }
-    ]
-  },
-  {
-    "title": "Site",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      }
-    ]
-  }
-],
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "Slowed and reverb maker",
+          "href": "/"
+        }
+      ]
+    },
+    {
+      "title": "Site",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
   "footerNote": "Slowed Reverb is an independent site run by its owner, not affiliated with any label, artist or platform. Your audio is processed in your own browser and never uploaded."
 }
