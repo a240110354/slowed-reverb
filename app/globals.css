@@ -83,6 +83,12 @@
 /* After a file loads the drop area stays mounted (the tool keeps one file
    input) but compacts to a quiet "choose another file" row. */
 .sr-drop-loaded .ss-drop { min-block-size: 0; padding: var(--space-xs) var(--space-s); }
+/* P4: the whole tool loop fits one screen at 1440x900 — the kit lets a wide
+   first-screen drop area grow to 40svh, which pushes the primary button below
+   the fold; the deck caps it so input, controls and Apply all fit. */
+@container ss-tool (min-width: 46rem) {
+  .ss-hero-tool .sr-deck .ss-drop { min-block-size: clamp(10rem, 24svh, 15rem); }
+}
 
 .sr-drop-title { font-size: var(--step-1); font-weight: 700; }
 .sr-drop-hint { color: var(--text-muted); }
