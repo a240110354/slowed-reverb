@@ -156,10 +156,86 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// ---- The site's own API surface (backend contract: WORKER_REQUIRED) ----
+// POST /api/_site/contact: the contact form. Stored in the site's D1
+// (binding DB, table shipsite_contact_messages, read by the owner's Studio
+// inbox), rate-limited in memory per visitor as the contract states. The tool
+// itself is in-browser; no audio bytes ever reach this Worker, and no other
+// /api route exists. A visitor who opens the address in a browser is sent to
+// the contact page, not shown raw JSON.
+
+const json = (data, status = 200) =>
+  new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
+
+const CONTACT_WINDOW_MS = 60 * 60 * 1000;
+const CONTACT_LIMIT = 5;
+const contactHits = new Map(); // isolate-local, per the contract's in-memory limit
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+async function handleContact(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "invalid_input" }, 400);
+  }
+  const name = typeof body?.name === "string" ? body.name.trim() : "";
+  const email = typeof body?.email === "string" ? body.email.trim() : "";
+  const message = typeof body?.message === "string" ? body.message.trim() : "";
+  const wellFormed =
+    name.length > 0 && name.length <= 200 &&
+    email.length > 0 && email.length <= 320 && EMAIL_SHAPE.test(email) &&
+    message.length > 0 && message.length <= 5000;
+  if (!wellFormed) return json({ error: "invalid_input" }, 400);
+  const ipHash = await sha256Hex(`${request.headers.get("CF-Connecting-IP") ?? "unknown"}|${env.SHIPSITE_ENVIRONMENT ?? ""}`);
+  const now = Date.now();
+  const hits = (contactHits.get(ipHash) ?? []).filter((at) => now - at < CONTACT_WINDOW_MS);
+  if (hits.length >= CONTACT_LIMIT) return json({ error: "rate_limited" }, 429);
+  hits.push(now);
+  contactHits.set(ipHash, hits);
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, name, email, message, ip_hash) VALUES (?, ?, ?, ?, ?)")
+    .bind(crypto.randomUUID(), name, email, message, ipHash)
+    .run();
+  return json({ ok: true });
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (new URL(request.url).pathname === "/api/_site/contact") {
+      const response = request.method === "POST" ? await handleContact(request, env) : new Response(null, { status: 303, headers: { Location: "/contact/" } });
+      const apiHeaders = new Headers(response.headers);
+      apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+      apiHeaders.set("X-Content-Type-Options", "nosniff");
+      if (env.SHIPSITE_ENVIRONMENT === "preview") apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(response.body, { status: response.status, statusText: response.statusText, headers: apiHeaders });
+    }
+    // The measurement kit (lib/shipsite-events.ts, platform code mounted on
+    // every page) posts anonymous aggregate events (page_view, the tool's
+    // steps) to /api/_site/events. The backend contract declares no
+    // analytics route or store, so this Worker accepts the POST and drops
+    // the body: nothing is written anywhere, and the page's beacon never
+    // lands as a failed request. A visitor who opens the address is sent to
+    // the home page, not shown raw JSON or an error.
+    if (new URL(request.url).pathname === "/api/_site/events") {
+      const response = request.method === "POST" ? new Response(null, { status: 204 }) : new Response(null, { status: 303, headers: { Location: "/" } });
+      const apiHeaders = new Headers(response.headers);
+      apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+      apiHeaders.set("X-Content-Type-Options", "nosniff");
+      apiHeaders.set("Cache-Control", "no-store");
+      if (env.SHIPSITE_ENVIRONMENT === "preview") apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(response.body, { status: response.status, statusText: response.statusText, headers: apiHeaders });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

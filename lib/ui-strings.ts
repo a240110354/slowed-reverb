@@ -12,13 +12,82 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Chrome
+  navContact: "Contact",
+  menu: "Menu",
+  footerCopyright: "© {year} Slowed Reverb",
+
+  // The deck (tool surface)
+  deckName: "Slowed and reverb deck",
+  dropTitle: "Drop a song on the deck",
+  dropHint: "MP3, WAV, FLAC, OGG or AAC — it opens in this tab and never uploads",
+  chooseFile: "Choose a file",
+  speedLabel: "Speed",
+  pitchLabel: "Pitch",
+  pitchLinked: "Pitch follows the tape down",
+  pitchPreserved: "Keep the original pitch",
+  reverbLabel: "Reverb",
+  formatLabel: "Export format",
+  moreOptions: "More options",
+  mp3Note: "MP3 export loads a small encoder (about 0.5 MB) from this site, once, the first time you export.",
+  applyReady: "Apply slowdown + reverb",
+  applyWaiting: "Choose a song first",
+  working: "Working…",
+  cancel: "Cancel",
+
+  noteTitle: "Nothing uploads",
+  noteBody: "The slowdown, the reverb and the export run in this tab, on your own device. No account, no upload — your song never leaves it.",
+
+  // Working states
+  stageDecode: "Opening the file…",
+  stageStretch: "Stretching the tape…",
+  stageReverb: "Placing the room…",
+  stageEncode: "Writing the file…",
+
+  // Result
+  stretchLabel: "Stretched to {speed}",
+  resultMeta: "{duration} at {speed} · reverb {reverb} · {size}",
+  originalLabel: "Original",
+  playOriginal: "Play original",
+  pauseOriginal: "Pause original",
+  play: "Play the edit",
+  pause: "Pause the edit",
+  seekLabel: "Seek in the edit",
+  downloadWav: "Download WAV",
+  downloadMp3: "Download MP3",
+  reset: "Choose another song",
+
+  // Errors (rendered next to the control that caused them)
+  errorDecodeTitle: "That file didn't open as audio",
+  errorDecodeBody: "Try a music file in MP3, WAV, FLAC, OGG or AAC. A file that plays in a music player should load here.",
+  errorEmptyTitle: "This file holds no audio",
+  errorEmptyBody: "The file opened, but it contains no playable sound, so there is nothing to slow. Try a real music file.",
+  errorTooLargeTitle: "That file is too big for this device",
+  errorTooLargeBody: "Edits run in your browser, and files over about 300 MB don't leave it enough memory. Trim the file and try again.",
+  errorRenderTitle: "The edit didn't finish",
+  errorRenderBody: "The engine stopped part way through. Trying once more usually gets there; if it keeps stopping, a shorter file or another browser will.",
+  retry: "Try again",
+
+  // Contact form (components/site/ContactForm.tsx)
+  contactFormLabel: "Send a message to the owner",
+  contactNameLabel: "Your name",
+  contactNamePlaceholder: "Alex",
+  contactEmailLabel: "Your email",
+  contactEmailPlaceholder: "you@example.com",
+  contactEmailHint: "Only used to reply to you.",
+  contactMessageLabel: "Your message",
+  contactMessagePlaceholder: "What you were making, what happened, and what you expected…",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactSent: "Message stored — the owner replies by email, usually within a few days.",
+  contactErrorFields: "Add your name, a working email and a message, then send once more.",
+  contactErrorNetwork: "The message didn't reach the server. Check your connection and send it once more.",
+  contactErrorRate: "That's several messages in one hour — try again a little later.",
+
+  faqHeading: "Questions people ask",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

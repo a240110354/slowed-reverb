@@ -42,6 +42,11 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-9193f2a6-dec-slowed-reverb.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "slowed-reverb-db-preview"
+database_id = "8222ccaa-f088-45c0-a41e-f101851bdbdd"
+
 [env.production]
 name = "slowed-reverb"
 workers_dev = true
@@ -61,3 +66,8 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-9193f2a6-dec-slowed-reverb.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "slowed-reverb-db"
+database_id = "eb50f201-26b1-4f77-be55-39367c04d81b"

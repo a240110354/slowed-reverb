@@ -32,6 +32,11 @@
       ]
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. Your audio, your edit and your export never reach this site's server: the slowdown, the reverb and the MP3 or WAV export are all computed inside your browser, and the anonymous job summary the page keeps while the tab is open (its length, format and whether it finished) is gone when you close it. Anonymous aggregate counts of page views and finished jobs may be sent to the site's server and are not stored there."
+    },
+    {
       "id": "what-we-collect",
       "title": "What the site collects",
       "body": "Slowed Reverb is an independent site run by its owner, and it collects as little as the site can run on.",
