@@ -1,0 +1,76 @@
+{
+  "title": "Privacy Policy — Slowed Reverb",
+  "description": "Slowed Reverb works with no upload: your audio file stays in your browser and is never sent to a server. Read how the privacy policy covers it.",
+  "h1": "Slowed Reverb privacy policy",
+  "heroText": "This page explains what happens to your audio and your data when you use Slowed Reverb. The short version: the slowed and reverb edit runs in your browser, and your file never leaves your device.",
+  "ctas": [
+    {
+      "label": "Make a slowed and reverb edit",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Contact the owner",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "no-upload",
+      "title": "Your audio is never uploaded",
+      "body": "Slowed Reverb applies its slowdown, pitch preservation and reverb intensity locally with Web Audio, a browser feature that processes sound on your own device. There is no upload step: at no point does your MP3, WAV, FLAC, OGG or AAC file travel to a server, and neither does the exported result.",
+      "items": [
+        {
+          "title": "What never reaches us",
+          "body": "Your audio files and your exported MP3 or WAV files. They exist only in your browser's memory on your device and are gone when you close the tab."
+        },
+        {
+          "title": "What this means in practice",
+          "body": "You can edit a private recording, an unreleased track or anything else without an account, a sign-in or a file transfer. Nothing is stored after you leave."
+        }
+      ]
+    },
+    {
+      "id": "what-we-collect",
+      "title": "What the site collects",
+      "body": "Slowed Reverb is an independent site run by its owner, and it collects as little as the site can run on.",
+      "items": [
+        {
+          "title": "Messages you send",
+          "body": "If you write through the form on the contact page, the owner receives your message and any details you include, and keeps them only to answer it."
+        },
+        {
+          "title": "Basic technical logs",
+          "body": "Like any website, the hosting may keep short-lived technical logs (for example, when a page was requested). These logs do not contain your audio or your edits."
+        }
+      ]
+    },
+    {
+      "id": "cookies-ads",
+      "title": "Cookies and advertising",
+      "body": "Details about cookies and any advertising on the site are set out on the cookies page. Nothing on that page involves your audio, because your audio never reaches the site.",
+      "items": [
+        {
+          "title": "Questions",
+          "body": "If anything here is unclear, or you want a message you sent deleted, write through the form on the contact page and the owner will handle it."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to use Slowed Reverb?",
+      "answer": "No. There is no account and no sign-in. You open the site, pick a file, and the slowed and reverb edit runs in your browser."
+    },
+    {
+      "question": "Is my song stored anywhere?",
+      "answer": "No. Your file is processed locally with Web Audio and never uploaded. When you close the browser tab, the file and the edited result are gone from your device's memory."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy — Slowed Reverb"
+  }
+}

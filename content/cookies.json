@@ -1,0 +1,57 @@
+{
+  "title": "Cookies — Slowed Reverb",
+  "description": "How Slowed Reverb uses cookies: the tool itself runs with no upload and needs no cookies to make a slowed and reverb edit.",
+  "h1": "Slowed Reverb cookie notice",
+  "heroText": "This page explains what cookies and similar technologies the site may use. The tool itself needs none of them to work.",
+  "ctas": [
+    {
+      "label": "Back to the slowed and reverb maker",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Contact the owner",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-cookies-do-here",
+      "title": "What cookies are used for",
+      "body": "The slowed and reverb tool runs entirely in your browser: your file is processed locally with Web Audio and never uploaded, so no cookie is needed to remember your file, your slowdown setting or your reverb intensity between steps.",
+      "items": [
+        {
+          "title": "Essential cookies",
+          "body": "The site may set a small number of essential cookies or local storage entries for basic functions such as remembering your preferences on this notice."
+        },
+        {
+          "title": "Analytics and advertising",
+          "body": "If the site later measures visits or shows advertising, it will list those providers here with what they set, before they go live."
+        }
+      ]
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "You can clear or block cookies in your browser settings at any time, and the tool will keep working, because none of the audio editing depends on them.",
+      "items": [
+        {
+          "title": "Questions about this notice",
+          "body": "Write through the form on the contact page and the owner will answer. Slowed Reverb is an independent site run by its owner."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the site track the songs I edit?",
+      "answer": "No. Your audio never leaves your browser, so there is nothing about your edits to track. Cookies on this site concern the website itself, never your files."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookies — Slowed Reverb"
+  }
+}

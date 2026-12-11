@@ -1,0 +1,51 @@
+{
+  "title": "Contact Slowed Reverb",
+  "description": "Write to Slowed Reverb about a wrong result, a missing feature or a privacy request. The message form on this page reaches the site's owner directly.",
+  "h1": "Contact",
+  "heroText": "Slowed Reverb is an independent site run by its owner, and messages sent through the form below are read by that owner. A reply usually comes within a few days.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Three kinds of message are most useful.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Tell me the file type you loaded, the settings you used, and what you expected to hear versus what you got. With those three things I can usually reproduce the problem."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you were trying to do and what stopped you. Feature requests decide what gets built next."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you asked the site to do and, if you can, when. Since your audio never leaves your browser, these requests are usually quick to answer."
+        }
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "How to get a fast answer",
+      "body": "One message per topic, with the details of that topic in it. For anything technical, name your browser and device, because the tool runs in the browser and behaviour can differ between them."
+    },
+    {
+      "id": "what-the-site-cannot-help-with",
+      "title": "What the site cannot help with",
+      "body": "The site cannot give permission to use a copyrighted song, provide music files, or settle rights disputes between you and a rights holder. Those questions belong with whoever owns the recording. The [terms of use](/terms/) explain how the tool may be used, and the [privacy policy](/privacy/) covers how data is handled."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Slowed Reverb",
+    "author": {
+      "@type": "Organization",
+      "name": "Slowed Reverb"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Slowed Reverb"
+    }
+  }
+}
