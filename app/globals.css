@@ -80,11 +80,13 @@
 }
 .ss-skip:focus { inset-block-start: var(--space-2xs); }
 
-/* A container set directly on the page's main (the "Last updated" line)
-   fills its line exactly like every Section's container: the kit's own
-   .ss-container rule sizes it a second time inside its grid area and
-   centres it one gutter in (36px at 1440). */
-main > .ss-container { inline-size: auto; margin-inline: 0; }
+/* A container set directly on the page's main (the "Last updated" line), or inside
+   the doc pages' own .ss-doc-opening wrapper (the legal pages' opening block), fills
+   its line exactly like every Section's container: the wrapper already sits on the
+   feature line, so the kit's .ss-container rule would size it a second time and
+   centre it one gutter in (36px at 1440). */
+main > .ss-container,
+.ss-doc-opening > .ss-container { inline-size: auto; margin-inline: 0; }
 
 .ss-footer { background: var(--surface); padding-block: var(--space-xl-2xl) var(--space-l); margin-block-start: var(--ss-section); }
 .ss-footer-columns { display: grid; gap: var(--ss-group) var(--space-l); grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); }
@@ -157,6 +159,9 @@ main > .ss-container { inline-size: auto; margin-inline: 0; }
 .sr-figure figcaption { color: var(--text-muted); }
 
 .sr-presets th[scope="row"] { color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+/* The preset name columns keep their longest title ("Late-night lo-fi") on one line
+   on a narrow phone; .ss-scroll carries the overflow instead of the words wrapping. */
+.sr-presets thead th:not(:first-child) { white-space: nowrap; }
 .sr-num { font-variant-numeric: tabular-nums; }
 
 /* Reading pages (contact, legal): opening, document body, forms. */
