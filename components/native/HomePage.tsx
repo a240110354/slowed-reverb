@@ -15,6 +15,7 @@ type CopySection = {
   body?: string;
   items?: CopyItem[];
   steps?: CopyItem[];
+  faq?: { question: string; answer: string }[];
 };
 
 // The three named edits and the real numbers behind them; the deck reproduces
@@ -151,6 +152,12 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
             }
           />
         );
+      case "tiktok-faq":
+        return (
+          <Section key={key} id={key} title={section.title}>
+            <Faq items={(section.faq ?? []).map((entry) => ({ question: entry.question, answer: entry.answer }))} />
+          </Section>
+        );
       default:
         return (
           <Section key={key} id={key} title={section.title} lead={section.body}>
@@ -193,11 +200,14 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
             <Faq items={faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
           </Section>
         ) : null}
+
+        {route.lastModified ? (
+          <Container className="ss-small">
+            <p className="ss-small">Last updated {new Date(`${route.lastModified}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</p>
+          </Container>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>
   );
 }
-
-// Container is imported by pages that need it; keep the import honest.
-void Container;

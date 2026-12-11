@@ -10,7 +10,7 @@
       "path": "/",
       "contentKey": "home",
       "title": "Slowed Reverb — Free Slowed + Reverb Maker Online",
-      "description": "Make a slowed and reverb edit of any song free in your browser. Set the slowdown speed, add room reverb, keep the original pitch if you want, and download MP3 or WAV. No upload.",
+      "description": "Make a slowed + reverb edit of any song right in your browser, free — set speed, reverb and pitch, then download MP3 or WAV. Nothing uploads.",
       "index": true,
       "canonical": "/",
       "navLabel": "Slowed Reverb",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:675515f56d26f6c1366c38e3be1f0cb3373ab8ff690540503bff1fe2499b17ef",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-12"
     },
     {
       "path": "/contact/",
@@ -512,45 +512,37 @@
             ]
           },
           {
-            "type": "steps",
-            "variant": "three plain-numbered walk steps at text size, no zero-paddin",
-            "source": "how-it-works"
-          },
-          {
-            "type": "row",
+            "type": "stack",
             "children": [
               {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "what-is-slowed-reverb"
-                  }
-                ]
+                "type": "prose",
+                "source": "tiktok-sound"
               },
               {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "column-width figure of the visitor's real moment, small capt",
-                    "source": "what-is-slowed-reverb"
-                  }
-                ]
+                "type": "steps",
+                "source": "tiktok-settings"
+              },
+              {
+                "type": "prose",
+                "source": "make-now"
+              },
+              {
+                "type": "prose",
+                "source": "tune"
+              },
+              {
+                "type": "prose",
+                "source": "pitch"
+              },
+              {
+                "type": "prose",
+                "source": "export"
+              },
+              {
+                "type": "prose",
+                "source": "tiktok-faq"
               }
             ]
-          },
-          {
-            "type": "dataGrid",
-            "variant": "preset settings table: the three named edits as columns, spe",
-            "source": "presets"
-          },
-          {
-            "type": "actions",
-            "variant": "the page's one closing action in the tool's own verb, linkin",
-            "source": "start-your-edit"
           },
           {
             "type": "footer"
