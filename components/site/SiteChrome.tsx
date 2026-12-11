@@ -29,7 +29,11 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const path = currentPath ?? pathname ?? "/";
   const t = uiStringsFor(config.language);
   return (
-    <Header
+    <>
+      {/* Skip link: the first Tab stop on every page, ahead of the header's
+          links; it jumps past the nav to the page's main landmark (#main). */}
+      <a className="ss-skip" href="#main">Skip to main content</a>
+      <Header
       brand={
         <Brand
           name={config.brandName}
@@ -39,6 +43,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
       links={navLinks(config, path, t)}
       menuLabel={t.menu}
     />
+    </>
   );
 }
 

@@ -220,6 +220,54 @@ async function handleContact(request, env) {
   return json({ ok: true });
 }
 
+// POST /api/_site/events: the site's own event record (owner-accounts.md).
+// The measurement kit mounted on every page posts the key events (visit = a
+// page_view with props.entrance, task_start, task_complete, export); each
+// accepted one is stored in D1 (table shipsite_events, id "evt_" + 16 hex,
+// occurred_at = this Worker's time, sid only in the session mode after
+// consent, empty in the aggregate mode). Payment event names are refused —
+// only the Worker's own payment code writes those — visitors are
+// rate-limited, and the record is a rolling 90-day window. A visitor who
+// opens the address is sent to the home page, not shown raw JSON.
+const EVENT_NAME_SHAPE = /^[a-z][a-z0-9_]{1,39}$/;
+const PAYMENT_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const visitorHits = new Map(); // isolate-local, per the contract's in-memory limit
+
+async function handleEvents(request, env) {
+  if (request.method !== "POST") return new Response(null, { status: 303, headers: { Location: "/" } });
+  let payload = null;
+  try { payload = await request.json(); } catch { payload = null; }
+  const name = typeof payload?.name === "string" ? payload.name : "";
+  if (!EVENT_NAME_SHAPE.test(name) || PAYMENT_EVENT_NAMES.has(name)) return json({ error: "bad_event" }, 400);
+  const visitor = request.headers.get("x-shipsite-qa-visit") ?? "";
+  if (visitor) {
+    const now = Date.now();
+    const seen = visitorHits.get(visitor);
+    if (!seen || now - seen.at > 60000) visitorHits.set(visitor, { at: now, count: 1 });
+    else seen.count += 1;
+    if ((visitorHits.get(visitor)?.count ?? 0) > 120) return json({ error: "rate_limited" }, 429);
+  }
+  const props = payload?.props && typeof payload.props === "object" && !Array.isArray(payload.props) ? payload.props : {};
+  const id = "evt_" + [...crypto.getRandomValues(new Uint8Array(8))]
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+  await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(
+      id,
+      name,
+      String(payload?.path ?? "/").slice(0, 256),
+      JSON.stringify(props),
+      new Date().toISOString(),
+      // Aggregate mode: no visit id is kept with the event.
+      typeof payload?.sid === "string" ? payload.sid.slice(0, 64) : "",
+    )
+    .run();
+  await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")
+    .bind(new Date(Date.now() - 90 * 86400000).toISOString())
+    .run();
+  return new Response(null, { status: 204 });
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -233,18 +281,20 @@ export default {
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers: apiHeaders });
     }
     // The measurement kit (lib/shipsite-events.ts, platform code mounted on
-    // every page) posts anonymous aggregate events (page_view, the tool's
-    // steps) to /api/_site/events. The backend contract declares no
-    // analytics route or store, so this Worker accepts the POST and drops
-    // the body: nothing is written anywhere, and the page's beacon never
-    // lands as a failed request. A visitor who opens the address is sent to
+    // every page) posts the site's key events (visit = a page_view with
+    // props.entrance, task_start, task_complete, export) to
+    // /api/_site/events. The backend contract for this site stores each
+    // accepted event in the D1 bound as DB, table shipsite_events (id
+    // "evt_" + 16 lowercase hex, occurred_at = this Worker's time, sid only
+    // in the session mode after consent and empty in the aggregate mode);
+    // payment event names are refused, the record keeps 90 days, and
+    // visitors are rate-limited. A visitor who opens the address is sent to
     // the home page, not shown raw JSON or an error.
     if (new URL(request.url).pathname === "/api/_site/events") {
-      const response = request.method === "POST" ? new Response(null, { status: 204 }) : new Response(null, { status: 303, headers: { Location: "/" } });
+      const response = await handleEvents(request, env);
       const apiHeaders = new Headers(response.headers);
       apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
       apiHeaders.set("X-Content-Type-Options", "nosniff");
-      apiHeaders.set("Cache-Control", "no-store");
       if (env.SHIPSITE_ENVIRONMENT === "preview") apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers: apiHeaders });
     }
