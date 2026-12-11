@@ -80,6 +80,10 @@
 .sr-note p { margin-block: 0; color: var(--text-muted); }
 
 .sr-drop-icon { color: var(--accent); }
+/* After a file loads the drop area stays mounted (the tool keeps one file
+   input) but compacts to a quiet "choose another file" row. */
+.sr-drop-loaded .ss-drop { min-block-size: 0; padding: var(--space-xs) var(--space-s); }
+
 .sr-drop-title { font-size: var(--step-1); font-weight: 700; }
 .sr-drop-hint { color: var(--text-muted); }
 

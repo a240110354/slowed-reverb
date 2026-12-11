@@ -312,32 +312,34 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
         </div>
       ) : null}
 
-      {!hasFile ? (
-        <div
-          className="sr-drop-wrap"
-          onDragOver={(e: React.DragEvent) => {
-            e.preventDefault();
-            setDragOver(true);
-          }}
-          onDragLeave={() => setDragOver(false)}
-          onDrop={onDrop}
+      <div
+        className={hasFile ? "sr-drop-wrap sr-drop-loaded" : "sr-drop-wrap"}
+        onDragOver={(e: React.DragEvent) => {
+          e.preventDefault();
+          setDragOver(true);
+        }}
+        onDragLeave={() => setDragOver(false)}
+        onDrop={onDrop}
+      >
+        <Dropzone
+          over={dragOver}
+          file={<input ref={fileRef} type="file" data-tool-input="audio" accept=".mp3,.wav,.flac,.ogg,.aac,audio/*" onChange={(e) => { const f = e.target.files?.[0]; if (f) void loadFile(f); }} />}
+          choose={t.chooseFile}
         >
-          <Dropzone
-            over={dragOver}
-            file={<input ref={fileRef} type="file" data-tool-input="audio" accept=".mp3,.wav,.flac,.ogg,.aac,audio/*" onChange={(e) => { const f = e.target.files?.[0]; if (f) void loadFile(f); }} />}
-            choose={t.chooseFile}
-          >
-            <span className="sr-drop-icon" aria-hidden="true">
-              <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M15 20V6m0 0-5 5m5-5 5 5" />
-                <path d="M5 18v4.5A2.5 2.5 0 0 0 7.5 25h15a2.5 2.5 0 0 0 2.5-2.5V18" />
-              </svg>
-            </span>
-            <strong className="sr-drop-title">{t.dropTitle}</strong>
-            <span className="ss-small sr-drop-hint">{t.dropHint}</span>
-          </Dropzone>
-        </div>
-      ) : null}
+          {hasFile ? null : (
+            <>
+              <span className="sr-drop-icon" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M15 20V6m0 0-5 5m5-5 5 5" />
+                  <path d="M5 18v4.5A2.5 2.5 0 0 0 7.5 25h15a2.5 2.5 0 0 0 2.5-2.5V18" />
+                </svg>
+              </span>
+              <strong className="sr-drop-title">{t.dropTitle}</strong>
+              <span className="ss-small sr-drop-hint">{t.dropHint}</span>
+            </>
+          )}
+        </Dropzone>
+      </div>
 
       {error && !busy ? (
         <div className="sr-error" role="alert">
