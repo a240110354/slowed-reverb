@@ -4,6 +4,7 @@
 // a module worker (public/slowed-reverb.worker.js); nothing ever uploads.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Dropzone, Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
+import { track } from "@/lib/shipsite-events";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
 type Phase = "idle" | "decoding" | "ready" | "working" | "done" | "error";
@@ -441,7 +442,7 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
               <span className="sr-time">{clock(result.duration)}</span>
             </div>
             <div className="sr-result-actions">
-              <a className="ss-secondary sr-download" href={result.url} download={result.filename} data-shipsite-export={result.ext}>
+              <a className="ss-secondary sr-download" href={result.url} download={result.filename} data-shipsite-export={result.ext} onClick={() => track("export", { format: result.ext })}>
                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M8 3v8m0 0-3-3m3 3 3-3M3 13h10" />
                 </svg>

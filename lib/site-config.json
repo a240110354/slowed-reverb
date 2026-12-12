@@ -53,6 +53,7 @@
       "canonical": "/contact/",
       "navLabel": "Contact",
       "role": "contact",
+      "lastModified": "2026-12-12",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -69,8 +70,7 @@
       ],
       "copyContractRef": "copy:ab947e095ded3a0aee508b4a60f50786e69265dbbc902ede7ce0640b9bb3d58e",
       "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "publicExposure": true
     },
     {
       "path": "/privacy/",

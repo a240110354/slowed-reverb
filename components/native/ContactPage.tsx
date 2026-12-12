@@ -44,6 +44,16 @@ export default function ContactPage({ content, config, route }: NativeRouteProps
             </div>
           </Container>
         </div>
+        {route.lastModified ? (
+          <Container className="ss-small">
+            <p className="ss-small">
+              Last updated{" "}
+              <time dateTime={route.lastModified}>
+                {new Date(`${route.lastModified}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
+              </time>
+            </p>
+          </Container>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>
