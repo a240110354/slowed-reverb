@@ -163,7 +163,7 @@
       "description": "What Slowed Reverb is, how the in-browser tool works, who it is for, and how to reach us — free, no account, no upload, ever.",
       "index": true,
       "navLabel": "About",
-      "lastModified": "2026-12-11",
+      "lastModified": "2026-12-12",
       "canonical": "/about/"
     }
   ],
@@ -786,5 +786,6 @@
       ]
     }
   ],
-  "footerNote": "Slowed Reverb is an independent site run by its owner, not affiliated with any label, artist or platform. Your audio is processed in your own browser and never uploaded."
+  "footerNote": "Slowed Reverb is an independent site run by its owner, not affiliated with any label, artist or platform. Your audio is processed in your own browser and never uploaded.",
+  "attribution": false
 }

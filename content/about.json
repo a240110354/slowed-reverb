@@ -21,12 +21,8 @@
       "body": "Slowed Reverb is a single-purpose tool: you load a track you own, and it gives you back a slowed version with room reverb, ready to download as MP3 or WAV. The site takes its name from its domain — slowed reverb is exactly the job it does — and it is run as a solo project by its owner, with no company behind it, no sign-up and nothing to pay.",
       "items": [
         {
-          "title": "One job, done on one page",
-          "body": "The home page is the studio itself: load, pick a preset or set the speed and reverb yourself, audition against the original, and export. There is no second layer of features to find your way through."
-        },
-        {
-          "title": "Settings answered for you",
-          "body": "If you have never made a slowed edit before, the presets give you a working starting point, so you are not guessing at numbers on your first try. The settings guide on this site explains what each control does if you want to go deeper."
+          "body": "If you have never made a slowed edit before, the presets on the tool give you a working starting point — the tool opens pre-set to 0.85× speed, tape-style pitch drop and about 30% room reverb. Its settings section explains what each control does if you want to go deeper.",
+          "title": "Settings answered for you"
         }
       ]
     },
