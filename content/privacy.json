@@ -76,6 +76,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy — Slowed Reverb"
+    "name": "Privacy Policy — Slowed Reverb",
+    "dateModified": "2026-12-11"
   }
 }
