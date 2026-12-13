@@ -17,78 +17,78 @@
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
       "body": "Three steps, all on this page. Most edits take under a minute once your file is loaded.",
+      "id": "how-it-works",
       "steps": [
         {
-          "title": "Load your track",
-          "body": "Drop an MP3, WAV, FLAC, OGG or AAC file onto the deck, or pick one from your device. The file opens in your browser, so loading is instant and nothing is transferred anywhere."
+          "body": "Drop an MP3, WAV, FLAC, OGG or AAC file onto the deck, or pick one from your device. The file opens in your browser, so loading is instant and nothing is transferred anywhere.",
+          "title": "Load your track"
         },
         {
-          "title": "Set the slowdown and the room",
-          "body": "Choose a slowdown speed — 0.85x is the classic sweet spot — and decide whether the pitch follows the tape down or stays in the original key. Then set how much room reverb surrounds the track and hear the change as it plays."
+          "body": "Choose a slowdown speed — 0.85x is the classic sweet spot — and decide whether the pitch follows the tape down or stays in the original key. Then set how much room reverb surrounds the track and hear the change as it plays.",
+          "title": "Set the slowdown and the room"
         },
         {
-          "title": "Download the edit",
-          "body": "Export the result as an MP3 you can post, or take a WAV export when you want the lossless file for further editing. Either download saves straight to your device."
+          "body": "Export the result as an MP3 you can post, or take a WAV export when you want the lossless file for further editing. Either download saves straight to your device.",
+          "title": "Download the edit"
         }
-      ]
+      ],
+      "title": "How it works"
     },
     {
+      "body": "A slowed and reverb edit plays a song a little slower than recorded and adds the sound of a real room around it. Slowing a track also lowers its pitch, which makes vocals warmer and deeper and gives the low end a natural bass boost. A layer of room reverb makes the whole thing feel like it was played late at night in a large, empty space. The [about slowed reverb](/about/) page tells the fuller story.",
       "id": "what-is-slowed-reverb",
-      "title": "What is a slowed and reverb edit?",
-      "body": "A slowed and reverb edit plays a song a little slower than recorded and adds the sound of a real room around it. Slowing a track also lowers its pitch, which makes vocals warmer and deeper and gives the low end a natural bass boost. A layer of room reverb makes the whole thing feel like it was played late at night in a large, empty space.",
       "items": [
         {
-          "title": "The sound",
-          "body": "Deep, dreamy and spacious. Drums breathe with more room around them, vocal tails linger, and the track sits further back in the mix."
+          "body": "Deep, dreamy and spacious. Drums breathe with more room around them, vocal tails linger, and the track sits further back in the mix.",
+          "title": "The sound"
         },
         {
-          "title": "Where you hear it",
-          "body": "TikTok edits, lo-fi playlists and chill mixes. The style grew out of slowed tape culture and became the default sound for short-form edits."
+          "body": "TikTok edits, lo-fi playlists and chill mixes. The style grew out of slowed tape culture and became the default sound for short-form edits.",
+          "title": "Where you hear it"
         },
         {
-          "title": "How slow is too slow?",
-          "body": "Below about 0.75x the slowdown starts to smear vocals and drums into each other, so most edits stay between 0.8x and 0.9x. The presets on this page all sit inside that range."
+          "body": "Below about 0.75x the slowdown starts to smear vocals and drums into each other, so most edits stay between 0.8x and 0.9x. The presets on this page all sit inside that range.",
+          "title": "How slow is too slow?"
         }
-      ]
+      ],
+      "title": "What is a slowed and reverb edit?"
     },
     {
-      "id": "local-processing",
-      "title": "Your music stays on your device",
       "body": "Everything runs in your browser on the Web Audio engine. The file you load is never uploaded, no account is created, and the finished export is written straight from your browser to your downloads. That is why the tool is free: there is no server doing the work, so there is nothing to pay for per song. The [privacy policy](/privacy/) explains what the site handles in full.",
+      "id": "local-processing",
       "items": [
         {
-          "title": "Works on a modern browser",
-          "body": "Any current Chrome, Edge, Firefox or Safari on desktop or phone can run the edit. Very old browsers may not play back correctly."
+          "body": "Any current Chrome, Edge, Firefox or Safari on desktop or phone can run the edit. Very old browsers may not play back correctly.",
+          "title": "Works on a modern browser"
         }
-      ]
+      ],
+      "title": "Your music stays on your device"
     },
     {
-      "id": "presets",
-      "title": "Audio presets to start from",
       "body": "You do not need to dial in settings from zero. These three audio presets cover the edits people make most, and each uses the speed, pitch and room reverb settings on this page.",
+      "id": "presets",
       "items": [
         {
-          "title": "Late-night lo-fi",
-          "body": "Slow to 0.85x, leave pitch linked to the tape, and set a moderate room reverb. The standard edit for TikTok and lo-fi posts."
+          "body": "Slow to 0.85x, leave pitch linked to the tape, and set a moderate room reverb. The standard edit for TikTok and lo-fi posts.",
+          "title": "Late-night lo-fi"
         },
         {
-          "title": "Clean slowed",
-          "body": "Slow to around 0.9x with pitch preservation on, light room reverb. Keeps the original key, so the track still works over your own beat or video."
+          "body": "Slow to around 0.9x with pitch preservation on, light room reverb. Keeps the original key, so the track still works over your own beat or video.",
+          "title": "Clean slowed"
         },
         {
-          "title": "Dreamy wash",
-          "body": "Slow to 0.8x, pitch linked, generous room reverb. Slowest and deepest of the three; best for ambient or sleep-style edits."
+          "body": "Slow to 0.8x, pitch linked, generous room reverb. Slowest and deepest of the three; best for ambient or sleep-style edits.",
+          "title": "Dreamy wash"
         }
-      ]
+      ],
+      "title": "Audio presets to start from"
     },
     {
-      "id": "start-your-edit",
-      "title": "Ready when your song is",
       "body": "Load a file above and hear the edit before you export it.",
-      "cta": "Make my slowed edit"
+      "cta": "Make my slowed edit",
+      "id": "start-your-edit",
+      "title": "Ready when your song is"
     }
   ],
   "schema": {
