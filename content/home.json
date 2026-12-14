@@ -2,7 +2,7 @@
   "title": "Slowed Reverb — Free Slowed + Reverb Maker Online",
   "description": "Make a slowed and reverb edit of any song free in your browser. Set the slowdown, add room reverb, and download MP3 or WAV. Nothing uploads.",
   "h1": "Slowed and reverb maker, free in your browser",
-  "heroText": "Slowed Reverb turns any song into a slowed and reverb edit right on this page. Drop in an MP3, WAV, FLAC, OGG or AAC file, set how far it slows, add room reverb, and download the finished track as MP3 or WAV. Your file never leaves your device, and the tool is free with no sign-up.",
+  "heroText": "Slowed Reverb turns any song into a slowed and reverb edit right on this page: drop in a track, set how far it slows, add room reverb, and download the finished file as MP3 or WAV.",
   "ctas": [
     {
       "label": "Slow a song now",
@@ -21,7 +21,7 @@
       "id": "how-it-works",
       "steps": [
         {
-          "body": "Drop an MP3, WAV, FLAC, OGG or AAC file onto the deck, or pick one from your device. The file opens in your browser, so loading is instant and nothing is transferred anywhere.",
+          "body": "Drop a file onto the deck or pick one from your device — it opens straight in your browser, so loading is instant.",
           "title": "Load your track"
         },
         {
@@ -79,7 +79,7 @@
     },
     {
       "body": "Load a file above and hear the edit before you export it.",
-      "cta": "Make my slowed edit",
+      "cta": "Apply slowdown + reverb",
       "id": "start-your-edit",
       "title": "Ready when your song is"
     }
@@ -115,30 +115,6 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is Slowed Reverb free to use?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The tool runs entirely in your browser, so there is no server cost per song and no reason to charge. There is no sign-up, no account and no limit on how many edits you make."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What file formats can I load and save?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You can load MP3, WAV, FLAC, OGG and AAC files. You can save the finished edit as MP3, which is small and ready to post, or as WAV, which is lossless and better if you plan to edit the audio further."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does my song get uploaded anywhere?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The slowdown, the reverb and the export all happen inside your own browser. Your audio file never leaves your device, which is also why loading and exporting are quick."
-            }
-          },
-          {
-            "@type": "Question",
             "name": "What does keeping the original pitch do?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -166,23 +142,7 @@
             "name": "How slow should I go?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "0.85x is the default and the classic sweet spot. Slow songs that already breathe - ballads, acoustic, lo-fi - sit better around 0.9x, where lyrics stay easy to follow; pop, hip-hop and dance tracks can take around 0.8x for the full deep feel. Below about 0.75x the slowdown starts to smear vocals and drums into each other. Work from the Late-night lo-fi preset and change one thing at a time: speed first, listen, then reverb."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which format should I export?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "MP3 for posting - it is small, accepted everywhere, and at the deck's export quality the difference is inaudible once the app re-encodes your video anyway. Keep WAV for the step before you post: lossless, better if the file goes through another editor first."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How loud should the export be?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Export at full, normal level and let the app do the leveling. TikTok, like broadcast and streaming, targets a standard playback loudness, so a track you pre-quiet just ends up quieter than everyone else's on the feed."
+              "text": "0.85x is the default and the classic sweet spot. Ballads and lo-fi sit better around 0.9x, pop and dance can take 0.8x, and below about 0.75x vocals and drums start to smear into each other. Work from the Late-night lo-fi preset and change one thing at a time. The site's about page has the fuller story."
             }
           }
         ]
@@ -190,18 +150,6 @@
     ]
   },
   "faq": [
-    {
-      "question": "Is Slowed Reverb free to use?",
-      "answer": "Yes. The tool runs entirely in your browser, so there is no server cost per song and no reason to charge. There is no sign-up, no account and no limit on how many edits you make."
-    },
-    {
-      "question": "What file formats can I load and save?",
-      "answer": "You can load MP3, WAV, FLAC, OGG and AAC files. You can save the finished edit as MP3, which is small and ready to post, or as WAV, which is lossless and better if you plan to edit the audio further."
-    },
-    {
-      "question": "Does my song get uploaded anywhere?",
-      "answer": "No. The slowdown, the reverb and the export all happen inside your own browser. Your audio file never leaves your device, which is also why loading and exporting are quick."
-    },
     {
       "question": "What does keeping the original pitch do?",
       "answer": "With pitch preservation off, slowing the track lowers its pitch too, which is the classic deep, tape-like sound. With it on, the track slows down but every note stays in its original key, which suits singing along, dancing or practicing an instrument."
@@ -216,15 +164,7 @@
     },
     {
       "question": "How slow should I go?",
-      "answer": "0.85x is the default and the classic sweet spot. Slow songs that already breathe - ballads, acoustic, lo-fi - sit better around 0.9x, where lyrics stay easy to follow; pop, hip-hop and dance tracks can take around 0.8x for the full deep feel. Below about 0.75x the slowdown starts to smear vocals and drums into each other. Work from the Late-night lo-fi preset and change one thing at a time: speed first, listen, then reverb."
-    },
-    {
-      "question": "Which format should I export?",
-      "answer": "MP3 for posting - it is small, accepted everywhere, and at the deck's export quality the difference is inaudible once the app re-encodes your video anyway. Keep WAV for the step before you post: lossless, better if the file goes through another editor first."
-    },
-    {
-      "question": "How loud should the export be?",
-      "answer": "Export at full, normal level and let the app do the leveling. TikTok, like broadcast and streaming, targets a standard playback loudness, so a track you pre-quiet just ends up quieter than everyone else's on the feed."
+      "answer": "0.85x is the default and the classic sweet spot. Ballads and lo-fi sit better around 0.9x, pop and dance can take 0.8x, and below about 0.75x vocals and drums start to smear into each other. Work from the Late-night lo-fi preset and change one thing at a time. The [about slowed reverb](/about/) page has the fuller story."
     }
   ]
 }

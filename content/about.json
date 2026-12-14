@@ -57,6 +57,21 @@
       ]
     },
     {
+      "id": "export-choices",
+      "title": "Choosing your export settings",
+      "body": "Two small decisions are left to you at the export step: the file format and the loudness. MP3 for posting — it is small, accepted everywhere, and at the deck's export quality the difference is inaudible once the app re-encodes your video anyway. Keep WAV for the step before you post: it is lossless and better if the file goes through another editor first. As for loudness, export at full, normal level and let the app do the leveling — TikTok, like broadcast and streaming, targets a standard playback loudness, so a track you pre-quiet just ends up quieter than everyone else's on the feed.",
+      "items": [
+        {
+          "title": "MP3 vs WAV at a glance",
+          "body": "MP3: small, ready to post, no audible loss after the app re-encodes. WAV: lossless, the right pick when another edit comes first."
+        },
+        {
+          "title": "One rule for loudness",
+          "body": "Export at normal level; the platform levels it for you. Quieting the track yourself only costs you volume on the feed."
+        }
+      ]
+    },
+    {
       "id": "reach-us",
       "title": "How to reach us",
       "body": "Slowed Reverb is run by one person, and the honest way to reach them is the form on the contact page — it goes straight to the owner, who reads and answers what comes in. Bug reports, a track that would not load, or a suggestion for the presets all belong there.",

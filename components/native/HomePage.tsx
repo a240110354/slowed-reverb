@@ -104,12 +104,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
         );
       case "tiktok-settings":
         return (
-          <Section key={key} id={key} title={section.title} lead={section.body} aside={<SettingsTable settings={section.settings ?? []} />}>
-            <p>
-              These are the deck's own <strong>Late-night lo-fi</strong> preset. Set them on the controls at the top of this
-              page, play your song through, and export when it sounds right.
-            </p>
-          </Section>
+          <Section key={key} id={key} title={section.title} lead={section.body} aside={<SettingsTable settings={section.settings ?? []} />} />
         );
       case "tiktok-faq":
         return (
