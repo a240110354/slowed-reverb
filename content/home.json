@@ -36,6 +36,36 @@
       "title": "How it works"
     },
     {
+      "body": "A slowed and reverb edit plays a song a little slower than recorded and adds the sound of a real room around it. Slowing a track also lowers its pitch, which makes vocals warmer and deeper and gives the low end a natural bass boost. A layer of room reverb makes the whole thing feel like it was played late at night in a large, empty space.",
+      "id": "what-is-slowed-reverb",
+      "items": [
+        {
+          "body": "Deep, dreamy and spacious. Drums breathe with more room around them, vocal tails linger, and the track sits further back in the mix.",
+          "title": "The sound"
+        },
+        {
+          "body": "TikTok edits, lo-fi playlists and chill mixes. The style grew out of slowed tape culture and became the default sound for short-form edits.",
+          "title": "Where you hear it"
+        },
+        {
+          "body": "Nightcore and sped-up edits push a song faster and brighter instead. This tool focuses on the slowed side of that family.",
+          "title": "The opposite: nightcore"
+        }
+      ],
+      "title": "What is a slowed and reverb edit?"
+    },
+    {
+      "body": "Everything runs in your browser on the Web Audio engine. The file you load is never uploaded, no account is created, and the finished export is written straight from your browser to your downloads. That is why the tool is free: there is no server doing the work, so there is nothing to pay for per song. The [privacy policy](/privacy/) explains what the site handles in full.",
+      "id": "local-processing",
+      "items": [
+        {
+          "body": "Any current Chrome, Edge, Firefox or Safari on desktop or phone can run the edit. Very old browsers may not play back correctly.",
+          "title": "Works on a modern browser"
+        }
+      ],
+      "title": "Your music stays on your device"
+    },
+    {
       "body": "You do not need to dial in settings from zero. These three audio presets cover the edits people make most, and each uses the speed, pitch and room reverb settings on this page.",
       "id": "presets",
       "items": [
