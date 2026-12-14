@@ -23,7 +23,7 @@ const primary = {
   // The deck (tool surface)
   deckName: "Slowed and reverb deck",
   dropTitle: "Drop a song on the deck",
-  dropHint: "MP3, WAV, FLAC, OGG or AAC — it opens in this tab and never uploads",
+  dropHint: "Free, no sign-up — MP3, WAV, FLAC, OGG or AAC opens in this tab and never uploads",
   chooseFile: "Choose a file",
   speedLabel: "Speed",
   pitchLabel: "Pitch",
@@ -37,9 +37,6 @@ const primary = {
   applyWaiting: "Choose a song first",
   working: "Working…",
   cancel: "Cancel",
-
-  noteTitle: "Nothing uploads",
-  noteBody: "The slowdown, the reverb and the export run in this tab, on your own device. No account, no upload — your song never leaves it.",
 
   // Working states
   stageDecode: "Opening the file…",
