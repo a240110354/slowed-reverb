@@ -467,20 +467,10 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
     </div>
   );
 
-  const note = (
-    <aside className="sr-note">
-      <h3 className="sr-note-title">{t.noteTitle}</h3>
-      <p className="ss-small">{t.noteBody}</p>
-    </aside>
-  );
-
   return (
     <div data-tool="slowed-reverb-maker" data-capability="slowed-reverb-maker" data-operation="tool-spec" data-state={dataState} data-task-reason={phase === "error" ? error : undefined}>
       <ToolFrame id="slowed-reverb" label={t.deckName} state={dataState} error={phase === "error" ? error ?? undefined : undefined} options={<Fields><Field label={t.formatLabel} htmlFor="sr-format"><select id="sr-format" data-tool-input="format" value={format} onChange={(e) => setFormat(e.target.value === "mp3" ? "mp3" : "wav")}><option value="wav">WAV</option><option value="mp3">MP3</option></select></Field><p className="ss-small sr-mp3-note">{t.mp3Note}</p></Fields>} optionsLabel={t.moreOptions}>
-        <div className="sr-deck-grid">
-          {deck}
-          {note}
-        </div>
+        {deck}
       </ToolFrame>
       <audio ref={originalAudioRef} src={originalUrlRef.current ?? undefined} preload="none" onPlay={() => setPlayingOriginal(true)} onPause={() => setPlayingOriginal(false)} onEnded={() => setPlayingOriginal(false)} />
     </div>

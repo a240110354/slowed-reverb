@@ -96,12 +96,7 @@ main > .ss-container,
 .ss-footer-small p { margin-block: 0; }
 
 /* The deck: one tape-deck card; the controls read as one instrument. */
-.sr-deck-grid { display: flex; flex-wrap: wrap; gap: var(--space-m-l); flex: 1 1 auto; align-items: stretch; }
-.sr-deck { flex: 1 1 34rem; min-inline-size: 0; display: flex; flex-direction: column; gap: var(--ss-related); }
-.sr-deck-grid > .sr-note { flex: 0 1 15rem; min-inline-size: 12rem; align-self: center; }
-.sr-note { background: var(--surface-alt); border-radius: var(--radius-inner); padding: var(--space-s) var(--space-m); }
-.sr-note-title { font-family: inherit; font-weight: 700; font-size: var(--step-0); color: var(--accent); margin-block: 0 var(--space-3xs); }
-.sr-note p { margin-block: 0; color: var(--text-muted); }
+.sr-deck { min-inline-size: 0; display: flex; flex-direction: column; gap: var(--ss-related); }
 
 .sr-drop-icon { color: var(--accent); }
 /* After a file loads the drop area stays mounted (the tool keeps one file
