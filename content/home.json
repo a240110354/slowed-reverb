@@ -85,6 +85,89 @@
       "title": "Audio presets to start from"
     },
     {
+      "body": "For a slowed reverb edit that works on TikTok, here is the whole recipe in one place — the same numbers the deck at the top of this page uses for its Late-night lo-fi preset. Set them, listen to your song, and export.",
+      "id": "tiktok-settings",
+      "settings": [
+        { "name": "Speed", "value": "0.85×" },
+        { "name": "Pitch", "value": "Follows the tape down" },
+        { "name": "Room reverb", "value": "About 30%" },
+        { "name": "Export", "value": "MP3 or WAV, written in your browser — nothing uploads" }
+      ],
+      "title": "TikTok settings, quick answer: 0.85x speed, tape-style pitch drop, 30% reverb, MP3 export"
+    },
+    {
+      "body": "The three numbers in the table above are not arbitrary — each one answers something about how the edit is actually heard.",
+      "id": "why-three-numbers",
+      "items": [
+        {
+          "body": "Most TikTok plays through a phone speaker, which rolls off deep bass and thins bright highs. 0.85x slows the song enough to sound deliberate and weighted on that speaker without smearing the words, and it is where the tape-style pitch drop first reads clearly.",
+          "title": "0.85x, for the phone speaker"
+        },
+        {
+          "body": "When the pitch follows the slowdown, vocals drop a little and come out warmer and deeper — the part of the sound people call slowed reverb. That warmth, not the speed alone, is what makes an edit feel late at night.",
+          "title": "Tape pitch, for vocal warmth"
+        },
+        {
+          "body": "About 30% reverb puts the track in a real room: the vocal sits slightly back, drums breathe, tails linger. Push much past that on a phone and the words drown; use much less and it sounds like the original with an echo on it.",
+          "title": "30% reverb, for room feel"
+        }
+      ],
+      "title": "Why these three numbers: phone speakers, vocal warmth, room feel"
+    },
+    {
+      "body": "0.85x is the default, not a law. Slide it by the song's own tempo, staying inside the 0.8x–0.9x band the presets above share (the floor of that band is explained earlier on this page).",
+      "id": "fine-tune-by-song",
+      "items": [
+        {
+          "body": "Ballads, acoustic and lo-fi tracks already breathe, so they need less help: take them up to about 0.9x, where lyrics stay easy to follow and the room reverb carries the mood. The Clean slowed preset starts here.",
+          "title": "Slow songs: to 0.9x"
+        },
+        {
+          "body": "Pop, hip-hop and dance tracks can take more slowing: around 0.8x gives the full deep feel, and the Dreamy wash preset sits at that edge for ambient or sleep-style edits.",
+          "title": "Fast songs: near 0.8x"
+        },
+        {
+          "body": "Work from the Late-night lo-fi preset and change one thing at a time — speed first, listen, then reverb. Judge the result on headphones and on a phone speaker if you have both.",
+          "title": "Nudge, then listen"
+        }
+      ],
+      "title": "Fine-tune by song: slow songs to 0.9x, fast songs near 0.8x"
+    },
+    {
+      "body": "The deck's pitch switch decides the biggest character question of the edit.",
+      "id": "pitch-follows",
+      "items": [
+        {
+          "body": "Leave it linked when the deep, dreamy sound is the point — moody edits, ambient washes, the classic late-night post. The drop is part of what makes it a slowed reverb edit.",
+          "title": "Follow the tape"
+        },
+        {
+          "body": "Flip pitch preservation on when the edit has to line up with something else: singing along, a dance challenge that needs the familiar key, a cover on top, or your own beat underneath. The track slows, every note stays in its original key — the Clean slowed preset does this.",
+          "title": "Keep the original key"
+        },
+        {
+          "body": "The switch flips between the two instantly, so try your song both ways before you export. Which one works is a per-song call, not a rule.",
+          "title": "Try both before you export"
+        }
+      ],
+      "title": "Does the pitch follow? When to keep the original key"
+    },
+    {
+      "body": "Two last questions before the file leaves this page, and both have short answers.",
+      "id": "tiktok-format-loudness",
+      "items": [
+        {
+          "body": "MP3 for posting — it is small, accepted everywhere, and at the deck's export quality the difference is inaudible once the app re-encodes your video anyway. Keep WAV for the step before TikTok: lossless, better if the file goes through another editor first.",
+          "title": "Which format do I export?"
+        },
+        {
+          "body": "Export at full, normal level and let the app do the leveling. TikTok, like broadcast and streaming, targets a standard playback loudness — the model behind broadcast's [EBU R128](https://tech.ebu.ch/publications/r128) and the [ITU-R BS.1770 recommendation](https://www.itu.int/rec/R-REC-BS.1770) — so a track you pre-quiet just ends up quieter than everyone else's on the feed.",
+          "title": "How loud should the export be?"
+        }
+      ],
+      "title": "Two questions before you post: format and loudness"
+    },
+    {
       "body": "Load a file above and hear the edit before you export it.",
       "cta": "Make my slowed edit",
       "id": "start-your-edit",
