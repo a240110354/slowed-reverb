@@ -9,12 +9,14 @@ import type { NativeRouteProps } from "./registry";
 import { SlowedReverbDeck } from "./SlowedReverbDeck";
 
 type CopyItem = { title?: string; body?: string };
+type CopySetting = { name?: string; value?: string };
 type CopySection = {
   id?: string;
   title?: string;
   body?: string;
   items?: CopyItem[];
   steps?: CopyItem[];
+  settings?: CopySetting[];
   faq?: { question: string; answer: string }[];
 };
 
@@ -87,6 +89,23 @@ function PresetTable({ items }: { items: CopyItem[] }) {
   );
 }
 
+function SettingsTable({ settings }: { settings: CopySetting[] }) {
+  return (
+    <div className="ss-scroll">
+      <table className="sr-presets">
+        <tbody>
+          {settings.map((setting, index) => (
+            <tr key={setting.name ?? index}>
+              <th scope="row">{setting.name}</th>
+              <td className={setting.name === "Speed" || setting.name === "Room reverb" ? "sr-num" : undefined}>{setting.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default function HomePage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const sections = (content.sections ?? []) as CopySection[];
@@ -136,6 +155,15 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
         return (
           <Section key={key} id={key} title={section.title} lead={section.body}>
             <PresetTable items={section.items ?? []} />
+          </Section>
+        );
+      case "tiktok-settings":
+        return (
+          <Section key={key} id={key} title={section.title} lead={section.body} aside={<SettingsTable settings={section.settings ?? []} />}>
+            <p>
+              These are the deck's own <strong>Late-night lo-fi</strong> preset. Set them on the controls at the top of this
+              page, play your song through, and export when it sounds right.
+            </p>
           </Section>
         );
       case "start-your-edit":
