@@ -52,8 +52,8 @@ function drawWave(canvas: HTMLCanvasElement, peaks: Float32Array | null, progres
   const gap = Math.max(1, Math.round(width / count / 5));
   const barWidth = Math.max(1, width / count - gap);
   const styles = getComputedStyle(canvas);
-  const rest = styles.getPropertyValue("--wave-rest").trim() || "#8f7666";
-  const live = styles.getPropertyValue("--accent").trim() || "#eda75c";
+  const rest = styles.getPropertyValue("--wave-rest").trim() || "#c9c5be";
+  const live = styles.getPropertyValue("--accent").trim() || "#c2761f";
   let max = 0.01;
   for (let i = 0; i < count; i++) if (peaks[i] > max) max = peaks[i];
   for (let i = 0; i < count; i++) {

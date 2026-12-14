@@ -392,7 +392,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
-        <meta name="theme-color" content={v?.colors?.background ?? "#0f141a"} />
+        <meta name="theme-color" content={v?.colors?.background ?? "#ffffff"} />
         {fontLinks.length ? <link rel="preconnect" href="https://fonts.googleapis.com" /> : null}
         {fontLinks.length ? <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /> : null}
         {/* W6-2: preload the font stylesheets so discovery does not wait for
