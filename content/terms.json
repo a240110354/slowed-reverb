@@ -79,6 +79,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Use — Slowed Reverb"
+    "name": "Terms of Use — Slowed Reverb",
+    "dateModified": "2026-12-11"
   }
 }

@@ -27,6 +27,16 @@ export default function AboutPage({ content, config, route }: NativeRouteProps) 
           </Container>
         </div>
         <DocBody sections={content.sections ?? []} faq={content.faq ?? []} strings={t} />
+        {route.lastModified ? (
+          <Container className="ss-small">
+            <p className="ss-small">
+              Last updated{" "}
+              <time dateTime={route.lastModified}>
+                {new Date(`${route.lastModified}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
+              </time>
+            </p>
+          </Container>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>
