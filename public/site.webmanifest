@@ -4,8 +4,8 @@
   "description": "Turn any song into a slowed + reverb edit in your browser: presets, pitch preservation, real-time preview, MP3/WAV export. Free, no sign-up, nothing uploaded.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#1d1512",
-  "theme_color": "#1d1512",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/favicon.svg",

@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-17 · Primary button ink: --on-accent is #000000, not white — accent stays #c2761f; white ink on it is 3.56:1 and fails the platform 4.5:1 token-cascade check. — why: Owner asked for the warm #c2761f primary button; QA's token-cascade blocked white-on-#c2761f, so the ink (not the owner-pinned accent) moved: 5.91:1 base, 4.68:1 hover. Reverting to white text will re-fail the check. (from run_4d82eb9a-c49)
 
 ## Open issues
 - 2026-12-11 · Home first screen rendered and verified (1440x900 + 390 screenshots, Apply button above the fold); open issue closed 2026-12-11. — why: render_draft could not run in the earlier run (owner browser allowance spent); this run rendered and measured the deck, capping the drop area (.sr-drop-loaded / first-screen clamp in app/globals.css). (from run_1e8acbd6-21c)
