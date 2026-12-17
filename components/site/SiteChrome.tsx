@@ -9,7 +9,12 @@ import type { SiteConfig } from "@/lib/site-config";
 
 function navLinks(config: SiteConfig, path: string, t: ReturnType<typeof uiStringsFor>) {
   const current = (href: string) => (href === path ? "page" : undefined);
-  const fromConfig = (config.nav ?? []).map((item, index) => (
+  const fromConfig = (config.nav ?? [])
+      // The brand link in the header already leads home; a nav entry with the
+      // same label and destination would render a second identical link on the
+      // same row (QA rendered-layout), so it stays out of the nav and the menu.
+      .filter((item) => item.href !== "/" && item.label !== config.brandName)
+      .map((item, index) => (
     <a key={`${item.href}-${index}`} href={item.href} aria-current={current(item.href)}>
       {item.label}
     </a>

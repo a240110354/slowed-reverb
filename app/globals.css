@@ -59,8 +59,14 @@
   padding-inline: var(--space-2xs);
   border-radius: var(--radius-inner);
 }
-.ss-header-nav > a:hover { color: var(--accent); }
-.ss-header-nav > a[aria-current="page"] { color: var(--accent); }
+.ss-brand {
+  text-decoration: none;
+}
+.ss-header-nav > a:hover {
+  color: var(--accent-ink);
+}
+.ss-header-nav > a[aria-current="page"] {
+  color: var(--accent-ink); }
 .ss-brand-name { font-family: "Anton", "Arial Narrow", sans-serif; font-size: var(--step-1); letter-spacing: 0.02em; }
 .ss-header-drawer { background: var(--surface); }
 
@@ -129,7 +135,8 @@ main > .ss-container,
 .sr-pct { font-variant-numeric: tabular-nums; color: var(--text); }
 
 .sr-quiet-link { background: none; border: 0; padding: 0; color: var(--quiet); text-decoration: underline; text-underline-offset: 3px; font: inherit; font-size: var(--step--1); cursor: pointer; min-block-size: 24px; }
-.sr-quiet-link:hover { color: var(--accent); }
+.sr-quiet-link:hover {
+  color: var(--accent-ink); }
 
 .sr-result { display: flex; flex-direction: column; gap: var(--ss-related); }
 .sr-stretch { margin-block: 0; font-size: var(--step-1); font-weight: 700; color: var(--accent); }
@@ -184,7 +191,8 @@ main > .ss-container,
   padding: var(--space-2xs) var(--space-3xs);
   font-weight: 600;
 }
-.ss-doc-quiet:hover { color: var(--accent); }
+.ss-doc-quiet:hover {
+  color: var(--accent-ink); }
 
 .ss-contact { margin-block: 0 var(--ss-section); }
 .ss-contact-grid { display: grid; gap: var(--ss-group); grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr)); align-items: start; }
@@ -229,7 +237,8 @@ main > .ss-container,
 .ss-form-send { justify-content: center; min-block-size: 44px; font-weight: 700; }
 .ss-form-send:disabled { opacity: 0.7; cursor: progress; }
 .ss-form-status { margin-block: 0; color: var(--text-muted); min-block-size: 1.3em; }
-.ss-form-status[data-state="sent"] { color: var(--accent); }
+.ss-form-status[data-state="sent"] {
+  color: var(--accent-ink); }
 .ss-form-status[data-state="invalid"],
 .ss-form-status[data-state="rate"],
 .ss-form-status[data-state="network"] { color: #a13c2c; }
