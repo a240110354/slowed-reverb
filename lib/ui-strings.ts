@@ -30,6 +30,7 @@ const primary = {
   pitchLinked: "Pitch follows the tape down",
   pitchPreserved: "Keep the original pitch",
   reverbLabel: "Reverb",
+  fineTuneLabel: "Fine-tune speed, pitch and reverb",
   formatLabel: "Export format",
   moreOptions: "More options",
   mp3Note: "MP3 export loads a small encoder (about 0.5 MB) from this site, once, the first time you export.",

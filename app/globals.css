@@ -108,6 +108,23 @@ main > .ss-container,
 /* After a file loads the drop area stays mounted (the tool keeps one file
    input) but compacts to a quiet "choose another file" row. */
 .sr-drop-loaded .ss-drop { min-block-size: 0; padding: var(--space-xs) var(--space-s); }
+/* No song yet: the step a visitor can take (choosing one) carries the accent;
+   the apply action waits in a quiet outline until a file is loaded, then the
+   emphasis moves to it (it returns to the kit's filled primary). */
+.sr-no-file .ss-file {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--on-accent);
+  font-weight: 700;
+}
+.sr-no-file .ss-file:hover { background: #a9681a; }
+.sr-deck.sr-no-file .ss-primary {
+  background: transparent;
+  border: 1px solid var(--edge);
+  color: var(--text-muted);
+}
+.sr-deck.sr-no-file .ss-primary:hover { background: transparent; }
+.sr-deck.sr-no-file .ss-primary[aria-disabled="true"] { opacity: 1; }
 /* P4: the whole tool loop fits one screen at 1440x900 — the kit lets a wide
    first-screen drop area grow to 40svh, which pushes the primary button below
    the fold; the deck caps it so input, controls and Apply all fit. */
@@ -145,7 +162,7 @@ main > .ss-container,
 .sr-transport { display: flex; align-items: center; gap: var(--space-s); }
 .sr-transport .sr-play { flex: none; }
 .sr-time { font-variant-numeric: tabular-nums; font-size: var(--step--1); color: var(--text-muted); flex: none; }
-.sr-seek { flex: 1 1 8rem; min-inline-size: 6rem; appearance: none; block-size: 6px; border-radius: 3px; background: var(--line); }
+.sr-seek { flex: 1 1 8rem; min-inline-size: 6rem; appearance: none; block-size: 6px; border-radius: 3px; background: var(--edge); }
 .sr-seek::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2px solid var(--background); }
 .sr-seek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 2px solid var(--background); }
 .sr-result-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-s); }
