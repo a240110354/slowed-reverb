@@ -295,7 +295,7 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
   const labelValue = (suffix: string, v: number) => `${suffix === "%" ? Math.round(v) : speedText(v)}${suffix}`;
 
   const deck = (
-    <div className="sr-deck">
+    <div className={hasFile ? "sr-deck" : "sr-deck sr-no-file"}>
       {hasFile && fileMeta ? (
         <div className="sr-file-row">
           <div className="sr-file-meta">
@@ -364,20 +364,23 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
         </div>
       ) : null}
 
-      <Fields>
-        <Field label={t.speedLabel} htmlFor="sr-speed" value={`${labelValue("×", speed)}`}>
-          <input id="sr-speed" type="range" data-tool-input="speed" min={0.5} max={1} step={0.01} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} />
-        </Field>
-        <Field label={t.pitchLabel} htmlFor="sr-pitch">
-          <select id="sr-pitch" data-tool-input="pitch" value={pitch} onChange={(e) => setPitch(e.target.value === "preserved" ? "preserved" : "linked")}>
-            <option value="linked">{t.pitchLinked}</option>
-            <option value="preserved">{t.pitchPreserved}</option>
-          </select>
-        </Field>
-        <Field label={t.reverbLabel} htmlFor="sr-reverb" value={`${labelValue("%", reverb)}`}>
-          <input id="sr-reverb" type="range" data-tool-input="reverb" min={0} max={100} step={5} value={reverb} onChange={(e) => setReverb(Number(e.target.value))} />
-        </Field>
-      </Fields>
+      <details className="ss-tool-more sr-fine">
+        <summary>{t.fineTuneLabel}</summary>
+        <Fields>
+          <Field label={t.speedLabel} htmlFor="sr-speed" value={`${labelValue("×", speed)}`}>
+            <input id="sr-speed" type="range" data-tool-input="speed" min={0.5} max={1} step={0.01} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} />
+          </Field>
+          <Field label={t.pitchLabel} htmlFor="sr-pitch">
+            <select id="sr-pitch" data-tool-input="pitch" value={pitch} onChange={(e) => setPitch(e.target.value === "preserved" ? "preserved" : "linked")}>
+              <option value="linked">{t.pitchLinked}</option>
+              <option value="preserved">{t.pitchPreserved}</option>
+            </select>
+          </Field>
+          <Field label={t.reverbLabel} htmlFor="sr-reverb" value={`${labelValue("%", reverb)}`}>
+            <input id="sr-reverb" type="range" data-tool-input="reverb" min={0} max={100} step={5} value={reverb} onChange={(e) => setReverb(Number(e.target.value))} />
+          </Field>
+        </Fields>
+      </details>
 
       <div className="capability-actions">
         <PrimaryAction
