@@ -92,7 +92,8 @@
    feature line, so the kit's .ss-container rule would size it a second time and
    centre it one gutter in (36px at 1440). */
 main > .ss-container,
-.ss-doc-opening > .ss-container { inline-size: auto; margin-inline: 0; }
+.ss-doc-opening > .ss-container,
+.ss-contact > .ss-container { inline-size: auto; margin-inline: 0; }
 
 .ss-footer { background: var(--surface); padding-block: var(--space-xl-2xl) var(--space-l); margin-block-start: var(--ss-section); }
 .ss-footer-columns { display: grid; gap: var(--ss-group) var(--space-l); grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); }
