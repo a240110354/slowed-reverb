@@ -788,8 +788,13 @@
   ],
   "footerNote": "Slowed Reverb is an independent site run by its owner, not affiliated with any label, artist or platform. Your audio is processed in your own browser and never uploaded.",
   "attribution": false,
+  "contactEmail": "hello@slowedreverb.xyz",
   "analyticsTags": {
-    "ga4": "G-T3ECWTSLN2"
+    "ga4": "G-T3ECWTSLN2",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "slowedreverb.xyz"
+    }
   },
   "googleSiteVerification": "bKw2Ud27GNDmFulYL_Kn6tNGjrazG3cKmzga8QgMfPY"
 }
