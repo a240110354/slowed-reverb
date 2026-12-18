@@ -320,7 +320,7 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
             </button>
             <label className="ss-file ss-secondary sr-change">
               <span>{t.changeFile}</span>
-              <input ref={fileRef} type="file" data-tool-input="audio" accept=".mp3,.wav,.flac,.ogg,.aac,audio/*" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void loadFile(f); }} />
+              <input ref={fileRef} type="file" data-tool-input="audio" accept=".mp3,.wav,.flac,.ogg,.aac,audio/*" onClick={(e) => { e.currentTarget.value = ""; }} onChange={(e) => { const f = e.target.files?.[0]; if (f) void loadFile(f); }} />
             </label>
           </div>
         </div>
@@ -338,7 +338,7 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
         {hasFile ? null : (
           <Dropzone
             over={dragOver}
-            file={<input ref={fileRef} type="file" data-tool-input="audio" accept=".mp3,.wav,.flac,.ogg,.aac,audio/*" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void loadFile(f); }} />}
+            file={<input ref={fileRef} type="file" data-tool-input="audio" accept=".mp3,.wav,.flac,.ogg,.aac,audio/*" onClick={(e) => { e.currentTarget.value = ""; }} onChange={(e) => { const f = e.target.files?.[0]; if (f) void loadFile(f); }} />}
             choose={t.chooseFile}
           >
             <span className="sr-drop-icon" aria-hidden="true">
