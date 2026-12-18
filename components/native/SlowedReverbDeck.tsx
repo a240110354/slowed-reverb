@@ -21,6 +21,8 @@ type ResultState = {
   peaks: Float32Array;
   speed: number;
   reverb: number;
+  pitch: "linked" | "preserved";
+  format: "wav" | "mp3";
 };
 
 const MAX_INPUT_BYTES = 300 * 1024 * 1024;
@@ -96,6 +98,9 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
   const dataState = phase === "working" || phase === "decoding" ? "working" : phase === "done" ? "success" : phase === "error" ? "error" : "idle";
   const hasFile = phase !== "idle" && phase !== "decoding" && fileMeta !== null;
   const busy = phase === "working" || phase === "decoding";
+  // The rendered result matches the settings it was made with; any changed
+  // control (also after a render) makes it stale until Apply runs again.
+  const stale = result !== null && (speed !== result.speed || reverb !== result.reverb || pitch !== result.pitch || format !== result.format);
 
   const stopWorker = useCallback(() => {
     workerRef.current?.terminate();
@@ -213,6 +218,8 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
             peaks: new Float32Array(msg.peaks),
             speed,
             reverb,
+            pitch,
+            format,
           });
           setPct(100);
           setPhase("done");
@@ -304,17 +311,23 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
               {t.originalLabel} · {clock(fileMeta.duration)} · {sizeText(fileMeta.bytes)}
             </span>
           </div>
-          <button type="button" className="ss-secondary sr-mini-play" onClick={toggleOriginal} aria-label={playingOriginal ? t.pauseOriginal : t.playOriginal}>
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
-              {playingOriginal ? <g><rect x="2" y="2" width="3.5" height="10" rx="1" /><rect x="8.5" y="2" width="3.5" height="10" rx="1" /></g> : <path d="M3.5 2.2v9.6a.6.6 0 0 0 .92.51l7.2-4.8a.6.6 0 0 0 0-1.02l-7.2-4.8a.6.6 0 0 0-.92.51Z" />}
-            </svg>
-            <span>{playingOriginal ? t.pauseOriginal : t.playOriginal}</span>
-          </button>
+          <div className="sr-file-actions">
+            <button type="button" className="ss-secondary sr-mini-play" onClick={toggleOriginal} aria-label={playingOriginal ? t.pauseOriginal : t.playOriginal}>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                {playingOriginal ? <g><rect x="2" y="2" width="3.5" height="10" rx="1" /><rect x="8.5" y="2" width="3.5" height="10" rx="1" /></g> : <path d="M3.5 2.2v9.6a.6.6 0 0 0 .92.51l7.2-4.8a.6.6 0 0 0 0-1.02l-7.2-4.8a.6.6 0 0 0-.92.51Z" />}
+              </svg>
+              <span>{playingOriginal ? t.pauseOriginal : t.playOriginal}</span>
+            </button>
+            <label className="ss-file ss-secondary sr-change">
+              <span>{t.changeFile}</span>
+              <input ref={fileRef} type="file" data-tool-input="audio" accept=".mp3,.wav,.flac,.ogg,.aac,audio/*" onClick={(e) => { e.currentTarget.value = ""; }} onChange={(e) => { const f = e.target.files?.[0]; if (f) void loadFile(f); }} />
+            </label>
+          </div>
         </div>
       ) : null}
 
       <div
-        className={hasFile ? "sr-drop-wrap sr-drop-loaded" : "sr-drop-wrap"}
+        className="sr-drop-wrap"
         onDragOver={(e: React.DragEvent) => {
           e.preventDefault();
           setDragOver(true);
@@ -322,24 +335,22 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
         onDragLeave={() => setDragOver(false)}
         onDrop={onDrop}
       >
-        <Dropzone
-          over={dragOver}
-          file={<input ref={fileRef} type="file" data-tool-input="audio" accept=".mp3,.wav,.flac,.ogg,.aac,audio/*" onChange={(e) => { const f = e.target.files?.[0]; if (f) void loadFile(f); }} />}
-          choose={t.chooseFile}
-        >
-          {hasFile ? null : (
-            <>
-              <span className="sr-drop-icon" aria-hidden="true">
-                <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M15 20V6m0 0-5 5m5-5 5 5" />
-                  <path d="M5 18v4.5A2.5 2.5 0 0 0 7.5 25h15a2.5 2.5 0 0 0 2.5-2.5V18" />
-                </svg>
-              </span>
-              <strong className="sr-drop-title">{t.dropTitle}</strong>
-              <span className="ss-small sr-drop-hint">{t.dropHint}</span>
-            </>
-          )}
-        </Dropzone>
+        {hasFile ? null : (
+          <Dropzone
+            over={dragOver}
+            file={<input ref={fileRef} type="file" data-tool-input="audio" accept=".mp3,.wav,.flac,.ogg,.aac,audio/*" onClick={(e) => { e.currentTarget.value = ""; }} onChange={(e) => { const f = e.target.files?.[0]; if (f) void loadFile(f); }} />}
+            choose={t.chooseFile}
+          >
+            <span className="sr-drop-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M15 20V6m0 0-5 5m5-5 5 5" />
+                <path d="M5 18v4.5A2.5 2.5 0 0 0 7.5 25h15a2.5 2.5 0 0 0 2.5-2.5V18" />
+              </svg>
+            </span>
+            <strong className="sr-drop-title">{t.dropTitle}</strong>
+            <span className="ss-small sr-drop-hint">{t.dropHint}</span>
+          </Dropzone>
+        )}
       </div>
 
       {error && !busy ? (
@@ -364,20 +375,23 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
         </div>
       ) : null}
 
+      <Fields className="sr-main-controls">
+        <Field label={t.speedLabel} htmlFor="sr-speed" value={`${labelValue("×", speed)}`}>
+          <input id="sr-speed" type="range" data-tool-input="speed" min={0.5} max={1} step={0.01} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} />
+        </Field>
+        <Field label={t.reverbLabel} htmlFor="sr-reverb" value={`${labelValue("%", reverb)}`}>
+          <input id="sr-reverb" type="range" data-tool-input="reverb" min={0} max={100} step={5} value={reverb} onChange={(e) => setReverb(Number(e.target.value))} />
+        </Field>
+      </Fields>
+
       <details className="ss-tool-more sr-fine">
         <summary>{t.fineTuneLabel}</summary>
         <Fields>
-          <Field label={t.speedLabel} htmlFor="sr-speed" value={`${labelValue("×", speed)}`}>
-            <input id="sr-speed" type="range" data-tool-input="speed" min={0.5} max={1} step={0.01} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} />
-          </Field>
           <Field label={t.pitchLabel} htmlFor="sr-pitch">
             <select id="sr-pitch" data-tool-input="pitch" value={pitch} onChange={(e) => setPitch(e.target.value === "preserved" ? "preserved" : "linked")}>
               <option value="linked">{t.pitchLinked}</option>
               <option value="preserved">{t.pitchPreserved}</option>
             </select>
-          </Field>
-          <Field label={t.reverbLabel} htmlFor="sr-reverb" value={`${labelValue("%", reverb)}`}>
-            <input id="sr-reverb" type="range" data-tool-input="reverb" min={0} max={100} step={5} value={reverb} onChange={(e) => setReverb(Number(e.target.value))} />
           </Field>
         </Fields>
       </details>
@@ -390,7 +404,7 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
           hint={hasFile ? undefined : t.applyWaiting}
           onClick={apply}
         >
-          {busy ? t.working : t.applyReady}
+          {busy ? t.working : stale ? t.applyAgain : t.applyReady}
         </PrimaryAction>
       </div>
 
@@ -445,14 +459,14 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
               <span className="sr-time">{clock(result.duration)}</span>
             </div>
             <div className="sr-result-actions">
-              <a className="ss-secondary sr-download" href={result.url} download={result.filename} data-shipsite-export={result.ext} onClick={() => track("export", { format: result.ext })}>
+              <a className={stale ? "ss-secondary sr-download sr-download-stale" : "ss-secondary sr-download"} href={result.url} download={result.filename} aria-disabled={stale || undefined} data-shipsite-export={result.ext} onClick={(e) => { if (stale) { e.preventDefault(); return; } track("export", { format: result.ext }); }}>
                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M8 3v8m0 0-3-3m3 3 3-3M3 13h10" />
                 </svg>
                 <span>{result.ext === "mp3" ? t.downloadMp3 : t.downloadWav}</span>
               </a>
-              <button type="button" className="sr-quiet-link" onClick={reset}>{t.reset}</button>
             </div>
+            {stale ? <p className="ss-hint sr-stale-hint" role="status">{t.staleHint}</p> : null}
             <audio
               ref={editAudioRef}
               src={result.url}
