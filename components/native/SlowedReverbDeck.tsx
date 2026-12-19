@@ -238,6 +238,19 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
     [fileMeta?.name, format, pitch, reverb, speed, stopWorker],
   );
 
+  const startJob = useCallback(
+    (buffer: AudioBuffer) => {
+      stopWorker();
+      clearResult();
+      setError(null);
+      setPhase("working");
+      setStage("stretch");
+      setPct(0);
+      runJob(buffer);
+    },
+    [clearResult, runJob, stopWorker],
+  );
+
   const apply = useCallback(() => {
     if (busy) return;
     const buffer = bufferRef.current;
@@ -245,13 +258,20 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
       fileRef.current?.focus();
       return;
     }
-    clearResult();
-    setError(null);
-    setPhase("working");
-    setStage("stretch");
-    setPct(0);
-    runJob(buffer);
-  }, [busy, clearResult, runJob]);
+    startJob(buffer);
+  }, [busy, startJob]);
+
+  // A visitor who adjusts a control after a result exists hears the new
+  // setting, not a stale file: re-render automatically (debounced) the way
+  // the competitor's panel does, so the download matches the controls.
+  useEffect(() => {
+    if (phase !== "done" || !result || !stale) return;
+    const timer = window.setTimeout(() => {
+      const buffer = bufferRef.current;
+      if (buffer) startJob(buffer);
+    }, 450);
+    return () => window.clearTimeout(timer);
+  }, [phase, result, stale, startJob]);
 
   const reset = useCallback(() => {
     stopWorker();
