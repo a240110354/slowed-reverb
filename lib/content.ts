@@ -156,13 +156,23 @@ function stripEvidenceMarkers(value: string): string {
 }
 
 function sanitizeProse(value: string): string {
-  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
-  if (!normalized) return "";
-  return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
-    .map((sentence) => sentence.trim())
+  // Blank-line paragraph breaks are copy structure, not noise: the kit's
+  // paragraph renderer turns each block into its own <p>. Sanitize per block,
+  // then rejoin with the break so the paragraphs survive the trip.
+  return String(value ?? "")
+    .split(/\n{2,}/)
+    .map((block) => {
+      const normalized = stripEvidenceMarkers(block).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
+      if (!normalized) return "";
+      return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+        .map((sentence) => sentence.trim())
+        .filter(Boolean)
+        .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
+        .join(" ")
+        .trim();
+    })
     .filter(Boolean)
-    .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
-    .join(" ")
+    .join("\n\n")
     .trim();
 }
 

@@ -96,6 +96,14 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
             <Points ordered items={(section.steps ?? []).map((step) => ({ title: step.title, text: step.body }))} />
           </Section>
         );
+      case "slowed-reverb-generator":
+        // Prose section: the copy's own paragraphs (its markdown links live
+        // through the kit's paragraph renderer), no Points grid.
+        return (
+          <Section key={key} id={key} title={section.title}>
+            {section.body}
+          </Section>
+        );
       case "presets":
         return (
           <Section key={key} id={key} title={section.title} lead={section.body}>
