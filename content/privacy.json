@@ -1,82 +1,53 @@
 {
   "title": "Privacy Policy — Slowed Reverb",
-  "description": "Slowed Reverb works with no upload: your audio file stays in your browser and is never sent to a server. Read how the privacy policy covers it.",
-  "h1": "Slowed Reverb privacy policy",
-  "heroText": "This page explains what happens to your audio and your data when you use Slowed Reverb. The short version: the slowed and reverb edit runs in your browser, and your file never leaves your device.",
-  "ctas": [
-    {
-      "label": "Make a slowed and reverb edit",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "Contact the owner",
-      "href": "/contact/",
-      "primary": false
-    }
-  ],
+  "description": "What Slowed Reverb collects (almost nothing), what stays in your browser, and how to have your account data deleted.",
+  "h1": "Privacy Policy",
+  "heroText": "This site is built so that the normal job — editing a song — collects nothing. The sections below cover the only three kinds of data the site can touch.",
+  "ctas": [],
   "sections": [
     {
-      "id": "no-upload",
-      "title": "Your audio is never uploaded",
-      "body": "Slowed Reverb applies its slowdown, pitch preservation and reverb intensity locally with Web Audio, a browser feature that processes sound on your own device. There is no upload step: at no point does your MP3, WAV, FLAC, OGG or AAC file travel to a server, and neither does the exported result.",
+      "id": "data",
+      "title": "What is collected",
+      "body": "Three categories, nothing else.",
       "items": [
         {
-          "title": "What never reaches us",
-          "body": "Your audio files and your exported MP3 or WAV files. They exist only in your browser's memory on your device and are gone when you close the tab."
+          "title": "Files and settings",
+          "body": "The song you load and the adjustments you make are processed in your browser and only held for the request. Free processing never uploads your audio and nothing is kept afterwards."
         },
         {
-          "title": "What this means in practice",
-          "body": "You can edit a private recording, an unreleased track or anything else without an account, a sign-in or a file transfer. Nothing is stored after you leave."
-        }
-      ]
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. Your audio, your edit and your export never reach this site's server: the slowdown, the reverb and the MP3 or WAV export are all computed inside your browser, and the anonymous job summary the page keeps while the tab is open (its length, format and whether it finished) is gone when you close it. Anonymous aggregate counts of page views and finished jobs may be sent to the site's server and are not stored there."
-    },
-    {
-      "id": "what-we-collect",
-      "title": "What the site collects",
-      "body": "Slowed Reverb is an independent site run by its owner, and it collects as little as the site can run on.",
-      "items": [
-        {
-          "title": "Messages you send",
-          "body": "If you write through the form on the contact page, the owner receives your message and any details you include, and keeps them only to answer it."
+          "title": "Account email",
+          "body": "If you sign in or buy Pro, your email is kept for sign-in, purchases, receipts and notices. It is deleted on request when your account closes."
         },
         {
-          "title": "Basic technical logs",
-          "body": "Like any website, the hosting may keep short-lived technical logs (for example, when a page was requested). These logs do not contain your audio or your edits."
+          "title": "Payment details",
+          "body": "Card and wallet details are held by the payment provider at checkout, never by this site."
         }
       ]
     },
     {
-      "id": "cookies-ads",
-      "title": "Cookies and advertising",
-      "body": "Details about cookies and any advertising on the site are set out on the cookies page. Nothing on that page involves your audio, because your audio never reaches the site.",
-      "items": [
-        {
-          "title": "Questions",
-          "body": "If anything here is unclear, or you want a message you sent deleted, write through the form on the contact page and the owner will handle it."
-        }
-      ]
-    }
-  ],
-  "faq": [
-    {
-      "question": "Do I need an account to use Slowed Reverb?",
-      "answer": "No. There is no account and no sign-in. You open the site, pick a file, and the slowed and reverb edit runs in your browser."
+      "id": "processors",
+      "title": "Who else sees data",
+      "body": "The sign-in provider and the hosted payment provider process account and payment data to deliver those services. The site runs no advertising or tracking cookies; only the cookies sign-in and checkout need are set, and clearing them in your browser withdraws that consent."
     },
     {
-      "question": "Is my song stored anywhere?",
-      "answer": "No. Your file is processed locally with Web Audio and never uploaded. When you close the browser tab, the file and the edited result are gone from your device's memory."
+      "id": "rights",
+      "title": "Your rights",
+      "body": "Ask for a copy of your account data or for its deletion through the [contact page](/contact/). How the service and your files are treated is set out in the [terms of service](/terms/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy — Slowed Reverb",
-    "dateModified": "2026-12-11"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Privacy Policy",
+        "url": "https://slowedreverb.xyz/privacy/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Slowed Reverb",
+          "url": "https://slowedreverb.xyz/"
+        }
+      }
+    ]
   }
 }

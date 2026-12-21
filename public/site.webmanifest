@@ -1,11 +1,11 @@
 {
   "name": "Slowed Reverb",
   "short_name": "Slowed Reverb",
-  "description": "Turn any song into a slowed + reverb edit in your browser: presets, pitch preservation, real-time preview, MP3/WAV export. Free, no sign-up, nothing uploaded.",
+  "description": "Turn any song into a slowed + reverb version right in your browser. Adjust speed and reverb live, then download MP3 or WAV — free, no upload, works on mobile.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#edf2ee",
+  "theme_color": "#edf2ee",
   "icons": [
     {
       "src": "/favicon.svg",

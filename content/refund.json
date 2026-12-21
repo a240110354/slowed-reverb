@@ -1,0 +1,70 @@
+{
+  "title": "Refund Policy — Slowed Reverb",
+  "description": "Refund and cancellation terms for the Slowed Reverb Pro plan ($6 a month, 30 cloud renders): how to cancel, when a charge is refunded, and the free alternative.",
+  "h1": "Refund Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-pro-charges",
+      "title": "What Pro charges",
+      "body": "[Pro](/pricing/) costs $6 a month and covers 30 cloud renders a month, with a yearly option at $60 a year. A cloud render means your audio file is processed on the site's server and returned to you as an MP3 or WAV export at the speed and reverb settings you chose. The [free tool](/) on the home page does the same work on your own device and costs nothing."
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling your plan",
+      "body": "You can cancel at any time through the message form on the [contact page](/contact/), or through the subscription controls in your account after signing in. Cancelling stops the next charge and keeps your Pro access until the end of the period you already paid for. No cancellation fee applies.",
+      "items": [
+        {
+          "title": "After you cancel",
+          "body": "You keep access to the remaining renders of the current month until the paid period ends. After that the plan simply stops renewing."
+        }
+      ]
+    },
+    {
+      "id": "when-you-get-a-refund",
+      "title": "When you get a refund",
+      "body": "Write through the [contact form](/contact/) and a charge is refunded when any of these is true: the render you paid for failed and produced no usable file; you were charged after you cancelled; a charge was made in error, for example twice for the same month. Tell us the date of the charge and, for a failed render, what you expected to get back.",
+      "items": [
+        {
+          "title": "Used the plan normally",
+          "body": "If Pro worked as described, a refund for time already used is handled case by case. Ask through the contact form; the request is read by the site's owner, not a call centre."
+        }
+      ]
+    },
+    {
+      "id": "failed-renders",
+      "title": "Failed or wrong renders",
+      "body": "A cloud render counts against your 30 a month only when it finishes and returns a file. If a render fails, reports an error, or comes back sounding nothing like the settings you set, it is not counted as one of your renders — contact us and the render is restored to your allowance. The free path keeps its real time preview on your device, so you can always check a result without spending a render."
+    },
+    {
+      "id": "what-is-not-refundable",
+      "title": "What this policy does not cover",
+      "body": "Slowed Reverb is a tool site: it sells processing time, not finished songs, and it does not hold copies of your uploads after a render. A refund covers the charges this site made. It does not cover the music itself, rights to a song, or anything bought elsewhere."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I try a cloud render before paying?",
+      "answer": "No cloud render is free, so there is no trial. The honest way to try the result first is the free tool itself: it runs on your device, applies the same slowdown and reverb, and gives you a preview and a full export before you spend anything."
+    },
+    {
+      "question": "How do I cancel Pro?",
+      "answer": "Cancel through the contact form or through your account's subscription controls. Cancelling stops future charges and your Pro access runs until the end of the period you paid for. There is no cancellation fee."
+    },
+    {
+      "question": "A render failed. Do I get the credit back?",
+      "answer": "Yes. A failed render does not count against your 30 renders a month. Contact us through the form with the date and what happened, and the render is returned to your allowance."
+    },
+    {
+      "question": "I was charged after cancelling. What now?",
+      "answer": "That charge is refunded. Send the charge date through the contact form and the refund is processed on the payment provider you paid with. The refund lands on the same card or account the charge came from."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "url": "https://slowedreverb.xyz/refund/"
+  }
+}

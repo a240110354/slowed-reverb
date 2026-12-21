@@ -1,4 +1,12 @@
 {
-  "available": [],
+  "available": [
+    "/images/entities/file-size.svg",
+    "/images/entities/audio-export-format.svg",
+    "/images/entities/mp4-video-export.svg",
+    "/images/entities/batch-queue.svg",
+    "/images/entities/cloud-projects.svg",
+    "/images/entities/renders-a-month.svg",
+    "/images/entities/sign-in.svg"
+  ],
   "missing": []
 }

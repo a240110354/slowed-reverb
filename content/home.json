@@ -1,205 +1,119 @@
 {
-  "title": "Slowed Reverb — Free Slowed + Reverb Maker Online",
-  "description": "Make a slowed and reverb edit of any song free in your browser. Set the slowdown, add room reverb, and download MP3 or WAV. Nothing uploads.",
-  "h1": "Slowed and reverb maker, free in your browser",
-  "heroText": "Slowed Reverb turns any song into a slowed and reverb edit right on this page: drop in a track, set how far it slows, add room reverb, and download the finished file as MP3 or WAV.",
+  "title": "Slowed Reverb — Make Slowed + Reverb Songs Online Free",
+  "description": "Make a slowed and reverb edit of any song in your browser. Drag the speed and reverb, hear it live, download a free MP3 or WAV. No account, no upload, no watermark.",
+  "h1": "Slowed Reverb",
+  "heroText": "Slowed Reverb turns a song you already have into a slowed and reverb edit, right in your browser. Drop in an audio file, drag the playback speed and reverb until it sounds right, and download the finished MP3 or WAV — free, with no watermark, and the file never leaves your device. If you want the short story of who runs this and why, it is on [the about page](/about/).",
   "ctas": [
     {
       "label": "Slow a song now",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "How it works",
-      "href": "/#how-it-works",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "body": "Three steps, all on this page. Most edits take under a minute once your file is loaded.",
-      "id": "how-it-works",
+      "id": "tool-support",
+      "title": "How the tool works",
+      "body": "Everything happens on this page: load a track, shape the sound while it plays, take the result with you. Four steps, no account, no waiting in a queue.",
+      "items": [
+        {
+          "title": "Three starting points",
+          "body": "The presets Classic Slowed, Deep Night and Lofi Warm each set a speed and reverb combination to start from. Fine-tune from there; your file, your sound."
+        },
+        {
+          "title": "The sound people mean",
+          "body": "Slowed reverb belongs to the same family as Houston's chopped and screwed tape tradition — songs played slower with heavy space around them, as [SlowedLab](https://slowedlab.com/) describes the style (read 11 Dec 2026). This tool applies it to any track you load."
+        },
+        {
+          "title": "Runs on your device",
+          "body": "Processing happens on your machine, so nothing to sign up for and nothing stored. A large or long file simply takes a little longer on an older phone."
+        }
+      ],
       "steps": [
         {
-          "body": "Drop a file onto the deck or pick one from your device — it opens straight in your browser, so loading is instant.",
-          "title": "Load your track"
+          "title": "Add your song",
+          "body": "Upload an MP3, WAV, FLAC, OGG or AAC file up to 100 MB. The audio file upload is decoded in your own browser, so the song is never sent to a server."
         },
         {
-          "body": "Choose a slowdown speed — 0.85x is the classic sweet spot — and decide whether the pitch follows the tape down or stays in the original key. Then set how much room reverb surrounds the track and hear the change as it plays.",
-          "title": "Set the slowdown and the room"
+          "title": "Set the speed",
+          "body": "Drag the playback speed below 100% to slow the track down. Keep the pitch steady for a clean, modern sound, or let it drop the way a slowing vinyl record does."
         },
         {
-          "body": "Export the result as an MP3 you can post, or take a WAV export when you want the lossless file for further editing. Either download saves straight to your device.",
-          "title": "Download the edit"
+          "title": "Blend in reverb",
+          "body": "Turn up the reverb wet mix to add space around the song, from a light echo to a deep hall. Every change plays back instantly while you drag, with nothing to re-render."
+        },
+        {
+          "title": "Download the edit",
+          "body": "Choose your audio export format: a 192 kbps MP3 export or a 16-bit WAV. The render finishes in the browser and the download is free, with no watermark."
         }
-      ],
-      "title": "How it works"
+      ]
     },
     {
-      "body": "A slowed and reverb edit plays a song a little slower than recorded and adds the sound of a real room around it. Slowing a track also lowers its pitch, which makes vocals warmer and deeper and gives the low end a natural bass boost. A layer of room reverb makes the whole thing feel like it was played late at night in a large, empty space.",
-      "id": "what-is-slowed-reverb",
+      "id": "free-vs-pro",
+      "title": "Free versus Pro",
+      "body": "The free tool is the whole core job: upload, tune, render, download — no sign-in and no count on the free path. Pro exists for creators who publish edits regularly and want a [high bitrate export](/pricing/) and extras around it.",
       "items": [
         {
-          "body": "Deep, dreamy and spacious. Drums breathe with more room around them, vocal tails linger, and the track sits further back in the mix.",
-          "title": "The sound"
-        },
-        {
-          "body": "TikTok edits, lo-fi playlists and chill mixes. The style grew out of slowed tape culture and became the default sound for short-form edits.",
-          "title": "Where you hear it"
-        },
-        {
-          "body": "A typical sped-up edit runs near 1.25x speed, which lifts the key close to four semitones — a three-minute song finishes about thirty-five seconds early. This edit runs the other direction: 0.85x sits nearly three semitones under the original key and stretches the same song longer.",
-          "title": "The opposite: nightcore"
+          "title": "Free",
+          "body": "Standard downloads are free, with no stated cap: 192 kbps MP3 or 16-bit WAV, no watermark, no account."
         }
-      ],
-      "title": "What is a slowed and reverb edit?"
+      ]
     },
     {
-      "body": "Everything runs in your browser on the Web Audio engine. The file you load is never uploaded, no account is created, and the finished export is written straight from your browser to your downloads. That is why the tool is free: there is no server doing the work, so there is nothing to pay for per song. The [privacy policy](/privacy/) explains what the site handles in full.",
-      "id": "local-processing",
-      "items": [
-        {
-          "body": "Any current Chrome, Edge, Firefox or Safari on desktop or phone can run the edit. Very old browsers may not play back correctly.",
-          "title": "Works on a modern browser"
-        }
-      ],
-      "title": "Your music stays on your device"
+      "id": "start",
+      "title": "Make your first edit",
+      "body": "The tool is at the top of this page — load a song and hear it slowed within seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes. The tool runs in a current mobile browser such as Chrome or Safari as well as on laptops. Processing happens on the device, so an older phone just takes a little longer with big files."
     },
     {
-      "body": "This page is a slowed and reverb generator that runs entirely in your browser. Drop in a track and it builds the slowed-and-reverb version of that exact file on your own device — no upload, no account, no queue on somebody else's server. People arrive here searching for a slowed and reverb maker, a slow reverb generator or a slowed + reverb tool; whatever you call it, the job is the same, and this one does it free, on any track you already have.\n\nThe generator works in two stages. First it slows the audio: you choose how far (0.85x is the classic setting) and whether the pitch follows the tape down for the deep, familiar sound or stays in the original key — the pitch-preserving mode that keeps vocals singable. Then it adds room reverb, shaped by the presets on this page: Late-night lo-fi pairs 0.85x with about 30% room, Clean slowed keeps the key with light reverb, and Dreamy wash goes slowest and wettest. You hear every change while the track plays, before you commit to anything.\n\nBecause the whole job happens locally, the generator stays free — there is no per-day cap, no export watermark and no sign-up between you and the download. When your edit sounds right, export it as MP3 or WAV straight from the [tool controls at the top of this page](#tool). If you want to know why the style sounds the way it does, the [about slowed reverb](/about/) page has the full story.",
-      "id": "slowed-reverb-generator",
-      "title": "Slowed and Reverb Generator — Make Your Edit Online, Free"
+      "question": "Does slowing down change the pitch?",
+      "answer": "You choose. Keep the pitch as it is for the clean, slowed-and-stretched sound most edits use, or let it drop as the speed falls for a tape-like effect. The option sits beside the speed control."
     },
     {
-      "body": "You do not need to dial in settings from zero. These three audio presets cover the edits people make most, and each uses the speed, pitch and room reverb settings on this page.",
-      "id": "presets",
-      "items": [
-        {
-          "body": "Slow to 0.85x, leave pitch linked to the tape, and set a moderate room reverb. The standard edit for TikTok and lo-fi posts.",
-          "title": "Late-night lo-fi"
-        },
-        {
-          "body": "Slow to around 0.9x with pitch preservation on, light room reverb. Keeps the original key, so the track still works over your own beat or video.",
-          "title": "Clean slowed"
-        },
-        {
-          "body": "Slow to 0.8x, pitch linked, generous room reverb. Slowest and deepest of the three; best for ambient or sleep-style edits.",
-          "title": "Dreamy wash"
-        }
-      ],
-      "title": "Audio presets to start from"
+      "question": "Can I use the result in my videos?",
+      "answer": "The audio file you export is yours to use, and the tool claims no rights over it. Permission to use the underlying song — in a monetized video, for example — is yours to clear. The [terms of service](/terms/) explain the ground rules."
     },
     {
-      "body": "For a slowed reverb edit that works on TikTok, here is the whole recipe in one place — the same numbers the deck at the top of this page uses for its Late-night lo-fi preset. Set them, listen to your song, and export. The [about slowed reverb](/about/) page tells the fuller story of why the style sounds the way it does.",
-      "id": "tiktok-settings",
-      "settings": [
-        {
-          "name": "Speed",
-          "value": "0.85×"
-        },
-        {
-          "name": "Pitch",
-          "value": "Follows the tape down"
-        },
-        {
-          "name": "Room reverb",
-          "value": "About 30%"
-        },
-        {
-          "name": "Export",
-          "value": "MP3 or WAV, written in your browser — nothing uploads"
-        }
-      ],
-      "title": "TikTok settings, quick answer: 0.85x speed, tape-style pitch drop, 30% reverb, MP3 export"
-    },
-    {
-      "body": "Load a file above and hear the edit before you export it.",
-      "cta": "Apply slowdown + reverb",
-      "id": "start-your-edit",
-      "title": "Ready when your song is"
+      "question": "Do I need an account?",
+      "answer": "Not to edit or download. Sign-in with Google only appears when you save a project to the cloud or buy Pro, and it changes nothing about the free tool. Questions reach the owner through the [contact page](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebSite",
-        "name": "Slowed Reverb",
-        "url": "https://site.example/"
-      },
-      {
-        "@type": "Organization",
-        "name": "Slowed Reverb",
-        "url": "https://site.example/"
-      },
-      {
         "@type": "SoftwareApplication",
         "name": "Slowed Reverb",
+        "url": "https://slowedreverb.xyz/",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any modern web browser",
-        "dateModified": "2026-12-12",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "url": "https://site.example/"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
+        "operatingSystem": "Web browser",
+        "description": "Browser tool that slows a song, adds reverb and exports it as MP3 or WAV without uploading the file.",
+        "offers": [
           {
-            "@type": "Question",
-            "name": "What does keeping the original pitch do?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "With pitch preservation off, slowing the track lowers its pitch too, which is the classic deep, tape-like sound. With it on, the track slows down but every note stays in its original key, which suits singing along, dancing or practicing an instrument."
-            }
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
           },
           {
-            "@type": "Question",
-            "name": "Can I make nightcore or sped-up edits with it?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "This tool makes slowed and reverb edits, the slower and deeper side of the style. Nightcore and sped-up edits push a song faster instead, so they are a different job."
-            }
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "6",
+            "priceCurrency": "USD"
           },
           {
-            "@type": "Question",
-            "name": "Can I post the edit I make?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The edit is yours to use, but the song underneath keeps its own copyright, and permission to post it is a matter between you and whoever holds the rights. The terms of use cover this. Questions are welcome through the contact page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How slow should I go?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "0.85x is the default and the classic sweet spot. Ballads and lo-fi sit better around 0.9x, pop and dance can take 0.8x, and below about 0.75x vocals and drums start to smear into each other. Work from the Late-night lo-fi preset and change one thing at a time. The site's about page has the fuller story."
-            }
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "60",
+            "priceCurrency": "USD"
           }
         ]
       }
     ]
-  },
-  "faq": [
-    {
-      "question": "What does keeping the original pitch do?",
-      "answer": "With pitch preservation off, slowing the track lowers its pitch too, which is the classic deep, tape-like sound. With it on, the track slows down but every note stays in its original key, which suits singing along, dancing or practicing an instrument."
-    },
-    {
-      "question": "Can I make nightcore or sped-up edits with it?",
-      "answer": "This tool makes slowed and reverb edits, the slower and deeper side of the style. Nightcore and sped-up edits push a song faster instead, so they are a different job."
-    },
-    {
-      "question": "Can I post the edit I make?",
-      "answer": "The edit is yours to use, but the song underneath keeps its own copyright, and permission to post it is a matter between you and whoever holds the rights. The [terms of use](/terms/) cover this. Questions are welcome through the [contact page](/contact/)."
-    },
-    {
-      "question": "How slow should I go?",
-      "answer": "0.85x is the default and the classic sweet spot. Ballads and lo-fi sit better around 0.9x, pop and dance can take 0.8x, and below about 0.75x vocals and drums start to smear into each other. Work from the Late-night lo-fi preset and change one thing at a time. The [about slowed reverb](/about/) page has the fuller story."
-    }
-  ]
+  }
 }

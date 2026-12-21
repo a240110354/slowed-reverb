@@ -1,85 +1,49 @@
 {
-  "title": "Terms of Use — Slowed Reverb",
-  "description": "Terms for using Slowed Reverb: use it for slowed, sped up and reverb edits you have the rights to, and know what the free tool does and does not promise.",
-  "h1": "Slowed Reverb terms of use",
-  "heroText": "These terms cover your use of Slowed Reverb, the free browser tool that makes slowed and reverb versions of audio files. By using the site you accept them.",
-  "ctas": [
-    {
-      "label": "Open the slowed and reverb maker",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "Contact the owner",
-      "href": "/contact/",
-      "primary": false
-    }
-  ],
+  "title": "Terms of Service — Slowed Reverb",
+  "description": "The ground rules for using Slowed Reverb: your files, acceptable use, liability, cancellation and our independence from the brands we name.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover what you may do with the tool, what the service promises and does not, and how either side can end the arrangement.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-the-tool-does",
-      "title": "What the tool does",
-      "body": "Slowed Reverb loads an audio file you choose, applies an adjustable slowdown speed with optional pitch preservation and room reverb, and exports the result as MP3 or WAV. All of this happens in your browser with Web Audio; nothing is uploaded.",
-      "items": [
-        {
-          "title": "The service is free",
-          "body": "The tool is free to use and runs entirely on your own device. There is no account, subscription or paid tier."
-        },
-        {
-          "title": "File formats",
-          "body": "You can load MP3, WAV, FLAC, OGG or AAC files, and the MP3 export of your slowed or sped up edit is joined by a WAV option if you want an uncompressed copy."
-        }
-      ]
+      "id": "use",
+      "title": "Using the tool",
+      "body": "Edit only songs you have the right to edit. Do not use the site to break the law, to distribute other people's recordings without permission, or to attack the service itself. We may suspend an account that does."
     },
     {
-      "id": "your-rights",
-      "title": "What you may edit",
-      "body": "You may use Slowed Reverb only on audio you have the rights to work with. A slowed and reverb edit of someone else's track is still their track.",
-      "items": [
-        {
-          "title": "Your responsibility",
-          "body": "If you make edits for TikTok edits, remixes, YouTube videos or any other release, you are responsible for having the rights to the source recording and for following the platform's rules where you post it."
-        },
-        {
-          "title": "No affiliation",
-          "body": "Slowed Reverb is an independent site run by its owner. It is not affiliated with any music label, artist or social platform named anywhere on the site."
-        }
-      ]
+      "id": "warranty",
+      "title": "The service as it is",
+      "body": "The tool is provided as it is. It makes no guarantee of a particular sound, export result or availability, and the free path's limits (file size, export formats) are as stated on the site when you use it."
     },
     {
-      "id": "no-warranty",
-      "title": "No warranty",
-      "body": "The tool is offered as is, without any promise of a specific result. Audio quality after a heavy slowdown or high reverb intensity depends on the source file and your settings.",
-      "items": [
-        {
-          "title": "Keep your originals",
-          "body": "Exports are new files created from your input. Slowed Reverb does not store your file or your export, so keep your own copies of both."
-        },
-        {
-          "title": "Changes to the site",
-          "body": "The owner may change or discontinue the tool at any time. If a feature here matters to you, do not depend on it without testing it first."
-        }
-      ]
-    }
-  ],
-  "faq": [
-    {
-      "question": "Can I use my exports commercially?",
-      "answer": "The tool gives you a file; the rights question is yours. You may export anything you have the rights to edit, but a slowed, sped up or reverbed version of a commercial track usually still needs the rights holder's permission for a commercial release."
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent the law allows, the owner is not liable for indirect losses arising from use of the site. Nothing here limits any liability that cannot lawfully be limited."
     },
     {
-      "question": "Why did my export sound distorted?",
-      "answer": "Extreme slowdown speeds and high reverb intensity can expose artifacts in the source file, especially low-bitrate MP3s. Try a milder speed, keep pitch preservation on, or start from a higher-quality file."
+      "id": "ending",
+      "title": "Accounts and ending",
+      "body": "You can stop using the site at any time and cancel a Pro plan whenever you like; cancelling stops the next charge. Privacy questions belong on the [privacy policy](/privacy/) page."
     },
     {
-      "question": "Does the tool work on sped up audio too?",
-      "answer": "Yes. The same speed control that slows a track down can speed it up, with the same pitch preservation and reverb options."
+      "id": "independence",
+      "title": "Independence",
+      "body": "Slowed Reverb is independent. It is not affiliated with, endorsed by, or connected to any music platform, label or other tool named on this site, and names appear only to describe the tools and songs people bring to the job."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Use — Slowed Reverb",
-    "dateModified": "2026-12-11"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Terms of Service",
+        "url": "https://slowedreverb.xyz/terms/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Slowed Reverb",
+          "url": "https://slowedreverb.xyz/"
+        }
+      }
+    ]
   }
 }

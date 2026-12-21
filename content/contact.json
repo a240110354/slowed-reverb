@@ -1,51 +1,48 @@
 {
-  "title": "Contact Slowed Reverb",
-  "description": "Write to Slowed Reverb about a wrong result, a missing feature or a privacy request. The message form on this page reaches the site's owner directly.",
-  "h1": "Contact",
-  "heroText": "Slowed Reverb is an independent site run by its owner, and messages sent through the form below are read by that owner. A reply usually comes within a few days.",
+  "title": "Contact — Slowed Reverb",
+  "description": "Write to the owner of Slowed Reverb: wrong results, billing questions, privacy requests. Say what happened and how to reply.",
+  "h1": "Contact Slowed Reverb",
+  "heroText": "Use the form on this page to reach the owner directly. Say what you were doing, the settings you used, and the email to reply to — most messages get an answer within a few days.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-to-write-about",
-      "title": "What to write about",
-      "body": "Three kinds of message are most useful. If you are not sure this site is the right place for your question, the [about page](/about/) says what Slowed Reverb is and what it does.",
+      "id": "what-to-write",
+      "title": "What to include",
+      "body": "A few details make a message answerable on the first reply.",
       "items": [
         {
-          "title": "A result that looks wrong",
-          "body": "Tell me the file type you loaded, the settings you used, and what you expected to hear versus what you got. With those three things I can usually reproduce the problem."
+          "title": "A result that sounds wrong",
+          "body": "Name the file type, the speed and reverb settings you used, and what you expected to hear instead."
         },
         {
-          "title": "A missing feature",
-          "body": "Say what you were trying to do and what stopped you. Feature requests decide what gets built next."
+          "title": "Billing and Pro",
+          "body": "Give the email you paid with and the date of the charge. Details of each plan sit on the [pricing page](/pricing/)."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "Say what you asked the site to do and, if you can, when. Since your audio never leaves your browser, these requests are usually quick to answer."
+          "title": "Privacy or deletion",
+          "body": "Say what data you want removed and which account email it belongs to, as described in the [privacy policy](/privacy/)."
         }
       ]
     },
     {
-      "id": "what-to-include",
-      "title": "How to get a fast answer",
-      "body": "One message per topic, with the details of that topic in it. For anything technical, name your browser and device, because the tool runs in the browser and behaviour can differ between them."
-    },
-    {
-      "id": "what-the-site-cannot-help-with",
-      "title": "What the site cannot help with",
-      "body": "The site cannot give permission to use a copyrighted song, provide music files, or settle rights disputes between you and a rights holder. Those questions belong with whoever owns the recording. The [terms of use](/terms/) explain how the tool may be used, and the [privacy policy](/privacy/) covers how data is handled."
+      "id": "out-of-scope",
+      "title": "What this site cannot help with",
+      "body": "Copyright takedowns for songs hosted elsewhere, and recovering files you did not save: a finished download lives only on your own device, so keep it once you have it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Contact Slowed Reverb",
-    "author": {
-      "@type": "Organization",
-      "name": "Slowed Reverb"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Slowed Reverb"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Contact Slowed Reverb",
+        "url": "https://slowedreverb.xyz/contact/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Slowed Reverb",
+          "url": "https://slowedreverb.xyz/"
+        }
+      }
+    ]
   }
 }

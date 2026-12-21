@@ -1,0 +1,137 @@
+{
+  "title": "Pricing — Slowed Reverb",
+  "description": "Slowed Reverb Pro adds 320 kbps MP3, 24-bit WAV, MP4 video export, a batch queue and cloud projects. Free editing and downloads stay free.",
+  "h1": "Slowed Reverb pricing",
+  "heroText": "Everything at the heart of Slowed Reverb — upload, tune, render, download — is free, and it stays free. Pro is for creators who publish slowed reverb edits regularly and want better exports, batch work and cloud saves around the same tool.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Everything at the heart of Slowed Reverb is free. Pro is for creators who publish slowed reverb edits regularly. Verified payment methods below.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. The full tool on your device: upload up to 100 MB, tune speed and reverb live, free downloads of 192 kbps MP3 and 16-bit WAV with no stated cap, no watermark, no account."
+        },
+        {
+          "title": "Pro",
+          "body": "$6 a month for 30 cloud renders a month, for regular publishers who want the higher exports without a yearly commitment."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "$60 a year for the same 30 cloud renders a month — about two months free against paying monthly, for editors who make slowed reverb songs all year."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What differs between Free and Pro",
+      "body": "Only these rows separate the plans; everything else in the tool is the same for everyone.",
+      "table": {
+        "caption": "Free vs Pro",
+        "columns": [
+          "What differs",
+          "Free",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "File size",
+              "100 MB",
+              "300 MB"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Audio export format",
+              "192 kbps MP3, 16-bit WAV",
+              "up to 320 kbps MP3, 24-bit WAV"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "MP4 video export",
+              "—",
+              "vertical 1080p"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Batch queue",
+              "1 track",
+              "3 tracks"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Cloud projects",
+              "0",
+              "20"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Renders a month",
+              "free standard downloads, no stated cap",
+              "30 (all formats)"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Sign-in",
+              "not needed",
+              "only for cloud saves and checkout"
+            ],
+            "status": "working"
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "The short version of how Pro charges, renews and stops."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Slowed Reverb",
+        "url": "https://slowedreverb.xyz/pricing/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "6",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "60",
+            "priceCurrency": "USD"
+          }
+        ]
+      }
+    ]
+  }
+}

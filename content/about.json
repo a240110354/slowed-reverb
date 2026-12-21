@@ -1,111 +1,54 @@
 {
-  "title": "About Slowed Reverb — What This Site Is",
-  "description": "What Slowed Reverb is, how the in-browser tool works, who it is for, and how to reach us — free, no account, no upload, ever.",
+  "title": "About — Slowed Reverb",
+  "description": "Who runs Slowed Reverb, how the browser tool makes your slowed and reverb edit, and what it deliberately does not do.",
   "h1": "About Slowed Reverb",
-  "heroText": "Slowed Reverb is a free browser tool that turns a track into its slowed and reverb version — no account, no upload, no install. You bring the song; the slowed sound happens on your own device.",
-  "ctas": [
-    {
-      "label": "Open the slowed and reverb maker",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "Reach the owner",
-      "href": "/contact/"
-    }
-  ],
+  "heroText": "Slowed Reverb is a free browser tool for making slowed and reverb edits of songs you already have. It is independent and run by its owner; no music service or other tool maker is behind it.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-this-is",
-      "title": "What this site is",
-      "body": "Slowed Reverb is a single-purpose tool: you load a track you own, and it gives you back a slowed version with room reverb, ready to download as MP3 or WAV. The site takes its name from its domain — slowed reverb is exactly the job it does — and it is run as a solo project by its owner, with no company behind it, no sign-up and nothing to pay.",
+      "id": "method",
+      "title": "How a result is made",
+      "body": "You load a file, the tool decodes it in your browser, changes the playback speed with or without pitch shift, adds room reverb and encodes the export as MP3 or WAV on your device.",
       "items": [
         {
-          "body": "If you have never made a slowed edit before, the presets on the tool give you a working starting point — the tool opens pre-set to 0.85× speed, tape-style pitch drop and about 30% room reverb. Its settings section explains what each control does if you want to go deeper.",
-          "title": "Settings answered for you"
-        }
-      ]
-    },
-    {
-      "id": "runs-on-your-device",
-      "title": "Why it runs on your device",
-      "body": "The whole job is computed locally in your browser with Web Audio — the pitch-preserving slowdown and the room reverb both. No account is needed and nothing is uploaded: zero audio bytes ever leave your browser. That is not a policy choice made convenient; it is how the tool is built. Your file never travels anywhere, which also means there is no upload to wait for before you hear your edit.",
-      "items": [
-        {
-          "title": "What this means for your song",
-          "body": "Nobody else holds a copy of your audio, because it never leaves the browser tab. Close the page and the edit is gone — the only copies that exist are the ones you downloaded."
+          "title": "Where the work happens",
+          "body": "Free processing never uploads your audio. Only cloud project saves and purchases touch the server, and those send settings and account data, not sound."
         },
         {
-          "title": "What this means for the tool",
-          "body": "Processing on your own device keeps the marginal cost of a run near zero, which is a large part of why the tool can stay free and uncapped. There is no quota to run out of."
+          "title": "What a browser needs",
+          "body": "A current Chrome, Edge, Firefox or Safari runs it, on phone or desktop. Very old browsers may not support the audio features, and long files take longer to render anywhere."
         }
       ]
     },
     {
-      "id": "who-it-is-for",
-      "title": "Who it is for",
-      "body": "Slowed Reverb is built for short-form creators and lo-fi listeners editing their own tracks — people who picked a song to post tonight and want its slowed version, but have no slowed upload of that exact song to fall back on. A full DAW is overkill for that job; a phone editor makes it clumsy. This sits in between: open the page, load the track, export the edit.",
-      "items": [
-        {
-          "title": "What you walk away with",
-          "body": "A clean slowed and reverb MP3 or WAV, downloaded straight to your device, ready to drop into your edit or your player. Free, with no watermark and no account attached to it."
-        },
-        {
-          "title": "What this site is not",
-          "body": "It is not a place to hunt for existing slowed songs or browse listening content, and it does not do stem separation or video imports. It makes your edit from your file, and that is all it claims to do."
-        }
-      ]
+      "id": "limits",
+      "title": "What it does not do",
+      "body": "The tool edits files you already own. It does not download songs from streaming platforms by link, does not separate vocals from a mix, and does not promise a particular result — you tune speed and reverb by ear and judge the output yourself."
     },
     {
-      "id": "export-choices",
-      "title": "Choosing your export settings",
-      "body": "Two small decisions are left to you at the export step: the file format and the loudness. MP3 for posting — it is small, accepted everywhere, and at the deck's export quality the difference is inaudible once the app re-encodes your video anyway. Keep WAV for the step before you post: it is lossless and better if the file goes through another editor first. As for loudness, export at full, normal level and let the app do the leveling — TikTok, like broadcast and streaming, targets a standard playback loudness, so a track you pre-quiet just ends up quieter than everyone else's on the feed.",
-      "items": [
-        {
-          "title": "MP3 vs WAV at a glance",
-          "body": "MP3: small, ready to post, no audible loss after the app re-encodes. WAV: lossless, the right pick when another edit comes first."
-        },
-        {
-          "title": "One rule for loudness",
-          "body": "Export at normal level; the platform levels it for you. Quieting the track yourself only costs you volume on the feed."
-        }
-      ]
+      "id": "market",
+      "title": "How this fits the field",
+      "body": "The format is the one the big free tools already use: SlowedLab and slowed-reverb.com both process audio entirely in the visitor's browser ([slowedlab.com](https://slowedlab.com/) and [slowed-reverb.com](https://slowed-reverb.com/), both read 11 Dec 2026). Building the same way keeps your audio on your device, which is the honest place for it."
     },
     {
-      "id": "reach-us",
-      "title": "How to reach us",
-      "body": "Slowed Reverb is run by one person, and the honest way to reach them is the form on the contact page — it goes straight to the owner, who reads and answers what comes in. Bug reports, a track that would not load, or a suggestion for the presets all belong there.",
-      "items": [
-        {
-          "title": "What to include",
-          "body": "Your browser and device, and a short description of what happened, is enough. Since your audio never leaves your browser, there is no copy of your file to send — describing the step where it went wrong is what helps."
-        }
-      ]
-    },
-    {
-      "id": "start-with-the-tool",
-      "title": "Start with the tool",
-      "body": "Everything this page describes lives in the slowed and reverb studio on the home page — the same page you would have landed on from search. If you have a track picked out, the fastest way to see what this site is about is to make an edit with it: load your song, try a preset, and download the result.",
-      "items": [
-        {
-          "title": "No strings to check first",
-          "body": "There is no paywall, no upgrade offer and no trial limit to keep in mind. The tool you open is the whole tool."
-        }
-      ]
+      "id": "who",
+      "title": "Who runs it",
+      "body": "An independent site run by its owner, with no company behind the name. Questions, bug reports and problem results go through the [contact page](/contact/); the paid side is described plainly on [the pricing page](/pricing/)."
     }
   ],
-  "faq": [
-    {
-      "question": "Who runs Slowed Reverb?",
-      "answer": "Its owner, as a solo project — there is no company or team behind the site. The contact page is the direct line to them."
-    },
-    {
-      "question": "Is my song really never uploaded?",
-      "answer": "Yes. The slowdown and reverb are computed in your browser with Web Audio, and no audio bytes leave your device. The download you make is the only copy outside the tab."
-    },
-    {
-      "question": "Do I need to install anything or create an account?",
-      "answer": "No. The tool runs in the browser on the home page, and nothing on the site asks you to sign up or install software."
-    }
-  ]
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "About Slowed Reverb",
+        "url": "https://slowedreverb.xyz/about/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Slowed Reverb",
+          "url": "https://slowedreverb.xyz/"
+        }
+      }
+    ]
+  }
 }
