@@ -82,6 +82,18 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
   const [playingEdit, setPlayingEdit] = useState(false);
   const [editTime, setEditTime] = useState(0);
   const [dragOver, setDragOver] = useState(false);
+  // Realtime preview: a live Web Audio graph (buffer source → dry + convolver
+  // wet → destination) that the sliders drive while it plays.
+  const [playingLive, setPlayingLive] = useState(false);
+  const [liveTime, setLiveTime] = useState(0);
+  const liveSrcRef = useRef<AudioBufferSourceNode | null>(null);
+  const liveWetRef = useRef<GainNode | null>(null);
+  const liveRafRef = useRef(0);
+  const liveAnchorRef = useRef<{ at: number; offset: number } | null>(null);
+  const liveTimeRef = useRef(0);
+  const impulseRef = useRef<AudioBuffer | null>(null);
+  const prevSpeedRef = useRef(speed);
+  const prevReverbRef = useRef(reverb);
 
   const fileRef = useRef<HTMLInputElement | null>(null);
   const bufferRef = useRef<AudioBuffer | null>(null);
@@ -118,6 +130,7 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
   }, []);
 
   useEffect(() => () => {
+    stopLive();
     stopWorker();
     if (originalUrlRef.current) URL.revokeObjectURL(originalUrlRef.current);
     if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
@@ -139,12 +152,31 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
     : stage === "reverb" ? t.stageReverb
     : t.stageEncode;
 
+  const stopLive = useCallback(() => {
+    if (liveRafRef.current) cancelAnimationFrame(liveRafRef.current);
+    liveRafRef.current = 0;
+    const src = liveSrcRef.current;
+    if (src) {
+      src.onended = null;
+      try {
+        src.stop();
+      } catch {
+        /* already stopped */
+      }
+    }
+    liveSrcRef.current = null;
+    liveWetRef.current = null;
+    liveAnchorRef.current = null;
+    setPlayingLive(false);
+  }, []);
+
   const loadFile = useCallback(
     async (file: File) => {
       stopWorker();
       clearResult();
       setError(null);
       setPlayingOriginal(false);
+      stopLive();
       setFileMeta(null);
       bufferRef.current = null;
       if (originalUrlRef.current) URL.revokeObjectURL(originalUrlRef.current);
@@ -175,7 +207,7 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
         setPhase("error");
       }
     },
-    [clearResult, stopWorker],
+    [clearResult, stopWorker, stopLive],
   );
 
   const runJob = useCallback(
@@ -264,6 +296,9 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
     setFileMeta(null);
     setError(null);
     setPlayingOriginal(false);
+    stopLive();
+    liveTimeRef.current = 0;
+    setLiveTime(0);
     if (fileRef.current) fileRef.current.value = "";
     setPhase("idle");
   }, [clearResult, stopWorker]);
@@ -289,6 +324,118 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
       audio.pause();
     }
   }, []);
+
+  const impulse = useCallback((ctx: AudioContext) => {
+    if (impulseRef.current) return impulseRef.current;
+    const rate = ctx.sampleRate;
+    const len = Math.max(1, Math.floor(rate * 1.8));
+    const buf = ctx.createBuffer(2, len, rate);
+    for (let c = 0; c < 2; c++) {
+      const data = buf.getChannelData(c);
+      for (let i = 0; i < len; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+      }
+    }
+    impulseRef.current = buf;
+    return buf;
+  }, []);
+
+  const startLive = useCallback(
+    (from: number) => {
+      const buffer = bufferRef.current;
+      const ctx = audioCtxRef.current;
+      if (!buffer || !ctx) return;
+      stopLive();
+      void ctx.resume();
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      const dry = ctx.createGain();
+      dry.gain.value = 1;
+      const wet = ctx.createGain();
+      wet.gain.value = (reverb / 100) * 0.9;
+      const conv = ctx.createConvolver();
+      conv.buffer = impulse(ctx);
+      src.connect(dry);
+      dry.connect(ctx.destination);
+      src.connect(conv);
+      conv.connect(wet);
+      wet.connect(ctx.destination);
+      src.playbackRate.value = speed;
+      const maxOut = Math.max(0, buffer.duration / speed);
+      const offset = Math.min(Math.max(0, from), Math.max(0, maxOut - 0.05));
+      src.start(0, offset * speed);
+      src.onended = () => {
+        if (liveSrcRef.current === src) {
+          stopLive();
+          liveTimeRef.current = 0;
+          setLiveTime(0);
+        }
+      };
+      liveSrcRef.current = src;
+      liveWetRef.current = wet;
+      liveAnchorRef.current = { at: ctx.currentTime, offset };
+      setPlayingLive(true);
+      const tick = () => {
+        const anchor = liveAnchorRef.current;
+        const c = audioCtxRef.current;
+        const b = bufferRef.current;
+        if (anchor && c && b) {
+          const pos = Math.min(anchor.offset + (c.currentTime - anchor.at) * prevSpeedRef.current, b.duration / prevSpeedRef.current);
+          liveTimeRef.current = pos;
+          setLiveTime(pos);
+        }
+        liveRafRef.current = requestAnimationFrame(tick);
+      };
+      liveRafRef.current = requestAnimationFrame(tick);
+    },
+    [impulse, reverb, speed, stopLive],
+  );
+
+  const toggleLive = useCallback(() => {
+    if (playingLive) {
+      const anchor = liveAnchorRef.current;
+      const ctx = audioCtxRef.current;
+      const pos = anchor && ctx ? anchor.offset + (ctx.currentTime - anchor.at) * prevSpeedRef.current : liveTimeRef.current;
+      stopLive();
+      liveTimeRef.current = pos;
+      setLiveTime(pos);
+    } else {
+      startLive(liveTimeRef.current);
+    }
+  }, [playingLive, startLive, stopLive]);
+
+  const seekLive = useCallback(
+    (next: number) => {
+      liveTimeRef.current = next;
+      setLiveTime(next);
+      if (playingLive) startLive(next);
+    },
+    [playingLive, startLive],
+  );
+
+  // While the live preview plays, dragging the sliders retunes the running
+  // graph directly: playbackRate for speed, the wet gain for reverb. No
+  // re-render of the file, no button press.
+  useEffect(() => {
+    const prev = prevSpeedRef.current;
+    prevSpeedRef.current = speed;
+    const src = liveSrcRef.current;
+    const ctx = audioCtxRef.current;
+    const anchor = liveAnchorRef.current;
+    if (!src || !ctx || !anchor || prev === speed) return;
+    const pos = anchor.offset + (ctx.currentTime - anchor.at) * prev;
+    src.playbackRate.value = speed;
+    liveAnchorRef.current = { at: ctx.currentTime, offset: pos };
+  }, [speed]);
+
+  useEffect(() => {
+    const prev = prevReverbRef.current;
+    prevReverbRef.current = reverb;
+    const wet = liveWetRef.current;
+    if (prev === reverb) return;
+    if (wet) wet.gain.value = (reverb / 100) * 0.9;
+  }, [reverb]);
+
 
   const onDrop = useCallback(
     (event: React.DragEvent) => {
@@ -323,6 +470,35 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
               <input ref={fileRef} type="file" data-tool-input="audio" accept=".mp3,.wav,.flac,.ogg,.aac,audio/*" onClick={(e) => { e.currentTarget.value = ""; }} onChange={(e) => { const f = e.target.files?.[0]; if (f) void loadFile(f); }} />
             </label>
           </div>
+        </div>
+      ) : null}
+
+      {hasFile && phase !== "error" ? (
+        <div className="sr-live" data-live-preview>
+          <div className="sr-live-head">
+            <button type="button" className="ss-secondary sr-play" onClick={toggleLive} aria-label={playingLive ? t.livePause : t.livePlay}>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                {playingLive ? <g><rect x="2.5" y="2.5" width="4" height="11" rx="1" /><rect x="9.5" y="2.5" width="4" height="11" rx="1" /></g> : <path d="M4 2.7v10.6a.7.7 0 0 0 1.07.6l8.2-5.3a.7.7 0 0 0 0-1.2l-8.2-5.3A.7.7 0 0 0 4 2.7Z" />}
+              </svg>
+              <span>{playingLive ? t.livePause : t.livePlay}</span>
+            </button>
+            <strong className="sr-live-title">{t.liveLabel}</strong>
+          </div>
+          <div className="sr-transport">
+            <span className="sr-time">{clock(liveTime)}</span>
+            <input
+              className="sr-seek"
+              type="range"
+              min={0}
+              max={Math.max(0.1, fileMeta ? fileMeta.duration / speed : 0.1)}
+              step={0.1}
+              value={Math.min(liveTime, Math.max(0.1, fileMeta ? fileMeta.duration / speed : 0.1))}
+              aria-label={t.liveSeekLabel}
+              onChange={(e) => seekLive(Number(e.target.value))}
+            />
+            <span className="sr-time">{clock(fileMeta ? fileMeta.duration / speed : 0)}</span>
+          </div>
+          {pitch === "preserved" ? <p className="ss-hint sr-live-hint">{t.livePitchHint}</p> : null}
         </div>
       ) : null}
 
@@ -377,7 +553,7 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
 
       <Fields className="sr-main-controls">
         <Field label={t.speedLabel} htmlFor="sr-speed" value={`${labelValue("×", speed)}`}>
-          <input id="sr-speed" type="range" data-tool-input="speed" min={0.5} max={1} step={0.01} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} />
+          <input id="sr-speed" type="range" data-tool-input="speed" min={0.5} max={2} step={0.01} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} />
         </Field>
         <Field label={t.reverbLabel} htmlFor="sr-reverb" value={`${labelValue("%", reverb)}`}>
           <input id="sr-reverb" type="range" data-tool-input="reverb" min={0} max={100} step={5} value={reverb} onChange={(e) => setReverb(Number(e.target.value))} />
