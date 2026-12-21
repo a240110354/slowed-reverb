@@ -29,88 +29,90 @@ export function resampleLinked(chans, speed) {
 }
 
 export function wsolaPlan(inLen, speed, rate) {
-  const N = Math.max(512, Math.round(0.046 * rate)); // frame ≈ 46 ms
-  const Ha = Math.max(256, N >> 1);                  // analysis hop ≈ 23 ms
-  const Hs = Math.max(64, Math.round(Ha / speed));   // synthesis hop (slower => wider)
-  const overlap = Math.max(64, N - Hs);              // crossfade length
-  const outLen = Math.max(1, Math.ceil(inLen / speed));
-  return { N, Ha, Hs, overlap, outLen, delta: Math.min(Ha >> 1, 280) };
+  const Hs = Math.max(256, Math.round(0.023 * rate));
+  const N = 2 * Hs;
+  const Ha = Math.max(1, Math.round(Hs * speed));
+  return { N, Ha, Hs, overlap: Hs, outLen: Math.max(1, Math.ceil(inLen / speed)), delta: Math.max(16, Math.round(0.014 * rate)) };
 }
 
 /**
  * WSOLA time-stretch: the output lasts input/speed while every frame keeps its
- * own pitch, so the song slows without dropping in key. The similarity search
- * runs on a max-abs envelope decimated by 8, in strides of 2, once for the
- * whole mix; both channels copy through the same windows, so the stereo image
- * survives.
+ * own pitch, so the song slows without dropping in key. Each frame after the
+ * first searches a small window around its nominal position for the candidate
+ * that best matches the overlap already rendered, scored by normalized
+ * correlation summed over ALL channels, so the stereo image survives.
  */
 export function stretchPreserved(chans, speed, rate, onProgress) {
-  const { N, Hs, overlap, outLen, delta } = wsolaPlan(chans[0].length, speed, rate);
-  const out = chans.map(() => new Float32Array(outLen));
   const inLen = chans[0].length;
-
-  const D = 8;
-  const envLen = Math.ceil(inLen / D);
-  const env = new Float32Array(envLen);
-  for (let c = 0; c < chans.length; c++) {
-    const src = chans[c];
-    for (let i = 0; i < inLen; i++) {
-      const a = src[i] < 0 ? -src[i] : src[i];
-      const e = i >> 3;
-      if (a > env[e]) env[e] = a;
-    }
+  if (speed === 1) {
+    if (onProgress) onProgress(1);
+    return chans.map((ch) => ch.slice());
   }
+  const { N, Hs, overlap, outLen, delta } = wsolaPlan(inLen, speed, rate);
+  const out = chans.map(() => new Float32Array(outLen));
 
-  const search = Math.max(1, (overlap >> 3) >> 1); // decimated correlation length, stride 2
-  const steps = Math.ceil(Math.max(0, outLen - overlap) / Hs) + 1;
-
-  for (let k = 0; k < steps; k++) {
-    const ls = k * Hs;
-    if (ls >= outLen) break;
-    const nominal = Math.round(ls * speed);
-    let best = 0;
-    if (k > 0 && delta > 0 && ls >= overlap) {
-      const tailStart = (ls - overlap) >> 3;
-      let bestScore = -Infinity;
+  let k = 0;
+  for (let ls = 0; ls < outLen; ls += Hs, k++) {
+    const nominal = Math.min(inLen - 1, Math.round(ls * speed));
+    let src = Math.max(0, nominal);
+    if (k > 0 && inLen > 1) {
+      const count = Math.min(overlap, outLen - ls, inLen - nominal);
       const lo = Math.max(0, nominal - delta);
-      const hi = Math.min(inLen - overlap - 1, nominal + delta);
-      for (let d = lo; d <= hi; d++) {
-        let dot = 0;
-        let e1 = 0;
-        let e2 = 0;
-        const base = d >> 3;
-        for (let j = 0; j < search; j++) {
-          const jj = j << 1;
-          const a = env[base + jj] || 0;
-          const b = env[tailStart + jj] || 0;
-          dot += a * b;
-          e1 += a * a;
-          e2 += b * b;
+      const hi = Math.min(inLen - count, nominal + delta);
+      if (count >= 24 && lo < hi) {
+        // Shared reference: the overlap already rendered, all channels back to back.
+        const ref = new Float32Array(chans.length * count);
+        for (let c = 0; c < chans.length; c++) {
+          for (let j = 0; j < count; j++) ref[c * count + j] = out[c][ls + j];
         }
-        const score = dot / (Math.sqrt(e1 * e2) + 1e-9);
-        if (score > bestScore) {
-          bestScore = score;
-          best = d - nominal;
+        let refE = 0;
+        for (let j = 0; j < ref.length; j++) refE += ref[j] * ref[j];
+        const score = (d) => {
+          let dot = 0;
+          let candE = 0;
+          for (let c = 0; c < chans.length; c++) {
+            const ch = chans[c];
+            const base = c * count;
+            for (let j = 0; j < count; j++) {
+              const s = ch[d + j];
+              dot += ref[base + j] * s;
+              candE += s * s;
+            }
+          }
+          return dot / (Math.sqrt(refE * candE) + 1e-12) - 0.005 * Math.abs(d - nominal) / delta;
+        };
+        let bestScore = -Infinity;
+        let bestD = src;
+        for (let d = lo; d <= hi; d += 4) {
+          const s = score(d);
+          if (s > bestScore) {
+            bestScore = s;
+            bestD = d;
+          }
         }
+        const fineLo = Math.max(lo, src - 4);
+        const fineHi = Math.min(hi, src + 4);
+        for (let d = fineLo; d <= fineHi; d++) {
+          const s = score(d);
+          if (s > bestScore) {
+            bestScore = s;
+            bestD = d;
+          }
+        }
+        src = bestD;
       }
     }
-    const src = nominal + best;
+    const n = Math.min(N, outLen - ls);
     for (let c = 0; c < chans.length; c++) {
       const inCh = chans[c];
-      const outCh = out[c];
-      if (k === 0) {
-        const n = Math.min(N, outLen);
-        for (let j = 0; j < n; j++) outCh[j] = inCh[src + j] || 0;
-      } else {
-        const fadeTo = Math.min(overlap, outLen - ls);
-        for (let j = 0; j < fadeTo; j++) {
-          const w = j / overlap;
-          outCh[ls + j] = outCh[ls + j] * (1 - w) + (inCh[src + j] || 0) * w;
-        }
-        for (let j = overlap; j < N && ls + j < outLen; j++) outCh[ls + j] = inCh[src + j] || 0;
+      const dst = out[c];
+      for (let j = 0; j < n; j++) {
+        const sample = inCh[src + j] || 0;
+        if (k > 0 && j < overlap) dst[ls + j] += (sample - dst[ls + j]) * (j / overlap);
+        else dst[ls + j] = sample;
       }
     }
-    if ((k & 63) === 0 && onProgress) onProgress(Math.min(1, ls / outLen));
+    if ((k & 63) === 0 && onProgress) onProgress(ls / outLen);
   }
 
   // A short fade-out on the last frame so the file never ends on a click.
