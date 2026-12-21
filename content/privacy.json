@@ -33,6 +33,11 @@
       "id": "rights",
       "title": "Your rights",
       "body": "Ask for a copy of your account data or for its deletion through the [contact page](/contact/). How the service and your files are treated is set out in the [terms of service](/terms/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
