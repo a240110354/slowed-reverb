@@ -79,8 +79,6 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
   const [pct, setPct] = useState(0);
   const [result, setResult] = useState<ResultState | null>(null);
   const [playingOriginal, setPlayingOriginal] = useState(false);
-  const [playingEdit, setPlayingEdit] = useState(false);
-  const [editTime, setEditTime] = useState(0);
   const [dragOver, setDragOver] = useState(false);
   // Realtime preview: a live Web Audio graph (buffer source → dry + convolver
   // wet → destination) that the sliders drive while it plays.
@@ -103,7 +101,6 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
   const originalUrlRef = useRef<string | null>(null);
   const resultUrlRef = useRef<string | null>(null);
   const originalAudioRef = useRef<HTMLAudioElement | null>(null);
-  const editAudioRef = useRef<HTMLAudioElement | null>(null);
   const waveRef = useRef<HTMLCanvasElement | null>(null);
   const resultBoxRef = useRef<HTMLDivElement | null>(null);
 
@@ -125,8 +122,6 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
       resultUrlRef.current = null;
     }
     setResult(null);
-    setPlayingEdit(false);
-    setEditTime(0);
   }, []);
 
   useEffect(() => () => {
@@ -136,15 +131,15 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
     if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
   }, [stopWorker]);
 
-  // Keep the waveform honest with the element's size and the play position.
+  // Keep the result waveform honest with the element's size (static display).
   useEffect(() => {
     const canvas = waveRef.current;
     if (!canvas || !result) return;
-    const draw = () => drawWave(canvas, result.peaks, result.duration > 0 ? editTime / result.duration : 0, playingEdit);
+    const draw = () => drawWave(canvas, result.peaks, 0, false);
     draw();
     window.addEventListener("resize", draw);
     return () => window.removeEventListener("resize", draw);
-  }, [result, editTime, playingEdit]);
+  }, [result]);
 
   const stageText =
     stage === "decode" ? t.stageDecode
@@ -305,17 +300,6 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
 
   const toggleOriginal = useCallback(() => {
     const audio = originalAudioRef.current;
-    if (!audio) return;
-    if (audio.paused) {
-      void audioCtxRef.current?.resume();
-      void audio.play();
-    } else {
-      audio.pause();
-    }
-  }, []);
-
-  const toggleEdit = useCallback(() => {
-    const audio = editAudioRef.current;
     if (!audio) return;
     if (audio.paused) {
       void audioCtxRef.current?.resume();
@@ -609,31 +593,6 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
               <span className="sr-stretch-meta"> · {formatMessage(t.resultMeta, { duration: clock(result.duration), speed: `${speedText(result.speed)}×`, reverb: `${Math.round(result.reverb)}%`, size: sizeText(result.bytes) })}</span>
             </p>
             <canvas ref={waveRef} className="sr-wave" width={1000} height={76} aria-hidden="true" />
-            <div className="sr-transport">
-              <button type="button" className="ss-secondary sr-play" onClick={toggleEdit} aria-label={playingEdit ? t.pause : t.play}>
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                  {playingEdit ? <g><rect x="2.5" y="2.5" width="4" height="11" rx="1" /><rect x="9.5" y="2.5" width="4" height="11" rx="1" /></g> : <path d="M4 2.7v10.6a.7.7 0 0 0 1.07.6l8.2-5.3a.7.7 0 0 0 0-1.2l-8.2-5.3A.7.7 0 0 0 4 2.7Z" />}
-                </svg>
-                <span>{playingEdit ? t.pause : t.play}</span>
-              </button>
-              <span className="sr-time">{clock(editTime)}</span>
-              <input
-                className="sr-seek"
-                type="range"
-                min={0}
-                max={Math.max(0.1, result.duration)}
-                step={0.1}
-                value={Math.min(editTime, result.duration)}
-                aria-label={t.seekLabel}
-                onChange={(e) => {
-                  const audio = editAudioRef.current;
-                  const next = Number(e.target.value);
-                  setEditTime(next);
-                  if (audio) audio.currentTime = next;
-                }}
-              />
-              <span className="sr-time">{clock(result.duration)}</span>
-            </div>
             <div className="sr-result-actions">
               <a className={stale ? "ss-secondary sr-download sr-download-stale" : "ss-secondary sr-download"} href={result.url} download={result.filename} aria-disabled={stale || undefined} data-shipsite-export={result.ext} onClick={(e) => { if (stale) { e.preventDefault(); return; } track("export", { format: result.ext }); }}>
                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -643,20 +602,9 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
               </a>
             </div>
             {stale ? <p className="ss-hint sr-stale-hint" role="status">{t.staleHint}</p> : null}
-            <audio
-              ref={editAudioRef}
-              src={result.url}
-              preload="auto"
-              onPlay={() => setPlayingEdit(true)}
-              onPause={() => setPlayingEdit(false)}
-              onEnded={() => { setPlayingEdit(false); setEditTime(0); }}
-              onTimeUpdate={(e) => setEditTime(e.currentTarget.currentTime)}
-            />
           </div>
         ) : null}
       </div>
-
-      {result && result.ext === "mp3" ? null : null}
     </div>
   );
 
