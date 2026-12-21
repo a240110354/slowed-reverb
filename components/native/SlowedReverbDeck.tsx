@@ -131,15 +131,17 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
     if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
   }, [stopWorker]);
 
-  // Keep the result waveform honest with the element's size (static display).
+  // Keep the result waveform honest with the element's size, and show the
+  // played portion of the live preview as the accent-filled part of the bar.
   useEffect(() => {
     const canvas = waveRef.current;
     if (!canvas || !result) return;
-    const draw = () => drawWave(canvas, result.peaks, 0, false);
+    const total = Math.max(0.1, fileMeta ? fileMeta.duration / speed : 0.1);
+    const draw = () => drawWave(canvas, result.peaks, liveTime / total, playingLive);
     draw();
     window.addEventListener("resize", draw);
     return () => window.removeEventListener("resize", draw);
-  }, [result]);
+  }, [result, liveTime, playingLive, speed, fileMeta]);
 
   const stageText =
     stage === "decode" ? t.stageDecode
@@ -486,6 +488,30 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
         </div>
       ) : null}
 
+      {/* Done-state result: a flat, full-width waveform player bar sitting
+          directly under the live-preview transport (owner request). Clicking
+          the bar seeks the live preview. */}
+      {phase === "done" && result ? (
+        <div className="sr-result" data-tool-output ref={resultBoxRef}>
+          <p className="sr-stretch" data-stretch-label>
+            {formatMessage(t.stretchLabel, { speed: speedText(result.speed) })}
+            <span className="sr-stretch-meta"> · {formatMessage(t.resultMeta, { duration: clock(result.duration), speed: `${speedText(result.speed)}×`, reverb: `${Math.round(result.reverb)}%`, size: sizeText(result.bytes) })}</span>
+          </p>
+          <canvas
+            ref={waveRef}
+            className="sr-wave"
+            width={1000}
+            height={70}
+            aria-hidden="true"
+            onClick={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect();
+              seekLive(((e.clientX - rect.left) / rect.width) * Math.max(0.1, fileMeta ? fileMeta.duration / speed : 0.1));
+            }}
+          />
+          {stale ? <p className="ss-hint sr-stale-hint" role="status">{t.staleHint}</p> : null}
+        </div>
+      ) : null}
+
       <div
         className="sr-drop-wrap"
         onDragOver={(e: React.DragEvent) => {
@@ -566,9 +592,18 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
         >
           {busy ? t.working : stale ? t.applyAgain : t.applyReady}
         </PrimaryAction>
+        <div className="sr-result-actions">
+          {phase === "done" && result ? (
+            <a className={stale ? "ss-secondary sr-download sr-download-stale" : "ss-secondary sr-download"} href={result.url} download={result.filename} aria-disabled={stale || undefined} data-shipsite-export={result.ext} onClick={(e) => { if (stale) { e.preventDefault(); return; } track("export", { format: result.ext }); }}>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M8 3v8m0 0-3-3m3 3 3-3M3 13h10" />
+              </svg>
+              {result.ext === "mp3" ? t.downloadMp3 : t.downloadWav}
+            </a>
+          ) : null}
+        </div>
       </div>
 
-      <div data-tool-output ref={resultBoxRef}>
         {busy ? (
           <div className="sr-progress">
             <div className="sr-reels" aria-hidden="true">
@@ -585,27 +620,7 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
             ) : null}
           </div>
         ) : null}
-
-        {phase === "done" && result ? (
-          <div className="sr-result">
-            <p className="sr-stretch" data-stretch-label>
-              {formatMessage(t.stretchLabel, { speed: speedText(result.speed) })}
-              <span className="sr-stretch-meta"> · {formatMessage(t.resultMeta, { duration: clock(result.duration), speed: `${speedText(result.speed)}×`, reverb: `${Math.round(result.reverb)}%`, size: sizeText(result.bytes) })}</span>
-            </p>
-            <canvas ref={waveRef} className="sr-wave" width={1000} height={76} aria-hidden="true" />
-            <div className="sr-result-actions">
-              <a className={stale ? "ss-secondary sr-download sr-download-stale" : "ss-secondary sr-download"} href={result.url} download={result.filename} aria-disabled={stale || undefined} data-shipsite-export={result.ext} onClick={(e) => { if (stale) { e.preventDefault(); return; } track("export", { format: result.ext }); }}>
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M8 3v8m0 0-3-3m3 3 3-3M3 13h10" />
-                </svg>
-                <span>{result.ext === "mp3" ? t.downloadMp3 : t.downloadWav}</span>
-              </a>
-            </div>
-            {stale ? <p className="ss-hint sr-stale-hint" role="status">{t.staleHint}</p> : null}
-          </div>
-        ) : null}
       </div>
-    </div>
   );
 
   return (
