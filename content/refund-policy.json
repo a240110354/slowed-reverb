@@ -1,0 +1,24 @@
+{
+  "title": "Refunds and cancellation — Slowed Reverb",
+  "description": "Slowed Reverb is free. Learn what to do if you see an unexpected charge.",
+  "h1": "Refunds and cancellation",
+  "heroText": "There is no checkout or recurring billing on this site. You can stop using the tool at any time without cancelling anything.",
+  "ctas": [
+    {
+      "label": "Contact the owner",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "View pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "charges",
+      "title": "Unexpected charges",
+      "body": "We do not collect payments, so there is no purchase to refund. If you see an unfamiliar charge, contact your bank or card issuer promptly. If you contact us, do not send card numbers or bank details."
+    }
+  ]
+}

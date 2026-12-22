@@ -25,7 +25,7 @@ type ResultState = {
   format: "wav" | "mp3";
 };
 
-const MAX_INPUT_BYTES = 300 * 1024 * 1024;
+const MAX_INPUT_BYTES = 100 * 1024 * 1024;
 const PEAK_BUCKETS = 220;
 
 function speedText(v: number) {

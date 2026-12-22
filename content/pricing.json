@@ -1,0 +1,20 @@
+{
+  "title": "Pricing — Slowed Reverb",
+  "description": "Edit and download audio for free in your browser. Compare free exports with the planned Pro features and prices.",
+  "h1": "Slowed Reverb pricing",
+  "heroText": "Preview, adjust and download as many tracks as you like. Your audio stays on your device. Pro is coming soon and is not available to buy.",
+  "free": [
+    "One file at a time, up to 100 MB",
+    "Live speed and reverb controls",
+    "Unlimited 192 kbps MP3 and 16-bit WAV downloads without a watermark"
+  ],
+  "pro": [
+    "MP3 up to 320 kbps and 24-bit WAV",
+    "1080p vertical MP4 video and share cards",
+    "Up to 3 tracks per batch, 300 MB per file",
+    "20 cloud projects for settings, not audio",
+    "30 Pro renders per month"
+  ],
+  "monthly": "Renews at $6 per month. Cancel anytime.",
+  "annual": "Billed $60 yearly. Save 17% (two months free). Renews at $60 per year. Cancel anytime."
+}

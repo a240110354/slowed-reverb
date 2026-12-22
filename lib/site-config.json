@@ -165,6 +165,32 @@
       "navLabel": "About",
       "lastModified": "2026-12-12",
       "canonical": "/about/"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing — Slowed Reverb",
+      "description": "Edit and download audio for free in your browser. Compare free exports with the planned Pro features and prices.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true
+    },
+    {
+      "path": "/refund-policy/",
+      "contentKey": "refund-policy",
+      "title": "Refunds and cancellation — Slowed Reverb",
+      "description": "Slowed Reverb is free. Learn what to do if you see an unexpected charge.",
+      "index": true,
+      "canonical": "/refund-policy/",
+      "navLabel": "Refunds and cancellation",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true
     }
   ],
   "nav": [
@@ -765,6 +791,10 @@
         {
           "label": "Contact",
           "href": "/contact/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
         }
       ]
     },
@@ -782,6 +812,10 @@
         {
           "label": "Cookies",
           "href": "/cookies/"
+        },
+        {
+          "label": "Refunds and cancellation",
+          "href": "/refund-policy/"
         }
       ]
     }
@@ -789,6 +823,12 @@
   "footerNote": "Slowed Reverb is an independent site run by its owner, not affiliated with any label, artist or platform. Your audio is processed in your own browser and never uploaded.",
   "attribution": false,
   "contactEmail": "hello@slowedreverb.xyz",
+  "freeFirstLaunch": {
+    "reason": "owner_chose",
+    "deferred": [
+      "google_sign_in"
+    ]
+  },
   "analyticsTags": {
     "ga4": "G-T3ECWTSLN2",
     "cloudflare": "60a761460d154fbcb6432dba85f3e4fd",
