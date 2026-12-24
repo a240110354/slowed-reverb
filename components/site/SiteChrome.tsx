@@ -6,6 +6,7 @@ import { Brand, Footer, Header } from "@/components/Layout";
 import { usePathname } from "next/navigation";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
+import { AccountArea } from "@/components/AccountArea";
 
 function navLinks(config: SiteConfig, path: string, t: ReturnType<typeof uiStringsFor>) {
   const current = (href: string) => (href === path ? "page" : undefined);
@@ -46,6 +47,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         />
       }
       links={navLinks(config, path, t)}
+      actions={<AccountArea />}
       menuLabel={t.menu}
     />
     </>

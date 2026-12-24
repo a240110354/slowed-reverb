@@ -176,6 +176,17 @@
       "navLabel": "How to make slowed reverb",
       "lastModified": "2026-12-24",
       "canonical": "/how-to-make-slowed-reverb/"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "role": "pricing",
+      "title": "Pricing — Slowed Reverb",
+      "description": "Slowed Reverb is free to use: one song at a time with a live preview and a WAV or MP3 download, no sign-up. Pro adds batch export and up to 30 saved presets.",
+      "index": true,
+      "navLabel": "Pricing",
+      "lastModified": "2026-12-24",
+      "canonical": "/pricing/"
     }
   ],
   "nav": [
@@ -190,6 +201,10 @@
     {
       "label": "How to make slowed reverb",
       "href": "/how-to-make-slowed-reverb/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
     }
   ],
   "navGroups": [],
@@ -777,6 +792,10 @@
     {
       "title": "Site",
       "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
         {
           "label": "About",
           "href": "/about/"
