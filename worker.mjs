@@ -19,6 +19,9 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import { checkoutHandoff } from "./lib/shipsite-checkout.mjs";
+import { handlePaidApi } from "./backend/paid-loop.mjs";
+
 const cspManifestCache = new WeakMap();
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -298,8 +301,7 @@ async function handleEvents(request, env) {
   return new Response(null, { status: 204 });
 }
 
-export default {
-  async fetch(request, env, ctx) {
+async function serve(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname === "/api/_site/contact") {
@@ -322,6 +324,18 @@ export default {
     // the home page, not shown raw JSON or an error.
     if (new URL(request.url).pathname === "/api/_site/events") {
       const response = await handleEvents(request, env);
+      const apiHeaders = new Headers(response.headers);
+      apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+      apiHeaders.set("X-Content-Type-Options", "nosniff");
+      if (env.SHIPSITE_ENVIRONMENT === "preview") apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(response.body, { status: response.status, statusText: response.statusText, headers: apiHeaders });
+    }
+    // Sign-in and the paid loop (backend/paid-loop.mjs): Google OAuth, the
+    // session read AccountArea uses, and the Waffo one-time Pro checkout,
+    // return and webhook. Same API header treatment as the other /api
+    // routes; the checkout handoff below only touches /api/pay/checkout.
+    if (new URL(request.url).pathname.startsWith("/api/auth/") || new URL(request.url).pathname.startsWith("/api/pay/")) {
+      const response = await handlePaidApi(request, env, ctx);
       const apiHeaders = new Headers(response.headers);
       apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
       apiHeaders.set("X-Content-Type-Options", "nosniff");
@@ -377,5 +391,11 @@ export default {
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
-  },
-};
+}
+
+// The inline checkout handoff (lib/shipsite-checkout.mjs, platform-owned)
+// wraps the Worker once: GET /api/pay/status gains the X-Shipsite-Checkout
+// marker, and the page's POST /api/pay/checkout becomes the JSON
+// { redirect } it expects, with the session cookies it set preserved and
+// the provider's error body never shown.
+export default { fetch: checkoutHandoff(serve) };
