@@ -27,6 +27,12 @@ export default function AboutPage({ content, config, route }: NativeRouteProps) 
           </Container>
         </div>
         <DocBody sections={content.sections ?? []} faq={content.faq ?? []} strings={t} />
+        <Container>
+          <p className="ss-small">
+            Read next: <a href="/how-to-make-slowed-reverb/">how to make slowed + reverb</a>, the step-by-step guide — or{" "}
+            <a href="/">open the maker</a>.
+          </p>
+        </Container>
         {route.lastModified ? (
           <Container className="ss-small">
             <p className="ss-small">
