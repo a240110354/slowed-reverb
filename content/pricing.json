@@ -1,0 +1,57 @@
+{
+  "title": "Pricing — Slowed Reverb Free and Pro",
+  "description": "The slowed + reverb maker is free: one file, live preview, WAV download, no sign-up. Pro is a one-time $4.99 that unlocks batch export and 30 saved presets.",
+  "h1": "Pricing",
+  "heroText": "The tool itself is free — load a song, hear it slowed with reverb in the browser, download a WAV, no account needed. Pro is one payment of $4.99 and adds the two things heavy users ask for: exporting many files with one set of settings, and saving up to 30 of your own presets.",
+  "ctas": [
+    {
+      "label": "Open the free slowed + reverb maker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Two plans",
+      "body": "The plans below come straight from this site's own plan contract. Free is the whole single-file tool; Pro is a one-time payment, not a subscription.",
+      "items": []
+    },
+    {
+      "id": "what-stays-free",
+      "title": "What stays free",
+      "body": "Everything the tool promises today stays free: one file at a time, live preview while you drag the speed and reverb sliders, pitch control, and a full-quality WAV export (MP3 too). No sign-up is needed for any of it, and nothing uploads — the audio is processed in your browser.",
+      "items": [
+        {
+          "title": "One file, unlimited runs",
+          "body": "Load a song, adjust, apply, download — as many times as you like. There is no watermark, no export cap and no quota."
+        },
+        {
+          "title": "A few saved presets",
+          "body": "Free visitors can keep up to 3 of their own named speed/reverb/pitch presets in the browser, enough to come back to a favourite sound."
+        }
+      ]
+    },
+    {
+      "id": "what-pro-adds",
+      "title": "What Pro adds",
+      "body": "Pro is a single $4.99 payment through Google sign-in. It unlocks the two workflow features built on top of the same free engine:",
+      "items": [
+        {
+          "title": "Batch export",
+          "body": "Queue several songs and export each one with your current speed, reverb, pitch and format settings, one download after another — without re-applying for every file."
+        },
+        {
+          "title": "30 saved presets",
+          "body": "Save up to 30 named custom presets instead of 3, so a whole project's sounds stay one click away."
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "body": "Is Pro a subscription? No — one payment, the features stay on your account. Do I need an account for the free tool? No. What happens after paying? You return to this page and the batch export and 30-preset limit unlock immediately in the tool. Something went wrong with a payment? Write to the owner on the contact page.",
+      "items": []
+    }
+  ]
+}

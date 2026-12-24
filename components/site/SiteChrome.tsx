@@ -3,6 +3,7 @@
 // the right) and a footer of link columns. Both are the site's own look on the
 // platform's layout kit; every page renders them.
 import { Brand, Footer, Header } from "@/components/Layout";
+import { AccountArea } from "@/components/AccountArea";
 import { usePathname } from "next/navigation";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
@@ -46,6 +47,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         />
       }
       links={navLinks(config, path, t)}
+      actions={<AccountArea />}
       menuLabel={t.menu}
     />
     </>

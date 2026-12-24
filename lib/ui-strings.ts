@@ -61,6 +61,37 @@ const primary = {
   downloadMp3: "Download MP3",
   reset: "Choose another song",
 
+  // Presets (free keeps 3, Pro keeps 30)
+  presetsHeading: "Your presets",
+  presetsHint: "Save the speed, pitch and reverb you have set as a named preset, and load it back any time.",
+  presetNamePlaceholder: "Name this preset (e.g. Night drive)",
+  presetSave: "Save preset",
+  presetLoadAria: "Load preset {name}",
+  presetDeleteAria: "Delete preset {name}",
+  presetCount: "{used} of {max} preset slots used",
+  presetEmpty: "No presets saved yet. Set speed, pitch and reverb above, then save the combination here.",
+  presetLimitTitle: "You've filled all {free} free preset slots",
+  planFreeLabel: "Free",
+  planProLabel: "Pro",
+  presetUnit: "presets",
+  presetWorkaround: "Delete a preset to make room — the tool itself stays free and unlimited.",
+  payNotReady: "Upgrades are being set up right now, so Pro is briefly unavailable. The free tool keeps working.",
+  proUnlocked: "Pro is active — batch export and 30 preset slots are unlocked.",
+
+  // Batch export (Pro)
+  batchHeading: "Batch export",
+  batchHint: "Add several songs and export each one with the current speed, pitch and reverb. Part of Pro.",
+  batchChoose: "Choose songs to export",
+  batchProgress: "Exporting {done} of {total}…",
+  batchDone: "Done — {total} files exported. Check your downloads.",
+  batchError: "{name} didn't export. The other files carry on.",
+  upgradeButton: "Get Pro — $4.99 once",
+  upgradeTerms: "One-time payment · batch export + 30 presets · instant unlock",
+  upgradeTitle: "Batch export is part of Pro",
+  upgradeBullets: "Export many songs with one setting · Save up to 30 named presets · Everything still runs in your browser",
+
+  // Contact form (components/site/ContactForm.tsx)
+
   // Errors (rendered next to the control that caused them)
   errorDecodeTitle: "That file didn't open as audio",
   errorDecodeBody: "Try a music file in MP3, WAV, FLAC, OGG or AAC. A file that plays in a music player should load here.",

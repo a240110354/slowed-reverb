@@ -176,9 +176,20 @@
       "navLabel": "How to make slowed reverb",
       "lastModified": "2026-12-24",
       "canonical": "/how-to-make-slowed-reverb/"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing — free tool, Pro $4.99 once | Slowed Reverb",
+      "description": "The slowed + reverb tool is free in your browser, no sign-up. Pro is a one-time $4.99 that unlocks batch export and 30 saved presets.",
+      "navLabel": "Pricing"
     }
   ],
   "nav": [
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
     {
       "label": "Slowed Reverb",
       "href": "/"
