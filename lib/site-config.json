@@ -165,6 +165,17 @@
       "navLabel": "About",
       "lastModified": "2026-12-12",
       "canonical": "/about/"
+    },
+    {
+      "path": "/how-to-make-slowed-reverb/",
+      "contentKey": "how-to-make-slowed-reverb",
+      "role": "guide",
+      "title": "How to Make Slowed Reverb (Step-by-Step with Settings)",
+      "description": "A step-by-step guide to making a slowed and reverb edit: speed, pitch and room reverb settings, how to audition the result, and your MP3 or WAV download.",
+      "index": true,
+      "navLabel": "How to make slowed reverb",
+      "lastModified": "2026-12-24",
+      "canonical": "/how-to-make-slowed-reverb/"
     }
   ],
   "nav": [
@@ -175,6 +186,10 @@
     {
       "label": "About",
       "href": "/about/"
+    },
+    {
+      "label": "How to make slowed reverb",
+      "href": "/how-to-make-slowed-reverb/"
     }
   ],
   "navGroups": [],
@@ -752,6 +767,10 @@
         {
           "label": "Slowed and reverb maker",
           "href": "/"
+        },
+        {
+          "label": "How to make slowed reverb",
+          "href": "/how-to-make-slowed-reverb/"
         }
       ]
     },
@@ -791,6 +810,7 @@
   "contactEmail": "hello@slowedreverb.xyz",
   "analyticsTags": {
     "ga4": "G-T3ECWTSLN2",
+    "clarity": "zwyffvda7h",
     "cloudflare": "60a761460d154fbcb6432dba85f3e4fd",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",

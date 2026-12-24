@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-9193f2a6-dec-slowed-reverb.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_9193f2a6-dec"
 
 [env.preview]
 name = "slowed-reverb-preview"
@@ -41,6 +42,7 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-9193f2a6-dec-slowed-reverb.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_9193f2a6-dec"
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -66,6 +68,7 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-9193f2a6-dec-slowed-reverb.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_9193f2a6-dec"
 
 [[env.production.d1_databases]]
 binding = "DB"

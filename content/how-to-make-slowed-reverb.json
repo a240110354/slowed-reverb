@@ -1,0 +1,138 @@
+{
+  "title": "How to Make Slowed Reverb (Step-by-Step with Settings)",
+  "description": "A step-by-step guide to making a slowed and reverb edit: speed, pitch and room reverb settings, how to audition the result, and your MP3 or WAV download.",
+  "h1": "How to Make Slowed + Reverb",
+  "heroText": "A slowed and reverb edit is a song played slower than it was recorded, with room reverb wrapped around it. Making one takes three settings and about two minutes: set the speed, decide whether the pitch follows, and add reverb to taste — then download the result. This guide walks through each step with the settings that get you there.",
+  "ctas": [
+    {
+      "label": "Open the maker and follow along",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "New to the tool? Read what it is first",
+      "href": "/about/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start: load a track",
+      "body": "The sound you are making has two parts. The slowed part is the song played back at a reduced speed, which is what gives the edit its dragged, dreamy pace. The reverb part is room reverb layered over that slowed audio, so every note leaves a soft trail behind it, as if the song were playing in a large empty space. Together they are the format you have heard under half the lo-fi edits on your feed.\n\nOpen the slowed and reverb maker and load a track from your device, or drop an audio file onto the page. The file opens right in the browser and nothing uploads — the whole edit is computed on your own device, so there is no upload to wait for and no copy of your song anywhere but your machine. If you would rather hear the effect before committing your own track, a demo beat is available in the tool to try first.",
+      "items": [
+        {
+          "title": "If your file will not load",
+          "body": "Common audio files load and play instantly. If one refuses, the quickest check is to open it in your device's player first — if it will not play there, the file itself is the problem, not the tool."
+        }
+      ]
+    },
+    {
+      "id": "first-take",
+      "title": "First take: set the three controls",
+      "body": "Three settings make the whole sound, and the tool's controls map to them one by one.\n\nThe speed slider is the first and biggest decision. 0.85× is the classic sweet spot — slow enough that the track visibly relaxes, not so slow that it drags. The tool opens pre-set to exactly that, so your first take is already a sensible one.\n\nNext, decide what happens to the pitch. On a tape machine, slowing a recording drops its pitch along with its speed — that detuned, sun-baked quality is part of the classic slowed sound. Keep the pitch following the tape down if you want that; keep it in the original key if you want the song to sound recognisably itself, just slower. There is no correct answer — the first gives you the aesthetic, the second gives you a version that still sits alongside the original.\n\nFinally, add room reverb to taste. Start low and raise it until the track sounds like it has air around it, then pull back the moment the vocal starts to wash out. The tool opens around 30% reverb, which is a working starting point rather than a ceiling.",
+      "items": [
+        {
+          "title": "The shortcut",
+          "body": "If reading settings before hearing them feels backwards, the tool's presets give you a working combination in one click — and you can adjust every control from there by ear."
+        },
+        {
+          "title": "One habit worth keeping",
+          "body": "Change one setting at a time. With three controls it is easy to fix a sound you dislike by changing the wrong thing; one dial at a time tells you which control caused what."
+        }
+      ]
+    },
+    {
+      "id": "listening-guide",
+      "title": "Listening guide: what each choice sounds like",
+      "body": "Your ears are the judge, but it helps to know what to listen for. The table below describes how the main choices tend to present themselves in the mix.",
+      "items": [
+        {
+          "title": "Slower speed (deeper into the slider)",
+          "body": "Drums soften and lose their snap; the vocal sits further back and the track's tempo feel becomes deliberate, almost floating. Pushed too far, the edit stops feeling like a song and starts feeling like a mood."
+        },
+        {
+          "title": "Pitch following the tape down",
+          "body": "The vocal gets warmer and slightly darker, with the slight detune of a worn cassette. The edit sounds unmistakably 'slowed' — but it will no longer match the original's key."
+        },
+        {
+          "title": "Pitch held in the original key",
+          "body": "The vocal keeps its recorded character; only the pace changes. The edit sounds like the same song at a different tempo, which suits tracks whose melody you do not want to bend."
+        },
+        {
+          "title": "Reverb raised high",
+          "body": "Vocal tails grow long and notes smear into each other; the track drifts to the back of the mix and starts to feel distant. Beautiful at low levels, muddy at high ones."
+        },
+        {
+          "title": "Reverb kept low",
+          "body": "The edit stays forward and dry, close to the original's presence — slowed in pace, but sitting in the front of the mix rather than a room."
+        }
+      ]
+    },
+    {
+      "id": "ab-the-edit",
+      "title": "A/B against the original while you adjust",
+      "body": "The fastest way to a good edit is comparison. Play the original, then play your edit, and go back and forth while turning one dial. The tool's A/B audition is built for this: it compares live during playback, so you hear the difference a setting makes as you move it — there is no render step and nothing to regenerate between listens. If the edit sounds right next to the original — recognisable but clearly its own slower, roomier self — your settings are done.",
+      "items": [
+        {
+          "title": "What to listen for in the comparison",
+          "body": "The vocal is the tell. If you can still follow every word against the original, your speed and reverb are in range. If the words smear or the key has drifted further than you intended, back the dial off one notch."
+        }
+      ]
+    },
+    {
+      "id": "common-fixes",
+      "title": "Fixing the usual mistakes",
+      "body": "Almost every first edit lands in one of three places. If yours sounds off, it is one of these.",
+      "items": [
+        {
+          "title": "It sounds muddy",
+          "body": "Too much reverb, or too slow a speed stacking with it. Pull the reverb back first — muddiness is almost always a wash problem, not a speed one."
+        },
+        {
+          "title": "It sounds like the wrong song",
+          "body": "The speed has gone deeper than you wanted, or the pitch dropped with it when you meant to keep the key. Bring the speed back toward 0.85×, or switch the pitch to stay in the original key."
+        },
+        {
+          "title": "It sounds too close to the original",
+          "body": "The edit is barely distinguishable. Nudge the speed down a step and give the reverb a little more room — the format should be audible at first listen, not discovered on the third."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "Here is the whole job start to finish with a typical track, so you can see what 'done' looks like.\n\nIn: a three-minute song saved on your phone, dropped onto the maker. It opens in the browser at its recorded speed, with the tool's defaults waiting: 0.85× speed, pitch following the tape down, room reverb around 30%.\n\nAdjust: press play and A/B against the original. The vocal tails feel slightly long, so reverb comes down to taste; the pace is exactly right at 0.85×, so the speed stays untouched. Two dials moved by ear, checked live, nothing regenerated.\n\nOut: the finished edit auditioned once end to end, then downloaded — an MP3, saved straight to the device, ready to post. The original file is untouched, and no copy of either exists outside the device.",
+      "items": [
+        {
+          "title": "The shape of a good take",
+          "body": "Load, listen, move one or two dials, listen again, download. If you are making more than a handful of adjustments, start over from a preset — it is faster than dialling back out of a hole."
+        }
+      ]
+    },
+    {
+      "id": "check-and-download",
+      "title": "Check and download",
+      "body": "Before you export, audition the finished result once from the top with fresh ears — a full play-through catches a muddy chorus or a wash that the dial-by-dial comparison missed. Then pick your format and download.\n\nExport as MP3 when the file is for posting: it is small and accepted everywhere. Export as WAV when the edit goes through another step first — WAV is lossless, so it is the right pick if a video editor or another tool gets the file before your audience does. Either way the download saves straight to your device and stays on it; nothing is stored on the site to come back to later, so grab the file when you make it.",
+      "items": [
+        {
+          "title": "After the download",
+          "body": "The edit is yours — drop it into your post, your player or your next edit. If you want a different take, the tool still holds your settings; adjust and download again."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which speed should I choose?",
+      "answer": "Start at 0.85× — it is the classic sweet spot and the speed the tool opens on. From there, trust the A/B comparison: if the edit still feels like the song, stay; if it drags, come back up a notch."
+    },
+    {
+      "question": "Why does slowing a track change its pitch?",
+      "answer": "Slowing playback stretches every sound wave longer, and a longer wave is a lower note — that is how tape machines behaved, and it is why tape-style slowing carries that warm, detuned character with it. If you want the pace without the pitch drop, the tool's pitch control lets the key stay where it was recorded."
+    },
+    {
+      "question": "Can I try it without using my own song first?",
+      "answer": "Yes — a demo beat is available in the maker, so you can hear what the speed, pitch and reverb controls do before you load anything of your own."
+    }
+  ]
+}
