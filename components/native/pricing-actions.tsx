@@ -46,6 +46,7 @@ export function ProPlanAction({ offer }: { offer: ProOffer }) {
       <a
         href={offer.href}
         rel="nofollow"
+        data-shipsite-paywall=""
         data-shipsite-cta=""
         data-shipsite-moment="page"
         data-shipsite-offer="pro"
