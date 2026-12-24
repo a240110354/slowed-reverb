@@ -5,7 +5,7 @@
   "heroText": "A slowed and reverb edit is a song played slower than it was recorded, with room reverb wrapped around it. Making one takes three settings and about two minutes: set the speed, decide whether the pitch follows, and add reverb to taste — then download the result. This guide walks through each step with the settings that get you there.",
   "ctas": [
     {
-      "label": "Open the maker and follow along",
+      "label": "slowed and reverb maker",
       "href": "/",
       "primary": true
     },
