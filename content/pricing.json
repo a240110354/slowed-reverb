@@ -1,0 +1,87 @@
+{
+  "title": "Pricing — Slowed Reverb Pro",
+  "description": "Batch export and up to 30 saved custom presets, one payment, yours for good. The slowed + reverb tool, live preview and WAV export stay free.",
+  "h1": "Pricing",
+  "heroText": "Slowed + reverb is free, on your device, for one song at a time. Pro is one payment for the two things regulars asked for most: batch export and up to 30 saved presets.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-stays-free",
+      "title": "What stays free",
+      "body": "The core job never needs a payment or an account.",
+      "items": [
+        {
+          "title": "Single-song live preview",
+          "body": "Load one song, drag the speed and reverb sliders, and hear the result change as you drag — nothing to regenerate."
+        },
+        {
+          "title": "WAV export",
+          "body": "Download the full slowed + reverb render as a WAV, at no cost and with no watermark."
+        },
+        {
+          "title": "3 saved presets",
+          "body": "Keep your three favourite speed and reverb combinations in the browser."
+        }
+      ]
+    },
+    {
+      "id": "what-pro-adds",
+      "title": "What Pro adds",
+      "body": "Everything in Free, plus the two things that matter when slowing music is a habit.",
+      "items": [
+        {
+          "title": "Batch export",
+          "body": "Queue a folder of songs and export all of them with the same settings in one run, instead of one file at a time."
+        },
+        {
+          "title": "30 saved presets",
+          "body": "Save up to 30 custom speed and reverb combinations, so each project recalls its own sound instantly."
+        }
+      ]
+    },
+    {
+      "id": "one-payment",
+      "title": "One payment, not a subscription",
+      "body": "Pro costs $4.99 once. There is no monthly bill, no renewal and no cancel step: you pay, the two Pro features unlock on your account, and they stay unlocked.",
+      "items": [
+        {
+          "title": "Sign in with Google",
+          "body": "Buying starts with a Google sign-in so your purchase follows you to any browser you sign in from."
+        },
+        {
+          "title": "Checkout on the payment provider",
+          "body": "Payment happens on the provider's own hosted page; the site never sees your card details."
+        }
+      ]
+    },
+    {
+      "id": "audio-stays-local",
+      "title": "Your audio stays on your device",
+      "body": "Free and Pro run the same engine in your browser: slowing, reverb and export all happen locally. Nothing you load is uploaded, in either tier."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to use the tool?",
+      "answer": "No. The slowed + reverb tool, live preview, WAV export and 3 saved presets work without signing in. An account is only needed to buy Pro."
+    },
+    {
+      "question": "Is Pro a subscription?",
+      "answer": "No. It is a single $4.99 payment. Batch export and the 30-preset limit stay on your account for good."
+    },
+    {
+      "question": "Does Pro make the sound better?",
+      "answer": "No. Free and Pro run the same audio engine, so the rendered sound is identical. Pro adds batch export and more saved presets."
+    },
+    {
+      "question": "What happens to my presets if I switch browsers?",
+      "answer": "Free presets live in the browser. Pro presets are saved to your account, so they follow your Google sign-in across browsers."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Pricing — Slowed Reverb Pro",
+    "description": "Batch export and up to 30 saved custom presets, one payment, yours for good. The slowed + reverb tool, live preview and WAV export stay free."
+  }
+}

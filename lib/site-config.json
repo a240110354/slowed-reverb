@@ -167,6 +167,17 @@
       "canonical": "/about/"
     },
     {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "role": "pricing",
+      "title": "Pricing — Slowed Reverb Pro",
+      "description": "Batch export and up to 30 saved custom presets, one payment, yours for good. The slowed + reverb tool, live preview and WAV export stay free.",
+      "index": true,
+      "navLabel": "Pricing",
+      "lastModified": "2026-12-24",
+      "canonical": "/pricing/"
+    },
+    {
       "path": "/how-to-make-slowed-reverb/",
       "contentKey": "how-to-make-slowed-reverb",
       "role": "guide",
@@ -183,13 +194,17 @@
       "label": "Slowed Reverb",
       "href": "/"
     },
-    {
+        {
       "label": "About",
       "href": "/about/"
     },
     {
       "label": "How to make slowed reverb",
       "href": "/how-to-make-slowed-reverb/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
     }
   ],
   "navGroups": [],
@@ -782,9 +797,13 @@
           "href": "/about/"
         },
         {
-          "label": "Contact",
-          "href": "/contact/"
-        }
+    "label": "Contact",
+    "href": "/contact/"
+   },
+   {
+    "label": "Pricing",
+    "href": "/pricing/"
+   }
       ]
     },
     {
