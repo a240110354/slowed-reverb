@@ -791,6 +791,7 @@
   "contactEmail": "hello@slowedreverb.xyz",
   "analyticsTags": {
     "ga4": "G-T3ECWTSLN2",
+    "clarity": "zwyffvda7h",
     "cloudflare": "60a761460d154fbcb6432dba85f3e4fd",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
