@@ -11,6 +11,7 @@ import CookiesPage from "./CookiesPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import HowToMakeSlowedReverbPage from "./HowToMakeSlowedReverbPage";
+import SlowedReverbSettingsForVocalsPage from "./SlowedReverbSettingsForVocalsPage";
 import PricingPage from "./PricingPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -28,6 +29,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/about/": AboutPage,
   "/how-to-make-slowed-reverb/": HowToMakeSlowedReverbPage,
+  "/slowed-reverb-settings-for-vocals/": SlowedReverbSettingsForVocalsPage,
   "/pricing/": PricingPage,
   "/cookies/": CookiesPage,
   "/privacy/": PrivacyPage,

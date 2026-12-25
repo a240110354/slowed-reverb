@@ -1,0 +1,93 @@
+{
+  "title": "Slowed Reverb Settings for Vocals: Speed, Pitch, Reverb",
+  "description": "Starting slowed reverb settings for vocals: speed, pitch and reverb values that keep the vocal clear, and how to tune each one by ear before you export.",
+  "h1": "Slowed Reverb Settings for Vocals",
+  "heroText": "Vocals are the first thing to break when a track is slowed: the voice drops with the key, and reverb can smear the words into a wash. The settings that work start from the vocal line, not the beat — a moderate slowdown, the pitch held so the words stay intelligible, and just enough reverb to give the voice air. Dial those in on the slowed and reverb maker, tune each one by ear against the original, and export the result as an MP3 or WAV. This page gives you the starting values and the tuning method.",
+  "ctas": [
+    {
+      "label": "Open the maker and set these values",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Want the full walkthrough? Read how to make slowed reverb",
+      "href": "/how-to-make-slowed-reverb/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-vocals-break-first",
+      "title": "Why vocals break first",
+      "body": "Slow a track and every part of it slows together — but the damage is not distributed evenly. Drums soften and pads blur, and both of those usually help the aesthetic. The vocal is different. Its words carry the song's identity, and two of the three controls act on it directly: slowing the tape drags the voice deeper and hazier, and reverb laid over the slowed audio extends every sung syllable into a tail that can run into the next one. Push either too far and the edit stops sounding like a song with words and starts sounding like a mood with texture.\n\nThat is why the settings on this page are chosen around the vocal line rather than around the beat. A slowed edit where you can still follow the words keeps the listener anchored to the original song — which is exactly what makes the format work as an edit rather than a curiosity. Everything below serves that one goal: pick starting values that protect the vocal, then tune by ear from there."
+    },
+    {
+      "id": "starting-settings",
+      "title": "Starting settings to dial in first",
+      "body": "These three values are the safe opening position for any track with a lead vocal. Set them on the tool's controls before you press play, then adjust from a place that already works. Each row below is a control, its starting value, and the one thing to remember about it.",
+      "items": [
+        {
+          "title": "Speed: 0.85×",
+          "body": "The classic slowdown sweet spot — slow enough that the track visibly relaxes, not so slow that the vocal drags behind the beat. The tool opens pre-set to exactly this, so your first take is already sensible."
+        },
+        {
+          "title": "Pitch: keep it in the original key",
+          "body": "Leave pitch preservation on so the voice stays in its recorded register while the pace slows. This is the single most important setting for vocal clarity: the words stay intelligible, and the edit still sounds like the same song."
+        },
+        {
+          "title": "Room reverb: modest, around 30%",
+          "body": "The tool opens around this level, which is a working starting point rather than a ceiling. It gives the voice air and a sense of space without burying the words — raise it for atmosphere, pull it back the moment the lyrics start to wash out."
+        }
+      ]
+    },
+    {
+      "id": "trade-offs",
+      "title": "The trade-off behind each control",
+      "body": "Knowing what each dial costs helps you decide which one to move when something sounds wrong. Each control buys one quality and spends another.",
+      "items": [
+        {
+          "title": "Speed buys depth, spends clarity",
+          "body": "The further the speed drops, the deeper and hazier the voice becomes — the vocal sits further back and its consonants soften. That haze is part of the charm, but past the sweet spot the words stop landing, and no other setting recovers them."
+        },
+        {
+          "title": "Pitch preservation buys intelligibility, spends the tape aesthetic",
+          "body": "Keeping the pitch in the original key means the voice sounds recognisably itself — the words and the melody stay where the singer put them. Letting the pitch follow the tape down gives you the detuned, sun-baked character instead, but the vocal darkens and drifts from the original's key. For vocals-first edits, keep the key; you can always try the other way on a second pass."
+        },
+        {
+          "title": "Reverb buys space, spends the vocal line",
+          "body": "Room reverb wraps every syllable in a trail. A little makes the voice float; too much buries the vocal line entirely, with words smearing into each other until the lyrics are texture rather than meaning. Reverb is the control most often pushed too far."
+        }
+      ]
+    },
+    {
+      "id": "tuning-by-ear",
+      "title": "Tune by ear: one control at a time",
+      "body": "The table gets you close; your ears finish the job, because every song's vocal sits differently in its mix. The method is simple and the tool is built for it: the sliders respond in real time during playback, so you hear each change as you make it — no render step, nothing to regenerate between listens.\n\nStart by playing the loudest vocal section — usually the final chorus. That is where the voice is most exposed, so it is where a bad setting shows first. Then adjust one control at a time: move the speed slider a step, listen; switch the pitch setting, listen; raise or lower the reverb, listen. If you move two dials at once and the sound improves (or worsens), you will not know which one did it.\n\nBetween every adjustment, A/B against the original. The tool's A/B audition compares your edit with the source live, so the test is always the same question: can I still follow every word next to the original? If yes, your settings are in range. If the words smear, back the reverb off first — muddiness is almost always a wash problem, not a speed one. If the key has drifted further than you intended, the pitch setting is the dial to check.",
+      "items": [
+        {
+          "title": "The order to tune in",
+          "body": "Speed first, because it sets the whole pace of the edit. Pitch second, because it decides the vocal's character. Reverb last, because it is seasoning — it should be adjusted on top of a pace and key you already like, never used to rescue them."
+        }
+      ]
+    },
+    {
+      "id": "tool-checks",
+      "title": "Reproducible checks in the tool",
+      "body": "If you want to verify the whole flow works end to end before committing your own track, this sequence runs it in a couple of minutes. Every step is observable — you can see and hear each one happen.\n\nLoad: open the slowed and reverb maker and load an audio file from your device, or use the built-in demo beat. Either works; the demo beat is the cleaner choice for a first pass because it is already licensed for the tool and loads instantly. Nothing uploads — the processing is computed in your browser, so there is no wait on a transfer and no copy of the audio anywhere but your device.\n\nSet: put the table's values on the three controls — the speed slider at its opening value, pitch preservation left on so the key stays original, and room reverb at its starting level. Confirm the preview updates live as each slider moves: drag the reverb while the track plays and you should hear the space change under the vocal in the same moment.\n\nExport: audition the result once end to end, then export and confirm the download completes — MP3 for posting, WAV if the file goes through another step first. A finished check looks like this: the file plays in your device's player, the vocal is clear throughout, and the edit is audibly slower and roomier than the source. If any step fails, it is usually the last one — try a different export format and download again.\n\nFor a fuller walkthrough of the same flow, with more on what each listening choice sounds like, the how-to-make-slowed-reverb guide covers the whole job step by step."
+    },
+    {
+      "id": "export-and-next",
+      "title": "Export and next steps",
+      "body": "The export step closes the job. Pick MP3 when the edit is for posting — it is small and accepted everywhere. Pick WAV when the file has another stop before it ships — it is lossless, so it survives a further edit without degrading. Either way, the original file on your device is untouched, and you can export again at any time if a later listen changes your mind about the settings.\n\nWhen you are ready to try these values on your own track, the maker is one click away — the same page carries the controls, the demo beat and the download, with nothing to install and nothing to sign up for."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which vocals suit slower settings?",
+      "answer": "Tracks with a clear, forward lead vocal take the slowdown best — the words have room to stay intelligible even as the pace relaxes. Dense, fast vocal lines (rapid rap flows, heavily stacked harmonies) are harder: the slowdown stretches syllables together, so you may want a gentler speed reduction or lower reverb to keep the lyrics followable. Instrumental breaks and ad-libs suffer least, so if a chorus sounds washed out, judge it by its lead vocal line, not its background parts."
+    },
+    {
+      "question": "When should I lower the reverb instead of the speed?",
+      "answer": "Lower the reverb when the problem is wash — words smearing into each other, consonants blurring, the vocal sitting too far back in the mix. Lower the speed only when the problem is pace: the edit drags, or the vocal feels like it is falling behind the beat. Since reverb is the control most often pushed too far, pulling it back first is almost always the right move — a muddy edit is a wash problem far more often than a speed one, and recovering the vocal line with reverb costs none of the slowdown's character."
+    }
+  ]
+}

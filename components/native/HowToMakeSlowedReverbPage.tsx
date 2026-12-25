@@ -28,6 +28,11 @@ export default function HowToMakeSlowedReverbPage({ content, config, route }: Na
           </Container>
         </div>
         <DocBody sections={content.sections ?? []} faq={content.faq ?? []} strings={t} />
+        <Container className="ss-small">
+          <p className="ss-small">
+            Related: <a href="/slowed-reverb-settings-for-vocals/">slowed reverb settings for vocals</a> — starting speed, pitch and reverb values for a vocal track.
+          </p>
+        </Container>
         {route.lastModified ? (
           <Container className="ss-small">
             <p className="ss-small">

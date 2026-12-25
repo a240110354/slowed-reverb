@@ -187,6 +187,17 @@
       "navLabel": "How to make slowed reverb",
       "lastModified": "2026-12-24",
       "canonical": "/how-to-make-slowed-reverb/"
+    },
+    {
+      "path": "/slowed-reverb-settings-for-vocals/",
+      "contentKey": "slowed-reverb-settings-for-vocals",
+      "role": "guide",
+      "title": "Slowed Reverb Settings for Vocals: Speed, Pitch, Reverb",
+      "description": "Starting slowed reverb settings for vocals: speed, pitch and reverb values that keep the vocal clear, and how to tune each one by ear before you export.",
+      "index": true,
+      "navLabel": "Vocal settings",
+      "lastModified": "2026-12-25",
+      "canonical": "/slowed-reverb-settings-for-vocals/"
     }
   ],
   "nav": [
@@ -194,13 +205,17 @@
       "label": "Slowed Reverb",
       "href": "/"
     },
-        {
+    {
       "label": "About",
       "href": "/about/"
     },
     {
       "label": "How to make slowed reverb",
       "href": "/how-to-make-slowed-reverb/"
+    },
+    {
+      "label": "Vocal settings",
+      "href": "/slowed-reverb-settings-for-vocals/"
     },
     {
       "label": "Pricing",
@@ -797,13 +812,13 @@
           "href": "/about/"
         },
         {
-    "label": "Contact",
-    "href": "/contact/"
-   },
-   {
-    "label": "Pricing",
-    "href": "/pricing/"
-   }
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
       ]
     },
     {
