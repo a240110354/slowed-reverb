@@ -104,7 +104,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
             {section.body}
             <p className="ss-small">
               Want the full walkthrough? Follow{" "}
-              <a href="/how-to-make-slowed-reverb/">How to make slowed + reverb</a> — every step with the exact settings.
+              <a href="/how-to-make-slowed-reverb/">how to make slowed reverb</a> — every step with the exact settings.
             </p>
           </Section>
         );
