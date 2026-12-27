@@ -21,7 +21,7 @@
       "id": "how-it-works",
       "steps": [
         {
-          "body": "Drop a file onto the deck or pick one from your device — it opens straight in your browser, so loading is instant.",
+          "body": "Drop a file onto the deck or pick one from your device. It opens in your browser. See [how your audio stays on your device](/privacy/).",
           "title": "Load your track"
         },
         {
@@ -55,7 +55,7 @@
       "title": "What is a slowed and reverb edit?"
     },
     {
-      "body": "Everything runs in your browser on the Web Audio engine. The file you load is never uploaded, no account is created, and the finished export is written straight from your browser to your downloads. That is why the tool is free: there is no server doing the work, so there is nothing to pay for per song. The [privacy policy](/privacy/) explains what the site handles in full.",
+      "body": "Everything runs in your browser on the Web Audio engine. The file you load is never uploaded, no account is created, and the finished export is written straight from your browser to your downloads. That is why the tool is free: there is no server doing the work, so there is nothing to pay for per song. The privacy policy explains what the site handles in full.",
       "id": "local-processing",
       "items": [
         {
