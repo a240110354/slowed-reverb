@@ -62,20 +62,28 @@
   ],
   "faq": [
     {
-      "question": "Do I need an account to use the tool?",
-      "answer": "No. The slowed + reverb tool, live preview, WAV export and 3 saved presets work without signing in. An account is only needed to buy Pro."
+      "answer": "No. The slowed + reverb tool, live preview, WAV export and 3 saved presets work without signing in. An account is only needed to buy Pro.",
+      "question": "Do I need an account to use the tool?"
     },
     {
-      "question": "Is Pro a subscription?",
-      "answer": "No. It is a single $4.99 payment. Batch export and the 30-preset limit stay on your account for good."
+      "answer": "No. It is a single $4.99 payment. Batch export and the 30-preset limit stay on your account for good.",
+      "question": "Is Pro a subscription?"
     },
     {
-      "question": "Does Pro make the sound better?",
-      "answer": "No. Free and Pro run the same audio engine, so the rendered sound is identical. Pro adds batch export and more saved presets."
+      "answer": "Yes. Within 7 days of buying Pro, request a full refund through the contact form and you get your money back in full.",
+      "question": "What is the refund policy?"
     },
     {
-      "question": "What happens to my presets if I switch browsers?",
-      "answer": "Free presets live in the browser. Pro presets are saved to your account, so they follow your Google sign-in across browsers."
+      "answer": "There is nothing to cancel: Pro is one payment, not a subscription, so no charges ever recur. And if you change your mind in the first 7 days, the refund above covers you.",
+      "question": "How do I cancel?"
+    },
+    {
+      "answer": "No. Free and Pro run the same audio engine, so the rendered sound is identical. Pro adds batch export and more saved presets.",
+      "question": "Does Pro make the sound better?"
+    },
+    {
+      "answer": "Free presets live in the browser. Pro presets are saved to your account, so they follow your Google sign-in across browsers.",
+      "question": "What happens to my presets if I switch browsers?"
     }
   ],
   "schema": {
