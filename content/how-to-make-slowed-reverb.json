@@ -22,7 +22,7 @@
       "items": [
         {
           "title": "If your file will not load",
-          "body": "Common audio files load and play instantly. If one refuses, the quickest check is to open it in your device's player first — if it will not play there, the file itself is the problem, not the tool."
+          "body": "Try playing the file in your device’s audio player first. If it plays there but won’t open in the editor, try the demo beat in the [slowed and reverb maker](/). If you’re still stuck, [report a loading problem](/contact/) with your file type, browser, device and whether the demo played. You don’t need to send the recording."
         }
       ]
     },
