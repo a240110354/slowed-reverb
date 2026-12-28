@@ -304,6 +304,14 @@ async function handleEvents(request, env) {
 async function serve(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (env.SHIPSITE_ENVIRONMENT === "production" && env.NEXT_PUBLIC_SITE_URL) {
+      const incoming = new URL(request.url);
+      const site = new URL(env.NEXT_PUBLIC_SITE_URL);
+      if (incoming.host !== site.host && (incoming.hostname === `www.${site.hostname}` || incoming.hostname.endsWith(".workers.dev"))) {
+        incoming.host = site.host;
+        return Response.redirect(incoming.href, httpsRedirectStatus(request.method));
+      }
+    }
     if (new URL(request.url).pathname === "/api/_site/contact") {
       const response = request.method === "POST" ? await handleContact(request, env) : new Response(null, { status: 303, headers: { Location: "/contact/" } });
       const apiHeaders = new Headers(response.headers);

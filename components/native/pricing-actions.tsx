@@ -39,6 +39,19 @@ export function usePayReady(): boolean {
 
 /** The Pro card's checkout control: a plain link to /api/pay/checkout (signed-in visitors go straight to the provider, others to Google sign-in first and back). */
 export function ProPlanAction({ offer }: { offer: ProOffer }) {
+  // SiteEvents observes the actual card even when checkout is unavailable.
+  useEffect(() => {
+    const card = document.querySelector<HTMLElement>(".sr-pro-plan");
+    if (!card) return;
+    card.dataset.shipsiteOffer = "pro";
+    card.dataset.shipsiteMoment = "page";
+    card.dataset.shipsitePaywall = "";
+    return () => {
+      delete card.dataset.shipsitePaywall;
+      delete card.dataset.shipsiteMoment;
+      delete card.dataset.shipsiteOffer;
+    };
+  }, []);
   const ready = usePayReady();
   if (!ready) return null;
   return (
@@ -46,7 +59,6 @@ export function ProPlanAction({ offer }: { offer: ProOffer }) {
       <a
         href={offer.href}
         rel="nofollow"
-        data-shipsite-paywall=""
         data-shipsite-cta=""
         data-shipsite-moment="page"
         data-shipsite-offer="pro"
