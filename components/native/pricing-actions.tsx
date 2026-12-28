@@ -39,14 +39,29 @@ export function usePayReady(): boolean {
 
 /** The Pro card's checkout control: a plain link to /api/pay/checkout (signed-in visitors go straight to the provider, others to Google sign-in first and back). */
 export function ProPlanAction({ offer }: { offer: ProOffer }) {
-  // SiteEvents observes the actual card even when checkout is unavailable.
+  // SiteEvents counts even a sliver of a tagged card. Expose the marker
+  // only once the visitor can read both the plan name and the amount.
   useEffect(() => {
     const card = document.querySelector<HTMLElement>(".sr-pro-plan");
-    if (!card) return;
-    card.dataset.shipsiteOffer = "pro";
-    card.dataset.shipsiteMoment = "page";
-    card.dataset.shipsitePaywall = "";
+    const name = card?.querySelector(".ss-plan-name");
+    const price = card?.querySelector(".ss-plan-price");
+    if (!card || !name || !price) return;
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio === 1 && entry.intersectionRect.height > 0) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      if (visible.size !== 2) return;
+      observer.disconnect();
+      card.dataset.shipsiteOffer = "pro";
+      card.dataset.shipsiteMoment = "page";
+      card.dataset.shipsitePaywall = "";
+    }, { threshold: 1 });
+    observer.observe(name);
+    observer.observe(price);
     return () => {
+      observer.disconnect();
       delete card.dataset.shipsitePaywall;
       delete card.dataset.shipsiteMoment;
       delete card.dataset.shipsiteOffer;
