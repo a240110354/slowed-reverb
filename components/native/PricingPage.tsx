@@ -46,6 +46,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
             />
             <PlanCard
               name="Pro"
+              className="sr-pro-plan"
               price="$4.99"
               period="one payment"
               terms="One payment, yours for good. Buying starts with a Google sign-in so your Pro features follow you."
