@@ -165,16 +165,46 @@ function deepFindNodeId(value, id) {
   return null;
 }
 
-// Verify the order with the provider, server-side, before any grant.
+// Verify the order with the provider, server-side, before any grant. The
+// saved checkout (provider_order_id + merchant_ref) is joined to the
+// provider's store order by our own metadata carried on the checkout — never
+// by "the last pending row" — and conflicting project metadata rejects it.
+function orderNodes(value, out = [], depth = 0) {
+  if (!value || typeof value !== "object" || depth > 10) return out;
+  if (Array.isArray(value)) {
+    for (const item of value) orderNodes(item, out, depth + 1);
+    return out;
+  }
+  if (typeof value.id === "string" && value.id && "status" in value && "amount" in value) out.push(value);
+  for (const child of Object.values(value)) orderNodes(child, out, depth + 1);
+  return out;
+}
+
 async function verifyProviderOrder(env, order) {
   const result = await graphql(env,
-    `query($store: ID!) { store(id: $store) { id onetimeOrders(first: 25) { nodes { id status amount currency } } } }`,
+    `query($store: ID!) { store(id: $store) { id onetimeOrders(first: 25) { nodes { id status amount currency metadata } } } }`,
     { store: env.WAFFO_STORE_ID ?? "" },
   );
   if (!result || result.status >= 400 || !result.body) return null;
-  const node = deepFindNodeId(result.body, order.provider_order_id ?? "");
-  if (!node) return null;
-  return { paid: /paid|complete|succeeded/i.test(String(node.status ?? "")), amount: Number(node.amount ?? 0) };
+  const project = env.SHIPSITE_PROJECT_ID ?? "";
+  const candidates = orderNodes(result.body).filter((node) => {
+    const meta = node.metadata && typeof node.metadata === "object" ? node.metadata : {};
+    if (meta.project && meta.project !== project) return false;
+    if (meta.merchant_ref && order.merchant_ref && meta.merchant_ref !== order.merchant_ref) return false;
+    return node.id === order.provider_order_id || meta.order_id === order.id || (order.merchant_ref && meta.merchant_ref === order.merchant_ref);
+  });
+  if (candidates.length !== 1) return null;
+  const node = candidates[0];
+  const meta = node.metadata && typeof node.metadata === "object" ? node.metadata : {};
+  // Joined by metadata rather than the saved provider id: still require our
+  // own markers on the provider's order before trusting it.
+  if (node.id !== order.provider_order_id && (meta.order_id !== order.id || meta.project !== project)) return null;
+  return {
+    id: node.id,
+    paid: /paid|complete|succeeded/i.test(String(node.status ?? "")),
+    amount: Number(node.amount ?? 0),
+    currency: String(node.currency ?? ""),
+  };
 }
 
 async function createProviderCheckout(env, order, returnUrl) {
@@ -229,9 +259,86 @@ async function userFromRequest(request, env) {
   return row;
 }
 
+// The annual Pro option: entirely configuration-driven. It opens only when
+// both the owner-approved price and the Waffo yearly product id are set as
+// Worker vars — the site never invents a price (owner, 2026-12-28: 无核定年价
+// 或支付未就绪不开放相应购买，不自定价格). Until then this returns null and
+// every annual control stays closed.
+function annualContract(env) {
+  const productId = env.WAFFO_PRO_YEARLY_PRODUCT_ID;
+  const amount = Number(env.WAFFO_PRO_YEARLY_PRICE_USD ?? NaN);
+  if (!productId || !Number.isFinite(amount) || amount <= 0) return null;
+  return {
+    id: "pro-yearly",
+    name: "Pro (annual)",
+    price: `$${amount.toFixed(2)}`,
+    amount_usd: amount,
+    period: "yearly",
+    productId,
+    limits: { savedPresets: 30, batchExport: true },
+  };
+}
+
+function publicPlans(env) {
+  const annual = annualContract(env);
+  return annual ? [...PLANS, annual] : PLANS;
+}
+
+// The one grant, shared by the checkout return and the signed webhook: a
+// single atomic UPDATE keyed by this exact order id, so a delayed webhook, a
+// duplicate callback and an early return all converge on one grant.
+async function grantPaid(env, row) {
+  const expiresAt = row.period === "yearly" ? new Date(Date.now() + 365 * 86400000).toISOString() : null;
+  const result = await env.DB.prepare(
+    "UPDATE orders SET status = 'paid', paid_at = ?, expires_at = ? WHERE id = ? AND status = 'pending'",
+  ).bind(new Date().toISOString(), expiresAt, row.id).run();
+  const granted = Number(result?.meta?.changes ?? 0) === 1;
+  if (granted) await recordPayEvent(env, "purchase", row);
+  return granted;
+}
+
+async function refundOrder(env, row, refundId) {
+  const result = await env.DB.prepare(
+    "UPDATE orders SET status = 'refunded', refund_id = ? WHERE id = ? AND status = 'paid' AND (refund_id IS NULL OR refund_id != ?)",
+  ).bind(refundId ?? "unknown", row.id, refundId ?? "unknown").run();
+  if (Number(result?.meta?.changes ?? 0) === 1) await recordPayEvent(env, "refund", row);
+  return Number(result?.meta?.changes ?? 0) === 1;
+}
+
+// The funnel's server-side steps (checkout_started → purchase → refund),
+// recorded the moment they happen, with the provider and the same order_id
+// digest the analytics contract expects. No buyer-identifying data in props.
+async function recordPayEvent(env, name, row) {
+  try {
+    const orderId = (await sha256Hex(String(row.id))).slice(0, 16);
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+    ).bind(
+      "evt_" + hex(8),
+      name,
+      "/api/pay/checkout",
+      JSON.stringify({
+        tier: row.tier,
+        period: row.period,
+        amount_usd: row.amount_usd,
+        currency: row.currency,
+        provider: "waffo",
+        order_id: orderId,
+        mode: row.mode,
+      }),
+      new Date().toISOString(),
+      null,
+    ).run();
+  } catch {
+    // Analytics must never break a payment.
+  }
+}
+
 async function planFor(env, sub) {
   if (!sub) return "free";
-  const row = await env.DB.prepare("SELECT id FROM orders WHERE user_sub = ? AND status = 'paid' LIMIT 1").bind(sub).first();
+  const row = await env.DB.prepare(
+    "SELECT id FROM orders WHERE user_sub = ? AND status = 'paid' AND (expires_at IS NULL OR expires_at > ?) LIMIT 1",
+  ).bind(sub, new Date().toISOString()).first();
   return row ? "pro" : "free";
 }
 

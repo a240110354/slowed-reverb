@@ -21,7 +21,6 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
     "Batch export: queue a folder of songs and render them all with one settings run",
     "Up to 30 saved custom presets, kept on your account",
     "Presets follow your Google sign-in to any browser",
-    "One payment — no subscription, no renewal",
   ];
   return (
     <>
@@ -49,7 +48,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
               className="sr-pro-plan"
               price="$4.99"
               period="one payment"
-              terms="One payment, yours for good. Buying starts with a Google sign-in so your Pro features follow you."
+              terms="Lifetime access. No recurring charge."
               features={proFeatures}
               featured
               action={

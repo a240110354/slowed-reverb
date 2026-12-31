@@ -2,47 +2,37 @@
   "title": "Pricing — Slowed Reverb Pro",
   "description": "Batch export and up to 30 saved custom presets, one payment, yours for good. The slowed + reverb tool, live preview and WAV export stay free.",
   "h1": "Pricing",
-  "heroText": "Slowed + reverb is free, on your device, for one song at a time. Pro is one payment for the two things regulars asked for most: batch export and up to 30 saved presets.",
+  "heroText": "Edit one song at a time for free. Compare the free tools with Pro before deciding whether you need batch processing.",
   "ctas": [],
   "sections": [
     {
       "id": "what-stays-free",
       "title": "What stays free",
-      "body": "The core job never needs a payment or an account.",
+      "body": "Try a short passage before processing a whole track.",
       "items": [
         {
-          "title": "Single-song live preview",
-          "body": "Load one song, drag the speed and reverb sliders, and hear the result change as you drag — nothing to regenerate."
+          "title": "Listen",
+          "body": "Start with the chorus. Lower the speed until the phrasing feels right, then add just enough reverb to hear a tail between lines."
         },
         {
-          "title": "WAV export",
-          "body": "Download the full slowed + reverb render as a WAV, at no cost and with no watermark."
+          "title": "Check the mix",
+          "body": "Switch back to the original to compare the attack of the drums and the clarity of the words."
         },
         {
-          "title": "3 saved presets",
-          "body": "Keep your three favourite speed and reverb combinations in the browser."
+          "title": "Save a starting point",
+          "body": "Name a favourite setting after the kind of track it suits, such as a sparse vocal or a dense mix."
         }
       ]
     },
     {
       "id": "what-pro-adds",
       "title": "What Pro adds",
-      "body": "Everything in Free, plus the two things that matter when slowing music is a habit.",
-      "items": [
-        {
-          "title": "Batch export",
-          "body": "Queue a folder of songs and export all of them with the same settings in one run, instead of one file at a time."
-        },
-        {
-          "title": "30 saved presets",
-          "body": "Save up to 30 custom speed and reverb combinations, so each project recalls its own sound instantly."
-        }
-      ]
+      "body": "Use a batch when several tracks need the same treatment. Preview a representative track first: a reverb setting that suits a dry recording can blur one with room sound already in it."
     },
     {
       "id": "one-payment",
-      "title": "One payment, not a subscription",
-      "body": "Pro costs $4.99 once. There is no monthly bill, no renewal and no cancel step: you pay, the two Pro features unlock on your account, and they stay unlocked.",
+      "title": "Lifetime or annual access",
+      "body": "Lifetime access never renews. Annual access, when available, renews yearly unless cancelled before the next billing date. Cancellation keeps Pro active through the paid term, then your account returns to Free unless you own lifetime access.",
       "items": [
         {
           "title": "Sign in with Google",
@@ -66,7 +56,7 @@
       "question": "Do I need an account to use the tool?"
     },
     {
-      "answer": "No. It is a single $4.99 payment. Batch export and the 30-preset limit stay on your account for good.",
+      "answer": "Only the annual option renews. The $4.99 lifetime option is a single payment.",
       "question": "Is Pro a subscription?"
     },
     {
@@ -74,7 +64,7 @@
       "question": "What is the refund policy?"
     },
     {
-      "answer": "There is nothing to cancel: Pro is one payment, not a subscription, so no charges ever recur. And if you change your mind in the first 7 days, the refund above covers you.",
+      "answer": "For an annual plan, cancel renewal with the payment provider before your next billing date. Lifetime access needs no cancellation.",
       "question": "How do I cancel?"
     },
     {
