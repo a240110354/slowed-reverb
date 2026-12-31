@@ -263,7 +263,8 @@ async function handleContact(request, env) {
 // rate-limited, and the record is a rolling 90-day window. A visitor who
 // opens the address is sent to the home page, not shown raw JSON.
 const EVENT_NAME_SHAPE = /^[a-z][a-z0-9_]{1,39}$/;
-const PAYMENT_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+// Local audio completion is a browser claim, not a verified task settlement.
+const SERVER_ONLY_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "trial_task"]);
 const visitorHits = new Map(); // isolate-local, per the contract's in-memory limit
 
 async function handleEvents(request, env) {
@@ -271,7 +272,7 @@ async function handleEvents(request, env) {
   let payload = null;
   try { payload = await request.json(); } catch { payload = null; }
   const name = typeof payload?.name === "string" ? payload.name : "";
-  if (!EVENT_NAME_SHAPE.test(name) || PAYMENT_EVENT_NAMES.has(name)) return json({ error: "bad_event" }, 400);
+  if (!EVENT_NAME_SHAPE.test(name) || SERVER_ONLY_EVENT_NAMES.has(name)) return json({ error: "bad_event" }, 400);
   const visitor = request.headers.get("x-shipsite-qa-visit") ?? "";
   if (visitor) {
     const now = Date.now();
