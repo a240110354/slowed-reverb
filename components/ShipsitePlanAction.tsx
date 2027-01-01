@@ -1,8 +1,7 @@
 "use client";
 
-// The provider returns to the site's own pricing page. A yearly plan may
-// now be hidden behind the default monthly switch. Reveal its existing
-// terms and button only. A return query is neither an order nor a price.
+// A return query is neither an order nor a price. Only hint at a retry
+// for the existing visible buyout; never reveal or select another plan.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const hints: Record<string, string> = {
@@ -26,8 +25,6 @@ const hints: Record<string, string> = {
   hi: "दोबारा कोशिश करने से पहले यह प्लान और इसकी कीमत जाँच लें।",
 };
 
-const tag = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
-
 function matches(link: HTMLAnchorElement, plan: string, offer: string | null): boolean {
   if (link.closest("[hidden],[inert],[aria-hidden=true],[disabled],[aria-disabled=true]")) return false;
   let url: URL;
@@ -48,7 +45,8 @@ export function ShipsitePlanAction({ children }: { children: ReactNode }) {
     const q = new URLSearchParams(location.search);
     if (q.getAll("checkout").length !== 1 || !["canceled", "failed"].includes(q.get("checkout") ?? "")) return;
     const plan = q.get("plan"), offer = q.get("offer");
-    if (!plan || !tag.test(plan) || q.getAll("plan").length !== 1 || q.getAll("offer").length > 1 || (offer !== null && !tag.test(offer))) return;
+    if (plan !== "pro" || q.getAll("plan").length !== 1 || q.getAll("offer").length > 1 || (offer !== null && offer !== plan)
+      || q.getAll("period").length > 1 || (q.has("period") && q.get("period") !== "onetime")) return;
     const box = action.current;
     const wrap = box?.closest(".ss-plans-wrap");
     if (!box || !wrap || document.querySelector("[data-shipsite-checkout-retry]")) return;
@@ -56,15 +54,9 @@ export function ShipsitePlanAction({ children }: { children: ReactNode }) {
       .filter((link) => matches(link, plan, offer));
     if (links.length !== 1 || !box.contains(links[0])) return;
     const period = box.closest<HTMLElement>(".ss-plan")?.dataset.billing;
-    const switcher = wrap.querySelector(".ss-plan-periods");
-    if (period && switcher) {
-      const radios = Array.from(switcher.querySelectorAll<HTMLInputElement>('input[type="radio"][name="ss-billing"]'));
-      const target = radios.find((radio) => radio.value === period);
-      // Never override a visitor who already picked another period while the page hydrated.
-      if (!target || target.matches(":disabled") || radios.some((radio) => radio.checked && !radio.defaultChecked && radio !== target)) return;
-      if (document.querySelectorAll(".ss-plan-periods").length > 1) return;
-      target.checked = true;
-    }
+    if ((period && period !== "onetime") || !links[0].getClientRects().length) return;
+    const target = new URL(links[0].href);
+    if (target.searchParams.getAll("period").some(value => value !== "onetime")) return;
     const lang = document.documentElement.lang.toLowerCase().split("-")[0] ?? "";
     if (Object.hasOwn(hints, lang)) setHint(hints[lang]);
   }, []);

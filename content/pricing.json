@@ -31,8 +31,8 @@
     },
     {
       "id": "one-payment",
-      "title": "Lifetime or annual access",
-      "body": "Lifetime access never renews. Annual access, when available, renews yearly unless cancelled before the next billing date. Cancellation keeps Pro active through the paid term, then your account returns to Free unless you own lifetime access.",
+      "title": "One payment for lifetime access",
+      "body": "Pay $4.99 USD once for batch export and up to 30 saved custom presets. There are no recurring charges. If you edit one song at a time, you can keep previewing and exporting your tracks for free.",
       "items": [
         {
           "title": "Sign in with Google",
@@ -52,11 +52,11 @@
   ],
   "faq": [
     {
-      "answer": "No. The slowed + reverb tool, live preview, WAV export and 3 saved presets work without signing in. An account is only needed to buy Pro.",
+      "answer": "No. The slowed + reverb tool, single-song live preview, MP3 or WAV export and 3 saved presets work without signing in. An account is only needed to buy Pro.",
       "question": "Do I need an account to use the tool?"
     },
     {
-      "answer": "Only the annual option renews. The $4.99 lifetime option is a single payment.",
+      "answer": "No. Pro costs $4.99 USD once for lifetime access.",
       "question": "Is Pro a subscription?"
     },
     {
@@ -64,8 +64,8 @@
       "question": "What is the refund policy?"
     },
     {
-      "answer": "For an annual plan, cancel renewal with the payment provider before your next billing date. Lifetime access needs no cancellation.",
-      "question": "How do I cancel?"
+      "answer": "There is nothing to cancel. Pro is a one-time purchase, so you won't be billed again.",
+      "question": "Do I need to cancel Pro?"
     },
     {
       "answer": "No. Free and Pro run the same audio engine, so the rendered sound is identical. Pro adds batch export and more saved presets.",
@@ -80,6 +80,20 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Pricing — Slowed Reverb Pro",
-    "description": "Batch export and up to 30 saved custom presets, one payment, yours for good. The slowed + reverb tool, live preview and WAV export stay free."
+    "description": "Batch export and up to 30 saved custom presets, one payment, yours for good. The slowed + reverb tool, live preview and WAV export stay free.",
+    "url": "https://site.example/pricing/",
+    "mainEntity": {
+      "@type": "SoftwareApplication",
+      "name": "Slowed Reverb Pro",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "name": "Pro — one payment for lifetime access",
+        "description": "Batch export and up to 30 saved custom presets.",
+        "price": "4.99",
+        "priceCurrency": "USD"
+      }
+    }
   }
 }
