@@ -22,6 +22,9 @@ const SESSION_COOKIE = "shipsite_session";
 const SESSION_HINT_COOKIE = "shipsite_session_hint";
 const OAUTH_COOKIE = "shipsite_oauth";
 const SESSION_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
+// Signed webhook staleness bound (seconds): a captured callback older than
+// this is refused even when its signature verifies.
+const WEBHOOK_TOLERANCE_SEC = 300;
 
 // The plan contract the front end reads (Paywall's usePaywallStatus) and the
 // pricing page renders: one paid tier, one-time, first-period offers come
@@ -32,6 +35,7 @@ const PLANS = [
     name: "Free",
     price: "$0",
     amount_usd: 0,
+    currency: "USD",
     period: "",
     limits: { savedPresets: 3, batchExport: false },
   },
@@ -40,6 +44,7 @@ const PLANS = [
     name: "Pro",
     price: "$4.99",
     amount_usd: 4.99,
+    currency: "USD",
     period: "onetime",
     limits: { savedPresets: 30, batchExport: true },
   },
@@ -148,23 +153,6 @@ function graphql(env, query, variables, idempotencyKey = null) {
   return waffo(env, "/v1/graphql", { query, variables }, idempotencyKey);
 }
 
-function deepFindNodeId(value, id) {
-  if (!value || typeof value !== "object") return null;
-  if (Array.isArray(value)) {
-    for (const item of value) {
-      const found = deepFindNodeId(item, id);
-      if (found) return found;
-    }
-    return null;
-  }
-  if (typeof value.id === "string" && value.id === id) return value;
-  for (const child of Object.values(value)) {
-    const found = deepFindNodeId(child, id);
-    if (found) return found;
-  }
-  return null;
-}
-
 // Verify the order with the provider, server-side, before any grant. The
 // saved checkout (provider_order_id + merchant_ref) is joined to the
 // provider's store order by our own metadata carried on the checkout — never
@@ -187,23 +175,31 @@ async function verifyProviderOrder(env, order) {
   );
   if (!result || result.status >= 400 || !result.body) return null;
   const project = env.SHIPSITE_PROJECT_ID ?? "";
+  const trustedProduct = env.WAFFO_PRO_PRODUCT_ID ?? "";
+  // Only orders this deployment created for this project, joined by our own
+  // order reference carried on the checkout, count as candidates. The store
+  // is fixed by this environment's WAFFO_STORE_ID binding, so another
+  // environment's orders cannot appear here at all.
   const candidates = orderNodes(result.body).filter((node) => {
     const meta = node.metadata && typeof node.metadata === "object" ? node.metadata : {};
-    if (meta.project && meta.project !== project) return false;
-    if (meta.merchant_ref && order.merchant_ref && meta.merchant_ref !== order.merchant_ref) return false;
-    return node.id === order.provider_order_id || meta.order_id === order.id || (order.merchant_ref && meta.merchant_ref === order.merchant_ref);
+    if (meta.project !== project || meta.order_id !== order.id) return false;
+    if (meta.product && trustedProduct && meta.product !== trustedProduct) return false;
+    return true;
   });
   if (candidates.length !== 1) return null;
   const node = candidates[0];
   const meta = node.metadata && typeof node.metadata === "object" ? node.metadata : {};
-  // Joined by metadata rather than the saved provider id: still require our
-  // own markers on the provider's order before trusting it.
-  if (node.id !== order.provider_order_id && (meta.order_id !== order.id || meta.project !== project)) return null;
+  if (meta.project !== project || meta.order_id !== order.id) return null;
+  if (meta.tier && order.tier && meta.tier !== order.tier) return null;
+  if (meta.product && trustedProduct && meta.product !== trustedProduct) return null;
+  const status = String(node.status ?? "");
   return {
     id: node.id,
-    paid: /paid|complete|succeeded/i.test(String(node.status ?? "")),
+    // A grant needs a final settled state: paid, never refunded, cancelled,
+    // expired, failed or still open.
+    paid: /paid|complete|succeeded/i.test(status) && !/refund|cancel|expir|fail|pending|unpaid/i.test(status),
     amount: Number(node.amount ?? 0),
-    currency: String(node.currency ?? ""),
+    currency: String(node.currency ?? "").trim().toUpperCase(),
   };
 }
 
@@ -216,13 +212,23 @@ async function createProviderCheckout(env, order, returnUrl) {
         onetimeProductId: env.WAFFO_PRO_PRODUCT_ID ?? "",
         quantity: 1,
         returnUrl,
-        metadata: { project: env.SHIPSITE_PROJECT_ID ?? "", tier: order.tier, order_id: order.id },
+        // The provider carries our unconfusable order reference on every
+        // event: this deployment's project, the trusted product, the
+        // one-time period and the local order id / merchant reference.
+        metadata: {
+          project: env.SHIPSITE_PROJECT_ID ?? "",
+          tier: order.tier,
+          period: "onetime",
+          order_id: order.id,
+          merchant_ref: order.id,
+          product: env.WAFFO_PRO_PRODUCT_ID ?? "",
+        },
       },
     },
     `checkout-${order.id}`,
   );
   if (!result || result.status >= 400 || !result.body) return null;
-  const checkout = deepFindNodeId(result.body, "") ?? null;
+  const checkout = result.body?.data?.onetimeCheckoutCreate?.checkout ?? null;
   // Find the hosted URL wherever the provider nests it.
   const url = findCheckoutUrl(result.body);
   if (!url || !url.startsWith("https://")) return null;
@@ -259,41 +265,71 @@ async function userFromRequest(request, env) {
   return row;
 }
 
-// The annual Pro option: entirely configuration-driven. It opens only when
-// both the owner-approved price and the Waffo yearly product id are set as
-// Worker vars — the site never invents a price (owner, 2026-12-28: 无核定年价
-// 或支付未就绪不开放相应购买，不自定价格). Until then this returns null and
-// every annual control stays closed.
-function annualContract(env) {
-  const productId = env.WAFFO_PRO_YEARLY_PRODUCT_ID;
-  const amount = Number(env.WAFFO_PRO_YEARLY_PRICE_USD ?? NaN);
-  if (!productId || !Number.isFinite(amount) || amount <= 0) return null;
-  return {
-    id: "pro-yearly",
-    name: "Pro (annual)",
-    price: `$${amount.toFixed(2)}`,
-    amount_usd: amount,
-    period: "yearly",
-    productId,
-    limits: { savedPresets: 30, batchExport: true },
-  };
+// Annual Pro: closed. Opening it needs an owner-approved yearly price, a
+// subscription product and a proven subscription lifecycle (creation,
+// renewal, cancellation, expiry) in this repository — none exist yet (owner,
+// 2026-12-28: 无核定年价或支付未就绪不开放相应购买，不自定价格). The plan catalog
+// therefore never advertises an annual tier, and /api/pay/checkout refuses
+// every period except the one-time buyout.
+
+// Delivery evidence (migration 0006): one row per processed provider payment
+// event, joined to the order, the environment mode (test = preview, live =
+// production) and the outcome, so redeliveries, retries and concurrency stay
+// auditable and test deliveries stay distinguishable from real orders.
+const deliveryDb = new WeakMap();
+async function ensureDeliveryTable(db) {
+  if (!db) throw new Error("delivery_db_missing");
+  let pending = deliveryDb.get(db);
+  if (!pending) {
+    pending = db.prepare(`CREATE TABLE IF NOT EXISTS payment_events (
+      event_id TEXT PRIMARY KEY,
+      order_id TEXT NOT NULL,
+      provider TEXT NOT NULL DEFAULT 'waffo',
+      mode TEXT NOT NULL,
+      event_type TEXT,
+      outcome TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    )`).run().catch((error) => { deliveryDb.delete(db); throw error; });
+    deliveryDb.set(db, pending);
+  }
+  return pending;
 }
 
-function publicPlans(env) {
-  const annual = annualContract(env);
-  return annual ? [...PLANS, annual] : PLANS;
+async function recordDelivery(env, eventId, eventType, row, outcome) {
+  await ensureDeliveryTable(env.DB);
+  await env.DB.prepare(
+    "INSERT OR IGNORE INTO payment_events (event_id, order_id, provider, mode, event_type, outcome, created_at) VALUES (?, ?, 'waffo', ?, ?, ?, ?)",
+  ).bind(
+    String(eventId ?? "").slice(0, 200),
+    String(row?.id ?? "").slice(0, 64),
+    String(row?.mode ?? "").slice(0, 16),
+    String(eventType ?? "").slice(0, 120),
+    String(outcome ?? "").slice(0, 32),
+    new Date().toISOString(),
+  ).run();
 }
 
 // The one grant, shared by the checkout return and the signed webhook: a
 // single atomic UPDATE keyed by this exact order id, so a delayed webhook, a
-// duplicate callback and an early return all converge on one grant.
-async function grantPaid(env, row) {
+// duplicate callback and an early return all converge on one grant — a
+// repeated or concurrent callback can only observe "already paid", never pay
+// twice. With strict delivery evidence (the webhook) a failed audit write
+// surfaces as an error so the provider retries; the buyer-facing return
+// never fails on the audit line alone.
+async function grantPaid(env, row, delivery = null) {
   const expiresAt = row.period === "yearly" ? new Date(Date.now() + 365 * 86400000).toISOString() : null;
   const result = await env.DB.prepare(
     "UPDATE orders SET status = 'paid', paid_at = ?, expires_at = ? WHERE id = ? AND status = 'pending'",
   ).bind(new Date().toISOString(), expiresAt, row.id).run();
   const granted = Number(result?.meta?.changes ?? 0) === 1;
   if (granted) await recordPayEvent(env, "purchase", row);
+  if (delivery) {
+    try {
+      await recordDelivery(env, delivery.eventId, delivery.eventType, row, granted ? "granted" : "already_paid");
+    } catch (error) {
+      if (delivery.strict) throw error;
+    }
+  }
   return granted;
 }
 
@@ -448,6 +484,7 @@ async function handleAuth(request, env, path) {
 
 async function handlePay(request, env, path) {
   const url = new URL(request.url);
+  const origin = url.origin;
 
   if (path === "/api/pay/status") {
     const { merchant, key, mode } = keyPairFor(env);
@@ -482,17 +519,26 @@ async function handlePay(request, env, path) {
       return redirect(`/api/auth/google/start?needs_sign_in=1&return=${encodeURIComponent(url.pathname + url.search)}`, 303);
     }
     const { merchant, key, mode } = keyPairFor(env);
+    // Missing store, product or credentials safely blocks checkout — which
+    // store, product and price apply is decided by this environment's
+    // bindings, never by the request.
     if (!merchant || !key || !env.WAFFO_STORE_ID || !env.WAFFO_PRO_PRODUCT_ID) {
       return json({ error: "api_key_missing" }, 503);
     }
+    // Only the server-trusted one-time buyout is purchasable: plan/period can
+    // select it, never define its price, product or interval. Monthly tiers
+    // are closed and annual stays closed until a proven subscription
+    // lifecycle exists.
     const plan = url.searchParams.get("plan") ?? "pro";
     const period = url.searchParams.get("period") ?? "onetime";
-    const contract = PLANS.find((entry) => entry.id === plan && (plan === "free" || entry.period === period));
+    const contract = period === "onetime"
+      ? PLANS.find((entry) => entry.id === plan && entry.period === "onetime")
+      : null;
     if (!contract || contract.amount_usd <= 0) return json({ error: "unknown_plan" }, 400);
     const orderId = "ord_" + hex(8);
     await env.DB.prepare(
-      "INSERT INTO orders (id, user_sub, provider, tier, period, amount_usd, currency, mode, status) VALUES (?, ?, 'waffo', ?, ?, ?, 'USD', ?, 'pending')",
-    ).bind(orderId, user.sub, contract.id, contract.period, contract.amount_usd, mode).run();
+      "INSERT INTO orders (id, user_sub, provider, tier, period, amount_usd, currency, mode, status, merchant_ref) VALUES (?, ?, 'waffo', ?, ?, ?, 'USD', ?, 'pending', ?)",
+    ).bind(orderId, user.sub, contract.id, contract.period, contract.amount_usd, mode, orderId).run();
     const checkout = await createProviderCheckout(env, { id: orderId, tier: contract.id }, `${origin}/api/pay/return?order=${orderId}`);
     if (!checkout?.url) return json({ error: "checkout_failed" }, 503);
     await env.DB.prepare("UPDATE orders SET provider_order_id = ?, store_order_id = ? WHERE id = ?")
@@ -506,12 +552,15 @@ async function handlePay(request, env, path) {
     const row = orderId
       ? await env.DB.prepare("SELECT * FROM orders WHERE id = ?").bind(orderId).first()
       : null;
+    // Only the order's own buyer settles it here, and a success-page visit is
+    // never proof: the grant below re-verifies the provider server-side.
     if (!row || !user || row.user_sub !== user.sub) return redirect("/pricing/?purchase=unknown", 303);
     if (row.status === "pending") {
       const verified = await verifyProviderOrder(env, row);
-      if (verified?.paid && Math.abs(verified.amount - row.amount_usd) < 0.01) {
-        await env.DB.prepare("UPDATE orders SET status = 'paid', paid_at = ? WHERE id = ? AND status = 'pending'")
-          .bind(new Date().toISOString(), row.id).run();
+      if (verified?.paid &&
+          Math.abs(verified.amount - row.amount_usd) < 0.01 &&
+          String(verified.currency ?? "").toUpperCase() === String(row.currency ?? "").toUpperCase()) {
+        await grantPaid(env, row, { eventId: `return:${row.id}`, eventType: "checkout_return" }).catch(() => {});
       }
     }
     const settled = await env.DB.prepare("SELECT status FROM orders WHERE id = ?").bind(row.id).first();
@@ -526,37 +575,91 @@ async function handlePay(request, env, path) {
     const publicKey = env.SHIPSITE_ENVIRONMENT === "preview"
       ? env.WAFFO_WEBHOOK_TEST_PUBLIC_KEY
       : env.WAFFO_WEBHOOK_PROD_PUBLIC_KEY;
-    let verified = false;
-    if (match && publicKey) {
-      try {
-        const binary = atob(String(publicKey).replace(/-----BEGIN [^-]+-----/, "").replace(/-----END [^-]+-----/, "").replace(/\s+/g, ""));
-        const bytes = new Uint8Array(binary.length);
-        for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
-        const key = await crypto.subtle.importKey("spki", bytes.buffer, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
-        verified = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, base64Bytes(match[2]), new TextEncoder().encode(`${match[1]}.${raw}`));
-      } catch { verified = false; }
+    // Fulfillment starts from a verifiable signature bound to this
+    // environment. A missing key, a missing header or a stale timestamp
+    // safely blocks delivery (the provider retries); the unsigned body is
+    // never trusted far enough to touch an order.
+    if (!match || !publicKey) return json({ error: "webhook_signature_unavailable" }, 400);
+    const timestamp = Number(match[1]);
+    if (!Number.isSafeInteger(timestamp) ||
+        Math.abs(Math.floor(Date.now() / 1000) - timestamp) > WEBHOOK_TOLERANCE_SEC) {
+      return json({ error: "stale_signature" }, 401);
     }
+    let verified = false;
+    try {
+      const binary = atob(String(publicKey).replace(/-----BEGIN [^-]+-----/, "").replace(/-----END [^-]+-----/, "").replace(/\s+/g, ""));
+      const bytes = new Uint8Array(binary.length);
+      for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+      const key = await crypto.subtle.importKey("spki", bytes.buffer, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+      verified = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, base64Bytes(match[2]), new TextEncoder().encode(`${match[1]}.${raw}`));
+    } catch { verified = false; }
+    if (!verified) return json({ error: "invalid_signature" }, 401);
+
     let event = null;
     try { event = JSON.parse(raw); } catch { event = null; }
     const providerOrderId = typeof event?.order_id === "string" ? event.order_id : typeof event?.id === "string" ? event.id : "";
     const kind = String(event?.type ?? event?.kind ?? "");
     if (!providerOrderId || !kind) return new Response(null, { status: 204 });
-    const row = await env.DB.prepare("SELECT * FROM orders WHERE provider_order_id = ?").bind(providerOrderId).first();
+    // Cross-environment refusal: an event whose live flag contradicts this
+    // Worker's payment mode (test in preview, live in production) is dropped
+    // before any order is read.
+    if (typeof event.livemode === "boolean" && event.livemode !== (env.SHIPSITE_ENVIRONMENT !== "preview")) {
+      return json({ error: "environment_mismatch" }, 403);
+    }
+    const expectedMode = env.SHIPSITE_ENVIRONMENT === "preview" ? "test" : "live";
+    // Resolve the order by our own unconfusable reference first (the order_id
+    // metadata this code stamps on every checkout), then by provider order
+    // id; verifyProviderOrder re-checks the join server-side either way.
+    const metadata = event?.metadata && typeof event.metadata === "object" ? event.metadata
+      : event?.data?.object?.metadata && typeof event.data.object.metadata === "object" ? event.data.object.metadata : null;
+    const metaOrderId = typeof metadata?.order_id === "string" ? metadata.order_id : "";
+    let row = null;
+    if (metaOrderId) row = await env.DB.prepare("SELECT * FROM orders WHERE id = ?").bind(metaOrderId).first();
+    if (!row) row = await env.DB.prepare("SELECT * FROM orders WHERE provider_order_id = ?").bind(providerOrderId).first();
     if (!row) return new Response(null, { status: 204 });
+    if (row.mode !== expectedMode) return json({ error: "environment_mismatch" }, 403);
+    const eventId = typeof event.id === "string" && event.id ? event.id : `waffo:${providerOrderId}:${kind}`;
+
     if (/refund/i.test(kind)) {
-      await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE id = ? AND status = 'paid'").bind(row.id).run();
+      try {
+        await ensureDeliveryTable(env.DB);
+        const changed = await refundOrder(env, row, typeof event.refund_id === "string" ? event.refund_id : "");
+        await recordDelivery(env, eventId, kind, row, changed ? "refunded" : "already_refunded");
+      } catch {
+        return json({ error: "delivery_unavailable" }, 503);
+      }
       return new Response(null, { status: 204 });
     }
     if (!/purchase|paid|complete/i.test(kind)) return new Response(null, { status: 204 });
-    // A grant needs both the signed event and a verified server-side lookup
-    // of this exact order (amount and store included). Without a signature
-    // key configured, only the lookup decides.
-    const verifiedOrder = await verifyProviderOrder(env, row);
-    if (verifiedOrder?.paid && Math.abs(verifiedOrder.amount - row.amount_usd) < 0.01) {
-      await env.DB.prepare("UPDATE orders SET status = 'paid', paid_at = ? WHERE id = ? AND status = 'pending'")
-        .bind(new Date().toISOString(), row.id).run();
+
+    // A grant needs the signed event AND an independent server-side lookup of
+    // this exact order in this environment's own store: final paid state,
+    // project and order metadata, the trusted product, and the recorded
+    // amount and currency. The signed body alone, a success-page visit or any
+    // client claim never grants anything.
+    let verifiedOrder = null;
+    try {
+      verifiedOrder = await verifyProviderOrder(env, row);
+    } catch {
+      return json({ error: "provider_unavailable" }, 503);
     }
-    return new Response(null, { status: 204 });
+    const paid = verifiedOrder?.paid === true &&
+      Math.abs(verifiedOrder.amount - row.amount_usd) < 0.01 &&
+      String(verifiedOrder.currency ?? "").toUpperCase() === String(row.currency ?? "").toUpperCase();
+    try {
+      await ensureDeliveryTable(env.DB);
+      if (!paid) {
+        await recordDelivery(env, eventId, kind, row, verifiedOrder ? "refused_mismatch" : "refused_unverified");
+        return new Response(null, { status: 204 });
+      }
+      await grantPaid(env, row, { eventId, eventType: kind, strict: true });
+      return new Response(null, { status: 204 });
+    } catch {
+      // The grant itself is an atomic single-row UPDATE: it either fully
+      // applied or not at all. A failed audit line answers 503 so the
+      // provider retries and the delivery outcome still gets persisted.
+      return json({ error: "delivery_unavailable" }, 503);
+    }
   }
 
   return json({ error: "not_found" }, 404);
