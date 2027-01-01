@@ -6,6 +6,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Dropzone, Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
 import { track } from "@/lib/shipsite-events";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { useEntitlement } from "@/components/AccountArea";
+import { presetSaveDecision, scopeKeyForAccount } from "@/lib/capabilities";
 
 type Phase = "idle" | "decoding" | "ready" | "working" | "done" | "error";
 type Stage = "decode" | "stretch" | "reverb" | "encode";
@@ -27,6 +29,66 @@ type ResultState = {
 
 const MAX_INPUT_BYTES = 300 * 1024 * 1024;
 const PEAK_BUCKETS = 220;
+
+// Saved presets: the current slider settings under a name. Capped by the
+// trusted entitlement (3 free, 30 with the Pro buyout) and stored per scope
+// (one per signed-in account email, one device scope otherwise) so accounts
+// never read each other's presets and a plan change deletes nothing.
+type SavedPreset = {
+  id: string;
+  name: string;
+  speed: number;
+  pitch: "linked" | "preserved";
+  reverb: number;
+  format: "wav" | "mp3";
+};
+
+const PRESETS_KEY_PREFIX = "sr-presets:";
+
+function sanitizePreset(value: unknown): SavedPreset | null {
+  if (!value || typeof value !== "object") return null;
+  const raw = value as Record<string, unknown>;
+  const id = typeof raw.id === "string" && /^[\w.-]{1,64}$/.test(raw.id) ? raw.id : null;
+  const name = typeof raw.name === "string" ? raw.name.trim().slice(0, 60) : "";
+  const speed = Number(raw.speed);
+  const reverb = Number(raw.reverb);
+  const pitch = raw.pitch === "preserved" ? "preserved" : raw.pitch === "linked" ? "linked" : null;
+  const format = raw.format === "mp3" ? "mp3" : raw.format === "wav" ? "wav" : null;
+  if (!id || !name || !Number.isFinite(speed) || speed < 0.5 || speed > 1 ||
+      !Number.isFinite(reverb) || reverb < 0 || reverb > 100 || !pitch || !format) return null;
+  return { id, name, speed, pitch, reverb, format };
+}
+
+function readStoredPresets(scope: string): SavedPreset[] {
+  try {
+    const stored = window.localStorage.getItem(PRESETS_KEY_PREFIX + scope);
+    if (!stored) return [];
+    const parsed: unknown = JSON.parse(stored);
+    if (!Array.isArray(parsed)) return [];
+    const seen = new Set<string>();
+    const list: SavedPreset[] = [];
+    for (const item of parsed.slice(0, 60)) {
+      const preset = sanitizePreset(item);
+      if (preset && !seen.has(preset.id)) {
+        seen.add(preset.id);
+        list.push(preset);
+      }
+    }
+    return list;
+  } catch {
+    return [];
+  }
+}
+
+function writeStoredPresets(scope: string, list: SavedPreset[]): void {
+  try {
+    window.localStorage.setItem(PRESETS_KEY_PREFIX + scope, JSON.stringify(list.slice(0, 60)));
+  } catch { /* storage unavailable */ }
+}
+
+function presetId(): string {
+  return "p_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+}
 
 function speedText(v: number) {
   return v.toFixed(2).replace(/(\.\d)0$/, "$1");
@@ -68,6 +130,7 @@ const live = styles.getPropertyValue("--accent").trim() || "#c2761f";
 }
 
 export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
+  const { account, entitlement, confirmation, retryConfirmation } = useEntitlement();
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState<ErrorCode | null>(null);
   const [fileMeta, setFileMeta] = useState<{ name: string; bytes: number; duration: number } | null>(null);
@@ -82,6 +145,10 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
   const [playingEdit, setPlayingEdit] = useState(false);
   const [editTime, setEditTime] = useState(0);
   const [dragOver, setDragOver] = useState(false);
+  const [presets, setPresets] = useState<SavedPreset[]>([]);
+  const [presetNote, setPresetNote] = useState("");
+  const [batch, setBatch] = useState<{ index: number; total: number; failed: number } | null>(null);
+  const [batchNote, setBatchNote] = useState("");
 
   const fileRef = useRef<HTMLInputElement | null>(null);
   const bufferRef = useRef<AudioBuffer | null>(null);
@@ -94,6 +161,12 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
   const editAudioRef = useRef<HTMLAudioElement | null>(null);
   const waveRef = useRef<HTMLCanvasElement | null>(null);
   const resultBoxRef = useRef<HTMLDivElement | null>(null);
+  const presetNameRef = useRef<HTMLInputElement | null>(null);
+  const presetScopeRef = useRef<string>("");
+  const batchQueueRef = useRef<File[]>([]);
+  const batchActiveRef = useRef(false);
+  const batchRef = useRef<{ index: number; total: number; failed: number } | null>(null);
+  const advanceRef = useRef<() => void>(() => {});
 
   const dataState = phase === "working" || phase === "decoding" ? "working" : phase === "done" ? "success" : phase === "error" ? "error" : "idle";
   const hasFile = phase !== "idle" && phase !== "decoding" && fileMeta !== null;
@@ -223,6 +296,18 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
           });
           setPct(100);
           setPhase("done");
+          // Batch export: hand the finished file to the visitor, then let the
+          // queued files continue with the same settings run.
+          if (batchActiveRef.current) {
+            const anchor = document.createElement("a");
+            anchor.href = url;
+            anchor.download = `${base}-slowed-reverb.${msg.ext}`;
+            track("export", { format: msg.ext === "mp3" ? "mp3" : "wav", batch: true });
+            window.setTimeout(() => {
+              anchor.click();
+              advanceRef.current();
+            }, 400);
+          }
           window.setTimeout(() => resultBoxRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 60);
         }
       };
@@ -253,6 +338,105 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
     runJob(buffer);
   }, [busy, clearResult, runJob]);
 
+  // Saved presets: the current settings under a name, capped by the trusted
+  // entitlement (3 free, 30 with the Pro buyout). Storage is scoped per
+  // signed-in account (the device for everyone else), and a plan change never
+  // deletes saved presets — it only gates new saves.
+  const presetScope = scopeKeyForAccount(account.status === "signed-in" ? account.user : null);
+  useEffect(() => {
+    if (presetScopeRef.current === presetScope) return;
+    presetScopeRef.current = presetScope;
+    setPresets(readStoredPresets(presetScope));
+    setPresetNote("");
+  }, [presetScope]);
+
+  const applyBatch = useCallback((next: { index: number; total: number; failed: number } | null) => {
+    batchRef.current = next;
+    setBatch(next);
+  }, []);
+
+  const savePreset = useCallback(() => {
+    const decision = presetSaveDecision(presets.length, entitlement);
+    if (!decision.allowed) {
+      setPresetNote(entitlement.plan === "pro"
+        ? `All ${decision.limit} preset slots are saved. Delete one to add another.`
+        : `Free keeps ${decision.limit} presets in this browser. Pro keeps 30 on your account.`);
+      return;
+    }
+    const name = (presetNameRef.current?.value ?? "").trim().slice(0, 60) || `Preset ${presets.length + 1}`;
+    if (presetNameRef.current) presetNameRef.current.value = "";
+    const next = [...presets, { id: presetId(), name, speed, pitch, reverb, format }];
+    setPresets(next);
+    setPresetNote("");
+    writeStoredPresets(presetScopeRef.current || "device", next);
+  }, [entitlement, format, pitch, presets, reverb, speed]);
+
+  const loadPreset = useCallback((preset: SavedPreset) => {
+    setSpeed(preset.speed);
+    setPitch(preset.pitch);
+    setReverb(preset.reverb);
+    setFormat(preset.format);
+    setPresetNote("");
+  }, []);
+
+  const deletePreset = useCallback((id: string) => {
+    setPresets((current) => {
+      const next = current.filter((preset) => preset.id !== id);
+      writeStoredPresets(presetScopeRef.current || "device", next);
+      return next;
+    });
+    setPresetNote("");
+  }, []);
+
+  // Batch export (Pro buyout): every dropped or selected file renders with
+  // the one settings run and is handed to the visitor as it finishes. Free
+  // visitors keep the single-song flow — only the first file is ever opened.
+  const openFiles = useCallback((files: File[]) => {
+    const list = Array.from(files).filter((file) => !!file);
+    if (!list.length) return;
+    const batchMode = entitlement.batchExport && list.length > 1;
+    batchQueueRef.current = batchMode ? list.slice(1) : [];
+    batchActiveRef.current = batchMode;
+    applyBatch(batchMode ? { index: 1, total: list.length, failed: 0 } : null);
+    setBatchNote("");
+    void loadFile(list[0]).then(() => {
+      if (batchMode && bufferRef.current) apply();
+    });
+  }, [apply, applyBatch, entitlement.batchExport, loadFile]);
+
+  const advanceBatch = useCallback(() => {
+    const next = batchQueueRef.current.shift();
+    if (!next) {
+      batchActiveRef.current = false;
+      const finished = batchRef.current;
+      if (finished) {
+        setBatchNote(`Batch finished — ${finished.total - finished.failed} of ${finished.total} exported${finished.failed ? `, ${finished.failed} skipped` : ""}.`);
+      }
+      applyBatch(null);
+      return;
+    }
+    applyBatch(batchRef.current ? { ...batchRef.current, index: batchRef.current.index + 1 } : null);
+    void loadFile(next).then(() => {
+      if (bufferRef.current) {
+        apply();
+        return;
+      }
+      applyBatch(batchRef.current ? { ...batchRef.current, failed: batchRef.current.failed + 1 } : null);
+      advanceRef.current();
+    });
+  }, [apply, applyBatch, loadFile]);
+  useEffect(() => { advanceRef.current = advanceBatch; }, [advanceBatch]);
+
+  // A file that fails mid-batch is skipped and honestly counted.
+  useEffect(() => {
+    if (!batchActiveRef.current || phase !== "error") return;
+    const timer = window.setTimeout(() => {
+      applyBatch(batchRef.current ? { ...batchRef.current, failed: batchRef.current.failed + 1 } : null);
+      advanceRef.current();
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [applyBatch, batch, phase]);
+
   const reset = useCallback(() => {
     stopWorker();
     clearResult();
@@ -261,12 +445,16 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
       originalUrlRef.current = null;
     }
     bufferRef.current = null;
+    batchQueueRef.current = [];
+    batchActiveRef.current = false;
+    applyBatch(null);
+    setBatchNote("");
     setFileMeta(null);
     setError(null);
     setPlayingOriginal(false);
     if (fileRef.current) fileRef.current.value = "";
     setPhase("idle");
-  }, [clearResult, stopWorker]);
+  }, [applyBatch, clearResult, stopWorker]);
 
   const toggleOriginal = useCallback(() => {
     const audio = originalAudioRef.current;
@@ -293,16 +481,33 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
   const onDrop = useCallback(
     (event: React.DragEvent) => {
       event.preventDefault();
-      const file = event.dataTransfer.files?.[0];
-      if (file) void loadFile(file);
+      const files = event.dataTransfer.files;
+      if (files?.length) openFiles(Array.from(files));
     },
-    [loadFile],
+    [openFiles],
   );
 
   const labelValue = (suffix: string, v: number) => `${suffix === "%" ? Math.round(v) : speedText(v)}${suffix}`;
 
   const deck = (
     <div className={hasFile ? "sr-deck" : "sr-deck sr-no-file"}>
+      {confirmation.status === "checking" || confirmation.status === "awaiting" ? (
+        <p className="ss-hint" role="status" data-purchase-confirmation="pending">
+          Confirming your purchase on the server — Pro stays locked until the server confirms it.
+        </p>
+      ) : null}
+      {confirmation.status === "failed" ? (
+        <p className="ss-hint" role="status" data-purchase-confirmation="failed">
+          We couldn't confirm your purchase yet.{" "}
+          <button type="button" className="sr-quiet-link" onClick={retryConfirmation}>Check again</button>
+        </p>
+      ) : null}
+      {batch ? (
+        <p className="ss-hint" role="status" data-batch-progress>
+          Rendering file {batch.index} of {batch.total} with the same settings…
+        </p>
+      ) : null}
+      {batchNote ? <p className="ss-hint" role="status">{batchNote}</p> : null}
       {hasFile && fileMeta ? (
         <div className="sr-file-row">
           <div className="sr-file-meta">
@@ -320,7 +525,7 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
             </button>
             <label className="ss-file ss-secondary sr-change">
               <span>{t.changeFile}</span>
-              <input ref={fileRef} type="file" data-tool-input="audio" accept=".mp3,.wav,.flac,.ogg,.aac,audio/*" onClick={(e) => { e.currentTarget.value = ""; }} onChange={(e) => { const f = e.target.files?.[0]; if (f) void loadFile(f); }} />
+              <input ref={fileRef} type="file" data-tool-input="audio" multiple={entitlement.batchExport} accept=".mp3,.wav,.flac,.ogg,.aac,audio/*" onClick={(e) => { e.currentTarget.value = ""; }} onChange={(e) => { if (e.target.files?.length) openFiles(Array.from(e.target.files)); }} />
             </label>
           </div>
         </div>
@@ -338,7 +543,7 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
         {hasFile ? null : (
           <Dropzone
             over={dragOver}
-            file={<input ref={fileRef} type="file" data-tool-input="audio" accept=".mp3,.wav,.flac,.ogg,.aac,audio/*" onClick={(e) => { e.currentTarget.value = ""; }} onChange={(e) => { const f = e.target.files?.[0]; if (f) void loadFile(f); }} />}
+            file={<input ref={fileRef} type="file" data-tool-input="audio" multiple={entitlement.batchExport} accept=".mp3,.wav,.flac,.ogg,.aac,audio/*" onClick={(e) => { e.currentTarget.value = ""; }} onChange={(e) => { if (e.target.files?.length) openFiles(Array.from(e.target.files)); }} />}
             choose={t.chooseFile}
           >
             <span className="sr-drop-icon" aria-hidden="true">
@@ -394,6 +599,32 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
             </select>
           </Field>
         </Fields>
+        <div className="sr-preset-box" data-tool-presets="">
+          <div className="ss-cluster sr-preset-save">
+            <input ref={presetNameRef} type="text" maxLength={60} placeholder="Preset name" aria-label="Preset name" className="sr-preset-name" />
+            <button type="button" className="ss-secondary" onClick={savePreset}>Save preset</button>
+          </div>
+          <p className="ss-small" data-preset-count>
+            {presets.length} / {entitlement.savedPresets} presets saved{account.status === "signed-in" ? " on this account" : " in this browser"}
+          </p>
+          {presetNote ? <p className="ss-hint" role="status">{presetNote}</p> : null}
+          {presetNote && entitlement.plan !== "pro" ? (
+            <a className="sr-quiet-link" href="/pricing/">Get Pro — 30 presets and batch export for a one-time $4.99</a>
+          ) : null}
+          {presets.length ? (
+            <ul className="sr-preset-list">
+              {presets.map((preset) => (
+                <li key={preset.id} className="sr-preset-row">
+                  <button type="button" className="ss-secondary sr-preset-load" onClick={() => loadPreset(preset)}>{preset.name}</button>
+                  <span className="ss-small sr-preset-meta">
+                    {speedText(preset.speed)} · {Math.round(preset.reverb)}% · {preset.pitch === "preserved" ? t.pitchPreserved : t.pitchLinked} · {preset.format.toUpperCase()}
+                  </span>
+                  <button type="button" className="sr-quiet-link" onClick={() => deletePreset(preset.id)} aria-label={`Delete ${preset.name}`}>Delete</button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
       </details>
 
       <div className="capability-actions">
@@ -485,7 +716,7 @@ export function SlowedReverbDeck({ strings: t }: { strings: UiStrings }) {
   );
 
   return (
-    <div data-tool="slowed-reverb-maker" data-capability="slowed-reverb-maker" data-operation="tool-spec" data-state={dataState} data-task-reason={phase === "error" ? error : undefined}>
+    <div data-tool="slowed-reverb-maker" data-capability="slowed-reverb-maker" data-operation="tool-spec" data-state={dataState} data-task-reason={phase === "error" ? error : undefined} data-entitlement-plan={entitlement.plan} data-batch-export={entitlement.batchExport ? "true" : "false"} data-preset-limit={entitlement.savedPresets}>
       <ToolFrame id="slowed-reverb" label={t.deckName} state={dataState} error={phase === "error" ? error ?? undefined : undefined} options={<Fields><Field label={t.formatLabel} htmlFor="sr-format"><select id="sr-format" data-tool-input="format" value={format} onChange={(e) => setFormat(e.target.value === "mp3" ? "mp3" : "wav")}><option value="wav">WAV</option><option value="mp3">MP3</option></select></Field><p className="ss-small sr-mp3-note">{t.mp3Note}</p></Fields>} optionsLabel={t.moreOptions}>
         {deck}
       </ToolFrame>
