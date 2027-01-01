@@ -23,6 +23,7 @@
 // marker), so signing out never leaves a raw {"ok":true} page on screen; a fetch keeps the JSON answer.
 
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { entitlementFromAccount, purchaseReturnHint, type Entitlement } from "@/lib/capabilities";
 
 export type AccountUser = { email: string; name: string | null; picture: string | null };
 export type Account =
@@ -90,6 +91,7 @@ export function refreshAccount(): Promise<void> {
 export async function signOut(): Promise<void> {
   await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin", headers: { "x-requested-with": "fetch" } }).then((response) => response.body?.cancel()).catch(() => undefined);
   clearSessionHint();
+  stopPurchaseConfirmation();
   publish({ status: "signed-out", signInReady: true });
 }
 
@@ -109,6 +111,121 @@ export function useAccount(): Account {
   return account;
 }
 
+// ---- Purchase-return confirmation ----
+// A payment-return URL is only a hint to re-read the trusted account; it
+// never grants anything. Until /api/auth/me answers with the paid plan, every
+// consumer stays at the free capability set. The automatic re-reads are
+// bounded, and the retry re-runs the same bounded sequence, so a slow
+// callback is recoverable — while nothing ever unlocks from the URL, a cached
+// snapshot or a client order id, and a sign-out or account switch stops the
+// watch so no other account or environment is inherited.
+
+export type PurchaseConfirmation =
+  | { status: "idle" }
+  | { status: "checking" }
+  | { status: "awaiting"; retriesLeft: number }
+  | { status: "confirmed" }
+  | { status: "failed" };
+
+const CONFIRM_READS = 3;
+const CONFIRM_WAIT_MS = 4000;
+
+let confirmation: PurchaseConfirmation = { status: "idle" };
+const confirmationListeners = new Set<() => void>();
+const publishConfirmation = (next: PurchaseConfirmation) => {
+  confirmation = next;
+  confirmationListeners.forEach((listener) => listener());
+};
+
+let confirmRun = 0;
+let confirmIdentity = "";
+
+/** Starts (or restarts) the bounded trusted re-reads for the current session. */
+export function startPurchaseConfirmation(): void {
+  if (confirmation.status === "checking" || confirmation.status === "awaiting") return;
+  const run = ++confirmRun;
+  confirmIdentity = current.status === "signed-in" ? current.user.email : "";
+  void (async () => {
+    for (let remaining = CONFIRM_READS; remaining > 0; remaining -= 1) {
+      if (run !== confirmRun) return;
+      publishConfirmation({ status: "checking" });
+      await refreshAccount();
+      if (run !== confirmRun) return;
+      const account = current;
+      if (account.status === "signed-in") {
+        // Another account signed in mid-check: stop the watch. Its
+        // entitlement comes from its own trusted read alone.
+        if (confirmIdentity && account.user.email !== confirmIdentity) { stopPurchaseConfirmation(); return; }
+        confirmIdentity = account.user.email;
+        if (entitlementFromAccount(account).plan === "pro") {
+          publishConfirmation({ status: "confirmed" });
+          return;
+        }
+      } else if (account.status === "signed-out") {
+        publishConfirmation({ status: "failed" });
+        return;
+      }
+      if (remaining <= 1) {
+        publishConfirmation({ status: "failed" });
+        return;
+      }
+      publishConfirmation({ status: "awaiting", retriesLeft: remaining - 1 });
+      await new Promise((resolve) => setTimeout(resolve, CONFIRM_WAIT_MS));
+    }
+  })();
+}
+
+/** Stops watching (sign-out or an account switch); nothing was granted. */
+export function stopPurchaseConfirmation(): void {
+  confirmRun += 1;
+  confirmIdentity = "";
+  publishConfirmation({ status: "idle" });
+}
+
+/** Manual recovery after the automatic reads failed: the same bounded, trusted re-read. */
+export function retryPurchaseConfirmation(): void {
+  if (typeof window !== "undefined" && purchaseReturnHint(window.location.search).present) {
+    startPurchaseConfirmation();
+    return;
+  }
+  void refreshAccount();
+}
+
+/** The purchase confirmation as last evaluated, shared by every consumer on the page. */
+export function purchaseConfirmationNow(): PurchaseConfirmation {
+  return confirmation;
+}
+
+export function usePurchaseConfirmation(): PurchaseConfirmation {
+  return useSyncExternalStore(
+    (listener) => { confirmationListeners.add(listener); return () => { confirmationListeners.delete(listener); }; },
+    () => confirmation,
+    () => ({ status: "idle" }) as PurchaseConfirmation,
+  );
+}
+
+/** Account, the trusted entitlement derived from it, and the purchase-return confirmation: what both the account area and the tool panel render. */
+export function useEntitlement(): {
+  account: Account;
+  entitlement: Entitlement;
+  confirmation: PurchaseConfirmation;
+  retryConfirmation: () => void;
+} {
+  const account = useAccount();
+  const confirmation = usePurchaseConfirmation();
+  useEffect(() => {
+    if (!purchaseReturnHint(window.location.search).present) return;
+    startPurchaseConfirmation();
+    const restored = (event: PageTransitionEvent) => {
+      if (event.persisted && purchaseReturnHint(window.location.search).present) startPurchaseConfirmation();
+    };
+    window.addEventListener("pageshow", restored);
+    return () => window.removeEventListener("pageshow", restored);
+  }, []);
+  const entitlement = entitlementFromAccount(account.status === "signed-in" ? account : null);
+  return { account, entitlement, confirmation, retryConfirmation: retryPurchaseConfirmation };
+}
+
 export type AccountAreaLabels = {
   signIn: string;
   comingSoon: string;
@@ -119,11 +236,14 @@ export type AccountAreaLabels = {
   account: string;
   /** The plan line, e.g. (plan) => `Plan: ${plan}`; the plan id is mapped to its name by planName. */
   plan: (planName: string) => string;
+  /** Shown instead of "Plan: Free" while a payment return is still being confirmed server-side. */
+  confirming?: string;
 };
 
 const ENGLISH: AccountAreaLabels = {
   signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
   account: "Account", plan: (name) => `Plan: ${name}`,
+  confirming: "Confirming payment…",
 };
 
 export type AccountAreaProps = {
@@ -174,6 +294,7 @@ export function AccountArea(props: AccountAreaProps) {
 /** The account area for a given account (what AccountArea renders; a page that already holds the account may use it). */
 export function AccountAreaView({ account, layout = "menu", labels, planName, pricingHref = "/pricing/", portalHref = "/api/pay/portal", className }: AccountAreaProps & { account: Account }) {
   const words = { ...ENGLISH, ...labels };
+  const confirm = usePurchaseConfirmation();
   const [open, setOpen] = useState(false);
   const [here, setHere] = useState("/");
   const menuId = useId();
@@ -202,9 +323,13 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
 
   const { user, plan, subscription } = account;
   const shownPlan = planName?.(plan) ?? (plan === "free" ? "Free" : plan.charAt(0).toUpperCase() + plan.slice(1));
+  // While a payment return is still being confirmed, a free plan line would
+  // read as a verdict; show the confirming state instead, from the same
+  // trusted store the tool panel uses. Nothing unlocks from the URL alone.
+  const confirmingFree = (confirm.status === "checking" || confirm.status === "awaiting") && plan === "free";
   const items = (
     <>
-      <p style={look.meta}>{user.email}<br />{words.plan(shownPlan)}</p>
+      <p style={look.meta}>{user.email}<br />{confirmingFree ? (words.confirming ?? "Confirming payment…") : words.plan(shownPlan)}</p>
       {subscription
         ? <a href={portalHref} data-shipsite-billing-portal="true" style={look.item}>{words.manage}</a>
         : plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
