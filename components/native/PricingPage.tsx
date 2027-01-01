@@ -12,7 +12,7 @@ import { FreePlanAction, ProPlanAction, PurchaseStatus } from "./pricing-actions
 export default function PricingPage({ content, config, route }: NativeRouteProps) {
   const freeFeatures = [
     "Single-song live preview: drag the speed and reverb sliders and hear the result change as you drag",
-    "WAV export of the full slowed + reverb render, no watermark",
+    "Full slowed + reverb export as MP3 or WAV, no watermark",
     "3 saved custom presets, kept in your browser",
     "Runs entirely on your device — no upload, no account needed",
   ];
@@ -48,18 +48,10 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
               className="sr-pro-plan"
               price="$4.99"
               period="one payment"
-              terms="Lifetime access. No recurring charge."
+              terms="Lifetime access in USD. No recurring charge."
               features={proFeatures}
               featured
-              action={
-                <ProPlanAction
-                  offer={{
-                    href: "/api/pay/checkout?plan=pro",
-                    label: "Get Pro — $4.99, one payment",
-                    terms: "Paid securely on the payment provider's own hosted page. The site never sees your card details.",
-                  }}
-                />
-              }
+              action={<ProPlanAction />}
             />
           </Plans>
         </Container>
